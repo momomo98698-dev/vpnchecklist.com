@@ -45,6 +45,7 @@
     "growth:weekly": "node scripts/growth-weekly.mjs",
     "reports:export": "node scripts/export-all-reports.mjs",
     "indexnow:dry-run": "node scripts/indexnow-submit.mjs",
+    "promo:cf-secret": "node scripts/generate-cf-promo-secret.mjs",
     "release:check": "node scripts/release-check.mjs",
     "package:src": "node scripts/package-src.mjs"
   },

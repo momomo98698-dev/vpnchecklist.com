@@ -132,8 +132,8 @@ flowchart LR
 - **Node.js version**：自动识别 `.node-version`（`22`）
 
 > **重要部署差异说明（保护私有商业参数）**：
-> - **连接公开 GitHub 自动构建**：因 `private/database/commercial-links.json` 已被 `.gitignore` 严格排除，`src/lib/promo-loader.ts` 会自动安全降级为 **纯工具无推广版（`0` 条推广外链）**，所有页面、工具、搜索、Sitemap 与 CI 均可零报错运行。
-> - **保留 34 条已授权推广链接的正式版（含主推 `光速云`）**：请在本地执行 `npm run build:production && npm run release:check`，再通过 Cloudflare Pages 直接上传或 Wrangler CLI 部署本地 `dist/` 产物，使推广参数文件永不进入公开 GitHub 仓库。
+> - **连接公开 GitHub 自动构建（推荐：加密环境变量注入）**：因 `private/database/commercial-links.json` 已被 `.gitignore` 严格排除，默认构建为纯工具无推广版（`0` 条推广外链）。如需在线上保留全部 **34 条已授权推广链接（含主推 `光速云`）**，请在本地运行 `npm run promo:cf-secret -- --copy` 生成压缩密串（`gzip+base64`，约 `1.8 KB`，低于 Cloudflare Pages 5 KB 限制），再于 **Cloudflare Pages → Settings → Environment variables（Production）** 添加 **Encrypt** 变量 `COMMERCIAL_LINKS_GZB64` 并重新部署。推广参数永不进入公开 GitHub 仓库。
+> - **本地 `dist/` 直传**：也可直接执行 `npm run build:production && npm run release:check` 后通过 Cloudflare Pages Direct Upload / Wrangler 部署本地 `dist/` 产物。
 
 ### 方式二：Apache 静态主机
 
