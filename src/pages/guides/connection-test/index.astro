@@ -1,0 +1,43 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="连接测试 - 可复核的多时段测试环境与成功率记录法 | VPN选购清单"
+  description="学习如何用固定条件记录首次连接、延迟、抖动与失败原因。区分个人试用观察与本站实测，正确计算连接成功率。"
+  h1="连接测试：怎么测才具有参考价值"
+  canonicalPath="/guides/connection-test/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C04 · S P0 知识专题"
+  directAnswer="一次成功的连接测速不能代表长期稳定。可靠的连接测试必须记录时间与时区、接入网络环境、设备与软件版本、测试目标、成功数与失败数。计算成功率时失败计入分母，未执行单列：例如 8 成功、2 失败、3 未执行，成功率为 80%。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '打开个人试用笔记', href: '/tools/trial-notes/', desc: '记录你的多时段连接结果' },
+    { label: '延迟/抖动/丢包详解', href: '/articles/latency-jitter-packet-loss/', desc: '理解指标单位与常见误解' },
+    { label: '研究三：多设备研究方法', href: '/research/multi-device-study/', desc: '查看标准化记录模板（实测暂BLOCKED）' },
+  ]}
+>
+  <h2>每次测试必记的八个环境字段</h2>
+  <ul>
+    <li><strong>日期、时段与时区</strong>：标明当地时区，明确区分白天非高峰与晚间常用时段。</li>
+    <li><strong>接入地与网络类型</strong>：家庭宽带 Wi-Fi（2.4G/5G/网线）还是 4G/5G 蜂窝网络。</li>
+    <li><strong>设备与操作系统版本</strong>：例如 macOS / Windows 11 / Android 型号。</li>
+    <li><strong>客户端与核心版本</strong>：同一份配置在不同核心版本下表现可能不同。</li>
+    <li><strong>服务与套餐名称</strong>：不要把高端定制套餐的测试结果套用至轻量入门版。</li>
+    <li><strong>对照基线</strong>：先记录未开启代理时的直连基线状态，再开代理测试。</li>
+    <li><strong>测试任务与工具</strong>：明确是日常办公网页、音视频通话还是 HTTP/ICMP 往返测试。</li>
+    <li><strong>失败与异常原因</strong>：区分超时、DNS 解析异常、锁屏断连或授权失效。</li>
+  </ul>
+
+  <h2>成功率分母铁律（绝不美化数据）</h2>
+  <p>
+    假设你计划测试 13 次，实际执行了 10 次（其中 8 次成功、2 次失败），另有 3 次因外出未执行：
+  </p>
+  <pre><code>有效执行数 = 成功数 + 失败数 = 8 + 2 = 10
+连接成功率 = 8 ÷ 10 = 80%（未执行的 3 次单独列示，不计入分母，也不当成成功）</code></pre>
+  <p>
+    如果有效执行数为 0，成功率必须标为<strong>未知</strong>，绝不能写成 0% 或 100%。另请注意：个人笔记中的主观记录仅供自己做购买决定，<strong>本站不会自动汇总用户个人记录作为公开评测结论</strong>。
+  </p>
+  <DeepTopicSection fileKey="guides-connection-test" />
+</TopicPageLayout>

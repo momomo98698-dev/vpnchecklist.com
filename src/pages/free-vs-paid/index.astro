@@ -1,0 +1,83 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const faqs = [
+  { q: '“30天退款保证”等于免费试用吗？', a: '不等于。免费试用通常在到期前不扣款或仅需0元体验；退款保证则需要您先全额预付现金，再在限定时间内满足无例外条款后申请退回，并承担审核等待或手续费风险。' },
+  { q: '免费 VPN 一定不安全吗？', a: '不能一概而论。少数正规服务商通过付费版补贴提供透明的免费版（如 Proton VPN 官方免费层）；但大量来历不明的“完全免费无广告无限流”应用存在隐私数据变现与恶意权限风险，需要核查隐私政策与开发者主体。' },
+];
+---
+<TopicPageLayout
+  title="免费与付费 - 区分免费套餐、限时试用、退款保证与优惠订阅 | VPN选购清单"
+  description="严格区分永久免费版、限时免费试用、付费退款保证与优惠首期订阅四类机制，避免把预付退款误当成零成本免费试用。"
+  h1="免费与付费：四类机制切勿混为一谈"
+  canonicalPath="/free-vs-paid/"
+  ogImage="/og/topic-free-vs-paid.jpg"
+  badgeLabel="A07 · S+ P0 核心专题"
+  directAnswer="市场宣传里的“免费试用”经常把四种完全不同的商业机制混在一起：真正的永久免费套餐（无需付款但常有功能限制）、限时试用（需确认是否绑卡自动转正）、付费退款保证（必须先全额付款且存在例外）以及首期优惠订阅（后续按原价续费）。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '研究二：免费/试用/退款分类', href: '/research/trial-and-refund-study/', desc: '完整四机制对照表' },
+    { label: '退款条件核对工具', href: '/tools/refund-check/', desc: '区分渠道与窗口限制' },
+    { label: '免费 VPN 使用限制与风险', href: '/articles/free-vpn-risks-and-limits/', desc: '轻度用户怎么选' },
+  ]}
+>
+  <h2>四类常见获取机制对比</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="四类免费与试用机制对照表">
+    <table class="data-table">
+      <caption>不要再把“先付后退”当成“免费试用”</caption>
+      <thead>
+        <tr>
+          <th scope="col">机制分类</th>
+          <th scope="col">今天是否需要付款</th>
+          <th scope="col">是否需要绑卡</th>
+          <th scope="col">主要限制与风险</th>
+          <th scope="col">核对要点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">免费套餐（Free Tier）</th>
+          <td>否（0 元）</td>
+          <td>通常不需要</td>
+          <td>常限制节点地区、并发设备数、速率或高级功能；来历不明产品有隐私变现风险</td>
+          <td>确认开发者主体、商业补贴模式与隐私政策</td>
+        </tr>
+        <tr>
+          <th scope="row">限时试用（Time-limited Trial）</th>
+          <td>通常否</td>
+          <td>视应用商店/商家而定</td>
+          <td>到期若绑卡可能自动扣费转为年付原价</td>
+          <td>立即记下试用结束日与提前取消窗口</td>
+        </tr>
+        <tr>
+          <th scope="row">付费退款保证（Money-back Guarantee）</th>
+          <td>是（先全额预付）</td>
+          <td>是</td>
+          <td>常仅限首次购买，续订、加密货币支付、超流量或应用商店订单可能不适用</td>
+          <td>区分官网 vs App Store / Google Play 规则</td>
+        </tr>
+        <tr>
+          <th scope="row">首期优惠订阅（Intro Offer）</th>
+          <td>是</td>
+          <td>视渠道而定</td>
+          <td>首期折扣失效后可能按高额原价自动续费</td>
+          <td>把未知续费价与首购价分开试算</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>已知透明免费版的参考思路</h2>
+  <p>
+    以 <a href="https://protonvpn.com/zh/free-vpn" target="_blank" rel="noopener noreferrer">Proton VPN 官方免费版说明</a> 为例，这类模式通过付费用户的订阅收入补贴免费层基础设施，同时限制设备数、地区选择与部分高级功能以控制成本（具体条款以实施当日官方页面为准）。而在本站机场数据库中，个别条目出现“免费”或“0元”（如 <code>JC-015-P07</code> 与 <code>JC-055</code>），实际属于“资格资料行”或“带限制条件展示”，<strong>不得直接视作无门槛永久免费权益</strong>。
+  </p>
+
+  <h2>什么人适合免费，什么人应考虑低成本月付</h2>
+  <p>
+    如果只是极低频应急查阅且能接受有限节点与单设备，优先核实有明确公司主体和隐私政策的免费版；如果你需要稳定的视频会议、多设备并发或自定义地区，建议直接对比透明的<a href="/monthly/">真实单月月付</a>方案，并在试用前启动<a href="/tools/trial-checklist/">试用检查清单</a>记录核心任务表现。
+  </p>
+  <DeepTopicSection fileKey="free-vs-paid" />
+</TopicPageLayout>

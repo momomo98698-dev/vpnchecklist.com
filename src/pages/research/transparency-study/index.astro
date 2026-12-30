@@ -1,0 +1,202 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import brandsData from '@/data/public/brands.json';
+import conflictsData from '@/data/public/conflicts.json';
+import summaryData from '@/data/public/data-summary.json';
+
+const ts = summaryData.transparencySummary;
+const fieldDefs = [
+  { key: 'firstPayment', label: '首次付款金额与周期' },
+  { key: 'renewalRule', label: '续费价格与规则' },
+  { key: 'minBillingCycle', label: '最低购买周期' },
+  { key: 'trialCondition', label: '试用/免费资格说明' },
+  { key: 'refundPolicy', label: '书面退款条件' },
+  { key: 'cancelEntry', label: '取消续费官方入口' },
+  { key: 'deviceLimit', label: '设备与并发限制摘录' },
+  { key: 'privacyPolicy', label: '官方隐私政策链接' },
+  { key: 'updatedAt', label: '资料确认/更新日期' },
+];
+
+const fieldStats = fieldDefs.map((f) => {
+  let verifiable = 0;
+  let conflict = 0;
+  let unknown = 0;
+  for (const b of brandsData) {
+    const st = (b.evidenceCoverage.fields as Record<string, string>)[f.key];
+    if (st === 'verifiable') verifiable += 1;
+    else if (st === 'conflict') conflict += 1;
+    else unknown += 1;
+  }
+  return { ...f, verifiable, conflict, unknown, ratio: ((verifiable / 79) * 100).toFixed(1) };
+});
+
+const transFaqs = [
+  { q: '为什么 79 家档案中续费、退款、取消和隐私链接均为 0/79？', a: '因为当前项目方确认导入资料未收录这四项书面条款链接，并不等同商家现实中没有相关政策。用户付款前务必前往商家当日结算页自行核实并留存截图。' },
+  { q: '本研究检出的 14 行双值冲突是怎么处理的？', a: '凡卡片与详情在价格、周期或额度上存在矛盾的套餐行均被并列冻结并排除出低价排序，占 560 条原始行的 2.50%，不代表行业平均错误率。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'VPN及机场消费条件透明度研究数据集（79家授权样本）',
+    url: `${SITE_CONFIG.siteUrl}/research/transparency-study/`,
+    description: '基于2026-12-27冻结的79家项目方确认档案，按9项适用消费字段计算可核查、冲突与未知占比。',
+    license: 'https://vpnchecklist.com/editorial-policy/',
+    dateModified: summaryData.confirmedOn,
+    creator: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: transFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="原创研究一：VPN及机场消费条件透明度研究（79家样本） | VPN选购清单"
+  description="按冻结样本（79家 × 9项消费字段 = 711个数据格）实算资料可核查率、双值冲突与未知缺口。资料完整度不等于产品质量。"
+  canonicalPath="/research/transparency-study/"
+  ogImage="/og/research-transparency.jpg"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '研究中心', href: '/research/' },
+    { name: '消费条件透明度研究', href: '/research/transparency-study/' },
+  ]}
+  jsonLd={jsonLd}
+  lastModified={summaryData.confirmedOn}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/research/">研究中心</a><span>/</span><span aria-current="page">消费条件透明度研究</span>
+      </nav>
+      <h1>原创研究一：消费条件透明度研究</h1>
+      <p class="page-lead">
+        样本冻结日期：<code>{summaryData.confirmedOn}</code>。对象：79 家授权机场品牌档案（560 条套餐原始行、716 个报价分支）。<strong>资料覆盖率仅反映信息完整度，绝不代表产品质量、速度或安全性。</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="max-width:1120px; display:grid; gap:1.4rem;">
+      <div class="grid-4">
+        <div class="kpi-box">
+          <div class="kpi-label">总字段分母</div>
+          <div class="kpi-val">{ts.totalDenominator}</div>
+          <div class="kpi-note">79 家 × 9 项适用消费字段</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">资料可核查格数</div>
+          <div class="kpi-val">{ts.verifiableCount}</div>
+          <div class="kpi-note">占比 {(ts.coverageRatio * 100).toFixed(1)}%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">存在冲突冻结</div>
+          <div class="kpi-val" style="color:#F08B94;">{ts.conflictCount}</div>
+          <div class="kpi-note">按品牌计（含 {conflictsData.length} 个 P0 冲突套餐行）</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">未知待补证</div>
+          <div class="kpi-val" style="color:#E7B96B;">{ts.unknownCount}</div>
+          <div class="kpi-note">未知不填零，不默认合规</div>
+        </div>
+      </div>
+
+      <!-- Accessible Zero-Baseline Horizontal Bar Chart (SVG) -->
+      <div class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.25rem;">9 项消费字段可核查占比分布（零基线 SVG 图表）</h2>
+        <p style="margin-top:0; font-size:0.86rem; color:#2B4566;">制图：VPN选购清单 · 数据口径：项目方确认导入快照（{summaryData.confirmedOn}），非实时商家抓取。</p>
+        <div style="overflow-x:auto;">
+          <svg viewBox="0 0 760 310" width="760" height="310" role="img" aria-label="9项消费字段资料可核查占比条形图" style="max-width:100%; height:auto; display:block;">
+            {fieldStats.map((fs, i) => {
+              const y = 16 + i * 31;
+              const barW = Math.round((fs.verifiable / 79) * 420);
+              const confW = Math.round((fs.conflict / 79) * 420);
+              return (
+                <g>
+                  <text x="170" y={y + 15} text-anchor="end" font-size="12" fill="#071B36" font-weight="600">{fs.label}</text>
+                  <rect x="182" y={y + 2} width="420" height="18" rx="4" fill="#DCEEFB" />
+                  <rect x="182" y={y + 2} width={barW} height="18" rx="4" fill="#086B9A" />
+                  {confW > 0 && <rect x={182 + barW} y={y + 2} width={confW} height="18" fill="#C2414E" />}
+                  <text x="612" y={y + 15} font-size="12" fill="#071B36" font-family="monospace">{fs.verifiable}/79 ({fs.ratio}%)</text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="透明度研究明细数据表">
+          <table class="data-table">
+            <caption>可替代图形的明细数据表（复算命令：<code>npm run research:recalculate</code>）</caption>
+            <thead>
+              <tr>
+                <th scope="col">消费条件字段</th>
+                <th scope="col">可核查（家）</th>
+                <th scope="col">冲突冻结（家）</th>
+                <th scope="col">未知（家）</th>
+                <th scope="col">适用分母</th>
+                <th scope="col">可核查占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fieldStats.map((fs) => (
+                <tr>
+                  <th scope="row">{fs.label}</th>
+                  <td class="tabular-nums">{fs.verifiable}</td>
+                  <td class="tabular-nums">{fs.conflict}</td>
+                  <td class="tabular-nums">{fs.unknown}</td>
+                  <td class="tabular-nums">79</td>
+                  <td class="tabular-nums">{fs.ratio}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="light-article-card">
+        <h2>关键发现与局限性说明</h2>
+        <ul>
+          <li><strong>首购价格易查，售后与隐私普遍空白</strong>：在当前项目方确认资料库中，首次付款周期和确认日期覆盖率高，但<strong>续费价格、书面退款条件、取消续费官方入口与独立隐私政策链接均为 0/79 可直接核验</strong>。这并不证明这些品牌没有退款政策或隐私政策，而是说明现有资料未收录这些关键消费条款，购买前必须由用户自行核实商家实时页面。</li>
+          <li><strong>14 行双值冲突检出</strong>：占 560 条原始套餐行的 <code>2.50%</code>（<code>14 / 560</code>）。仅代表本批文本规则检出率，不代表行业平均错误率。</li>
+          <li><strong>特别口径提醒</strong>：<code>JC-043</code>、<code>JC-060</code> 含美元报价；<code>JC-073</code>、<code>JC-076</code> 含 GiB 单位；<code>JC-044/047/053/058/063/065</code> 无独立客户端章节；<code>JC-034</code> 全部 18 行仅属历史快照。</li>
+        </ul>
+
+        <h2>研究口径设计：为何选择这 9 项消费决策字段</h2>
+        <p>
+          如果只看套餐宣传页最显眼的“月均价格”和“流量上限”，几乎所有产品看起来都颇具吸引力。真正让消费者在付款后陷入被动争议的，往往是隐蔽在结算页或条款末尾的退出条件与续费规则。因此本研究冻结了 9 项与个人消费决策直接相关的可核查字段：前四项聚焦交易成本与准入门槛（首次付款金额与周期、续费价格与规则、最低购买周期、试用或免费资格说明）；中间两项聚焦后悔权与停扣能力（书面退款条件、取消续费官方入口）；后三项聚焦使用约束与合规凭证（设备并发限制、官方隐私政策链接、资料确认或更新日期）。
+        </p>
+        <p>
+          以 79 家档案乘以 9 项字段得出 711 个适用总格数后，我们只采用三种严格状态：<strong>可核查</strong>（现有导入资料中有明确可追溯字段）、<strong>冲突冻结</strong>（同一品牌存在前后矛盾的两组取值，须人工复核后才能采用）、<strong>未知</strong>（资料未提及或无法独立核验，绝不填入零或默认值）。这种三态统计有效避免了“资料缺漏被误当成没有限制”的常见误判。
+        </p>
+
+        <h2>给消费者的实操含义与缺口应对策略</h2>
+        <p>
+          面对 <strong>309 / 711（43.46%）</strong> 的资料覆盖现状，最务实的做法不是因某些字段空白就全盘否定所有产品，而是带着明确的问题清单去商家当前页面补齐那最关键的 395 个未知格：准备付款前，请务必亲自截存当期的续费价格说明、退款时限与取消按钮位置；对于未提供独立隐私政策或条款语焉不详的短期方案，优先压缩单笔预付金额，选择真实支持单月手动购买的套餐作为隔离试错窗口，避免一上来就投入全年预算。
+        </p>
+        <p>
+          需要再次强调，透明度覆盖率与服务可用性、连接速度或品牌口碑之间<strong>不存在因果换算关系</strong>。某一家档案如果仅收录了价格而缺失隐私链接，得分低仅仅反映“本次导入资料未涵盖该字段”，不代表商家恶意隐瞒；反过来，即使信息全部公开齐备，仍需核对条款内容本身是否对消费者公平、是否暗藏宽泛的免责例外。读者可以配合 <a href="/brands/">品牌档案库</a> 逐家核验单品牌字段覆盖，并利用 <a href="/tools/trial-checklist/">试用检查清单</a> 把缺失条目逐一补测确认。
+        </p>
+
+        <h2>复算方法、样本冻结与后续迭代计划</h2>
+        <p>
+          本研究的汇总数字并非手工抄写，而是由构建链路中的本地脚本直接遍历 <code>src/data/public/brands.json</code> 与冲突清单实时计算生成，任意开发人员均可通过执行复算命令核对分子、分母与百分比是否逐位一致。后续一旦取得商家当期公开条款的授权核验记录、币种结算快照或客户纠错证据，我们将新建独立日期的快照版本并对比两期覆盖率差值，绝不直接覆写 <code>{summaryData.confirmedOn}</code> 这份历史基线。这种可追踪的版本演进方式，才能让消费者看清到底是哪些服务商真正改善了条款透明度。
+        </p>
+
+        <section aria-labelledby="trans-faq-heading" style="margin-top:1.5rem;" data-exclude-wordcount="true">
+          <h2 id="trans-faq-heading">研究一常见问题</h2>
+          <div class="faq-list">
+            {transFaqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

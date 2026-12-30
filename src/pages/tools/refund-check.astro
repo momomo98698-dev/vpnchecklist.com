@@ -1,0 +1,242 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const refundFaqs = [
+  { q: '显示“已取消自动续费”后，是否就不需要再提交退款申请了？', a: '仍然需要。取消自动续费只阻止未来周期继续扣款；如想追回当前账期已经划走的费用，必须另外在原收款渠道提交退款申请。' },
+  { q: '为什么不能用官网退款政策去核对 Apple App Store 或 Google Play 订单？', a: '因为应用商店内购的收款与审核主体分别是苹果或谷歌，受各自商店独立规则管辖，服务商官网的“30 天无理由”承诺通常不适用于商店内购。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'VPN退款条件核对工具',
+    url: `${SITE_CONFIG.siteUrl}/tools/refund-check/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+    description: '按官网、Apple App Store 与 Google Play 分流核对退款期限、首购/续订差异与官方入口。',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: refundFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="退款条件核对工具 - 按购买渠道核对申请期限与入口 | VPN选购清单"
+  description="严格区分官方网站、Apple App Store 与 Google Play 退款渠道规则。提示“取消自动续费≠退款成功”，不承诺退款获批。"
+  canonicalPath="/tools/refund-check/"
+  ogImage="/og/tool-refund.jpg"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '工具中心', href: '/tools/' },
+    { name: '退款条件核对', href: '/tools/refund-check/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span aria-current="page">退款条件核对</span>
+      </nav>
+      <h1>退款条件核对工具</h1>
+      <p class="page-lead">
+        不同支付渠道适用完全独立的退款规则。<strong>取消自动续费与申请退款是两件独立操作；本工具不代办退款，也不承诺退款必然成功。</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container workflow-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);">
+      <form id="rf-form" class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.2rem; color:#071B36;">填写订单信息（仅本地运算）</h2>
+
+        <div class="field-group">
+          <label for="rf-channel">支付渠道</label>
+          <select id="rf-channel">
+            <option value="direct_web">官方网站直接购买</option>
+            <option value="apple_app_store">Apple App Store</option>
+            <option value="google_play">Google Play</option>
+            <option value="third_party">第三方代购 / 非官方渠道</option>
+            <option value="unknown">暂不确定 / 未查账单</option>
+          </select>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="rf-date">购买/扣款日期</label>
+            <input id="rf-date" type="date" value="2026-12-20" />
+          </div>
+          <div class="field-group">
+            <label for="rf-type">购买类型</label>
+            <select id="rf-type">
+              <option value="first_purchase">首次购买</option>
+              <option value="renewal">续订扣款</option>
+              <option value="unknown">未知</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="rf-product">产品/套餐名</label>
+            <input id="rf-product" type="text" placeholder="例如：某月付或年付档" />
+          </div>
+          <div class="field-group">
+            <label for="rf-region">购买地区</label>
+            <input id="rf-region" type="text" placeholder="例如：中国香港 / 美国 / 未知" />
+          </div>
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="rf-window">已知退款时限（天，未知留空）</label>
+            <input id="rf-window" type="number" min="0" step="1" value="30" placeholder="未知请留空" />
+          </div>
+          <div class="field-group">
+            <label for="rf-applicable">当前套餐是否适用退款条款</label>
+            <select id="rf-applicable">
+              <option value="unknown">未知 / 尚未核实</option>
+              <option value="yes">已确认在适用范围内</option>
+              <option value="no">明确排除（如特惠/一次性）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="rf-limit">流量或使用限制备注</label>
+          <input id="rf-limit" type="text" placeholder="例如：未超 5GB / 加密货币支付不退原路" />
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="rf-eff">官方条款生效日期</label>
+            <input id="rf-eff" type="date" />
+          </div>
+          <div class="field-group" style="display:flex; align-items:flex-end;">
+            <label style="display:flex; align-items:center; gap:0.4rem; cursor:pointer; padding-bottom:0.55rem;">
+              <input id="rf-cancelled" type="checkbox" style="width:auto;" />
+              <span>我已取消自动续费</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-dark-action">核对条件</button>
+      </form>
+
+      <div class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.2rem; color:#071B36;">核对结果</h2>
+        <div id="rf-badge" class="badge badge-warn" style="font-size:0.95rem; padding:0.4rem 0.85rem; margin-bottom:0.85rem;">待输入</div>
+
+        <h3 style="margin:0.6rem 0 0.35rem; font-size:1rem;">已知条件</h3>
+        <ul id="rf-known" style="margin:0 0 0.8rem; padding-left:1.2rem; font-size:0.9rem; color:#071B36;"></ul>
+
+        <h3 style="margin:0.6rem 0 0.35rem; font-size:1rem;">待确认的限制与风险</h3>
+        <ul id="rf-pending" style="margin:0 0 0.8rem; padding-left:1.2rem; font-size:0.9rem; color:#5A3600;"></ul>
+
+        <h3 style="margin:0.6rem 0 0.35rem; font-size:1rem;">官方核对入口</h3>
+        <ul id="rf-entries" style="margin:0 0 0.8rem; padding-left:1.2rem; font-size:0.9rem;"></ul>
+
+        <div id="rf-note" class="callout-warn" style="font-size:0.86rem;"></div>
+        <p id="rf-disc" style="font-size:0.8rem; color:#3D526B; margin-bottom:0;"></p>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:1.5rem;">
+      <article class="tool-card-light" data-exclude-wordcount="true">
+        <h2 style="margin-top:0; font-size:1.18rem; color:#071B36;">典型退订分流示例与常见问题</h2>
+        <ul style="margin:0 0 1rem; padding-left:1.2rem; font-size:0.9rem; color:#1B3552;">
+          <li><strong>Apple 内购续费误扣</strong>：先在 iOS 设置订阅中心关闭续订截图 → 再登录 <code>reportaproblem.apple.com</code> 递交审核。</li>
+          <li><strong>Google Play 试用忘停</strong>：先去 <code>play.google.com</code> 取消（卸载 App 不停扣）→ 48 小时参考窗内尝试自助申诉。</li>
+          <li><strong>官网直购特惠年付</strong>：优先核对“是否仅限首购”“已用流量上限”与支付方式是否排除原路退回。</li>
+        </ul>
+        <div class="faq-list">
+          {refundFaqs.map((f) => (
+            <div class="faq-item">
+              <h3 data-faq-question="true">{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    import { checkRefundEligibility, type PaymentChannel, type PurchaseType } from '@/lib/refund-check';
+
+    function runCheck() {
+      const channel = (document.getElementById('rf-channel') as HTMLSelectElement).value as PaymentChannel;
+      const purchaseDate = (document.getElementById('rf-date') as HTMLInputElement).value;
+      const purchaseType = (document.getElementById('rf-type') as HTMLSelectElement).value as PurchaseType;
+      const productName = (document.getElementById('rf-product') as HTMLInputElement).value;
+      const region = (document.getElementById('rf-region') as HTMLInputElement).value;
+      const winRaw = (document.getElementById('rf-window') as HTMLInputElement).value.trim();
+      const knownWindowDays = winRaw === '' ? null : Number(winRaw);
+      const appRaw = (document.getElementById('rf-applicable') as HTMLSelectElement).value;
+      const applicablePlanConfirmed = appRaw === 'yes' ? true : appRaw === 'no' ? false : null;
+      const usageLimitNote = (document.getElementById('rf-limit') as HTMLInputElement).value;
+      const termsEffectiveDate = (document.getElementById('rf-eff') as HTMLInputElement).value;
+      const cancelledAutoRenew = (document.getElementById('rf-cancelled') as HTMLInputElement).checked;
+
+      const res = checkRefundEligibility({
+        channel,
+        purchaseDate,
+        referenceDate: '2026-12-30',
+        productName,
+        region,
+        purchaseType,
+        knownWindowDays,
+        applicablePlanConfirmed,
+        usageLimitNote,
+        termsEffectiveDate,
+        cancelledAutoRenew,
+      });
+
+      const badge = document.getElementById('rf-badge')!;
+      badge.textContent = res.statusLabel;
+      badge.className = 'badge ' + (
+        res.statusCode === 'possibly_within_window' ? 'badge-ok' :
+        res.statusCode === 'possibly_past_window' ? 'badge-fail' : 'badge-warn'
+      );
+
+      const fillList = (id: string, arr: string[]) => {
+        const ul = document.getElementById(id)!;
+        ul.replaceChildren();
+        for (const item of arr) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        }
+      };
+      fillList('rf-known', res.knownConditions);
+      fillList('rf-pending', res.pendingLimitations);
+
+      const entriesUl = document.getElementById('rf-entries')!;
+      entriesUl.replaceChildren();
+      for (const e of res.officialEntries) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = e.url;
+        a.textContent = e.label;
+        if (e.url.startsWith('http')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        li.appendChild(a);
+        entriesUl.appendChild(li);
+      }
+
+      document.getElementById('rf-note')!.textContent = res.cancelVsRefundNote;
+      document.getElementById('rf-disc')!.textContent = res.disclaimer;
+    }
+
+    document.getElementById('rf-form')?.addEventListener('submit', (e) => { e.preventDefault(); runCheck(); });
+    document.getElementById('rf-form')?.addEventListener('input', runCheck);
+    document.getElementById('rf-form')?.addEventListener('change', runCheck);
+    runCheck();
+  </script>
+</BaseLayout>

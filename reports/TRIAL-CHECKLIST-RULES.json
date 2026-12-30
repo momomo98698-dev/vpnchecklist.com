@@ -1,0 +1,29 @@
+{
+  "updatedAt": "2026-12-30",
+  "totalItems": 39,
+  "stages": 6,
+  "states": [
+    "pass (满足)",
+    "fail (不满足)",
+    "unverified (未验证)",
+    "na (不适用)"
+  ],
+  "levels": [
+    "required (必要项)",
+    "optional (可选项)"
+  ],
+  "progressFormula": "(pass + fail) / (total - na); null when applicable denominator is 0",
+  "gatingRules": [
+    "必要项失败不能被大量可选项通过抵消",
+    "未验证项绝不自动通过",
+    "关闭推广后所有判断结论完全一致"
+  ],
+  "conclusions": [
+    "可以继续考虑",
+    "仍需补充验证",
+    "必要条件不满足",
+    "暂不建议购买",
+    "现有服务已满足需求",
+    "没有足够信息判断"
+  ]
+}

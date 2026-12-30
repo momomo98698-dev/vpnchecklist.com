@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-30",
+  "dataFreezeDate": "2026-12-27",
+  "studies": [
+    {
+      "id": "PILLAR-01",
+      "url": "/research/vpn-buying-checklist/",
+      "status": "PASS_LOCAL_DRAFT",
+      "hanCount": 15189,
+      "minRequired": 10000
+    },
+    {
+      "id": "RES-01",
+      "url": "/research/transparency-study/",
+      "status": "PASS_RECALCULABLE",
+      "denominator": 711,
+      "verifiable": 309,
+      "ratio": 0.4346
+    },
+    {
+      "id": "RES-02",
+      "url": "/research/trial-and-refund-study/",
+      "status": "PASS_PUBLIC_DOCS",
+      "verifiedOn": "2026-12-30"
+    },
+    {
+      "id": "RES-03",
+      "url": "/research/multi-device-study/",
+      "status": "BLOCKED",
+      "reason": "缺授权多设备真实测试网络环境，禁止造假曲线"
+    }
+  ]
+}

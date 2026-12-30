@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-30",
+  "totalRows": 560,
+  "dualValueCount": 14,
+  "ruleDetectionRate": "2.50%",
+  "note": "仅代表本批文本规则检出率，不代表行业平均错误率。",
+  "conflicts": [
+    {
+      "conflictId": "CONF-01",
+      "severity": "P0",
+      "brandId": "JC-007",
+      "planRowId": "JC-007-P02",
+      "planName": "极连云·不限时（限量购买）",
+      "priceField": "卡片168元/次，详情680元，售价及重置费需确认",
+      "quotaField": "总计200GB，不限时，用完即止",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-02",
+      "severity": "P0",
+      "brandId": "JC-007",
+      "planRowId": "JC-007-P03",
+      "planName": "极连云·基础套餐",
+      "priceField": "18元/月",
+      "quotaField": "卡片120GB/月，详情100GB/月，需确认，季付及以上自购买日起每30天刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-03",
+      "severity": "P0",
+      "brandId": "JC-007",
+      "planRowId": "JC-007-P04",
+      "planName": "极连云·进阶套餐",
+      "priceField": "40元/月",
+      "quotaField": "卡片300GB/月，详情200GB/月，需确认，季付及以上自购买日起每30天刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-04",
+      "severity": "P0",
+      "brandId": "JC-007",
+      "planRowId": "JC-007-P05",
+      "planName": "极连云·旗舰套餐",
+      "priceField": "72元/月",
+      "quotaField": "卡片600GB/月，详情500GB/月，需确认，季付及以上自购买日起每30天刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-05",
+      "severity": "P0",
+      "brandId": "JC-007",
+      "planRowId": "JC-007-P07",
+      "planName": "极连云·不限时套餐",
+      "priceField": "卡片399元/次，详情680元，售价及重置费需确认",
+      "quotaField": "总计600GB，不限时，用完即止",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-06",
+      "severity": "P0",
+      "brandId": "JC-008",
+      "planRowId": "JC-008-P03",
+      "planName": "超速版",
+      "priceField": "50元/月",
+      "quotaField": "卡片标注260GB/月，详情标注250GB/月，下单前确认，每月刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-07",
+      "severity": "P0",
+      "brandId": "JC-008",
+      "planRowId": "JC-008-P04",
+      "planName": "光速版",
+      "priceField": "99元/月",
+      "quotaField": "卡片标注550GB/月，详情标注499GB/月，下单前确认，每月刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-08",
+      "severity": "P0",
+      "brandId": "JC-022",
+      "planRowId": "JC-022-P09",
+      "planName": "SOGO强化餐不限时版",
+      "priceField": "卡片450元/次，详情100元，售价及重置费需确认",
+      "quotaField": "500GB（卡片）/450GB（说明），待核实，不限时，用完即止",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-09",
+      "severity": "P0",
+      "brandId": "JC-022",
+      "planRowId": "JC-022-P10",
+      "planName": "SOGO至尊餐不限时版",
+      "priceField": "卡片850元/次，详情100元，售价及重置费需确认",
+      "quotaField": "总计1000GB，不限时，用完即止",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-10",
+      "severity": "P0",
+      "brandId": "JC-023",
+      "planRowId": "JC-023-P04",
+      "planName": "旗舰版 Ultimate",
+      "priceField": "200元/月",
+      "quotaField": "卡片标注1.5TB/月，详情标注1.2TB/月，下单前确认，每30天刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-11",
+      "severity": "P0",
+      "brandId": "JC-025",
+      "planRowId": "JC-025-P01",
+      "planName": "轻量版",
+      "priceField": "99元/年，折合8.25元/月",
+      "quotaField": "卡片标注59GB/月，详情标注60GB/月，下单前确认，每30天刷新",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-12",
+      "severity": "P0",
+      "brandId": "JC-030",
+      "planRowId": "JC-030-P02",
+      "planName": "环球轻享",
+      "priceField": "19元/月",
+      "quotaField": "卡片标注110GB/月，详情标注120GB/月，下单前确认；重置18元/次",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-13",
+      "severity": "P0",
+      "brandId": "JC-030",
+      "planRowId": "JC-030-P04",
+      "planName": "环球畅游",
+      "priceField": "39元/月",
+      "quotaField": "卡片标注280GB/月，详情标注240GB/月，下单前确认；重置36元/次",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    },
+    {
+      "conflictId": "CONF-14",
+      "severity": "P0",
+      "brandId": "JC-030",
+      "planRowId": "JC-030-P11",
+      "planName": "环球专线独享包",
+      "priceField": "458元/次",
+      "quotaField": "卡片标注650GB总量，详情标注1000GB，下单前确认，不限时，用完即止",
+      "statusRaw": "已核实通过，双值、口径说明",
+      "disposition": "frozen_pending_merchant_confirmation"
+    }
+  ]
+}

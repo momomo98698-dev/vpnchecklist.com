@@ -1,0 +1,146 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="站内搜索 | VPN选购清单"
+  description="搜索VPN选购清单的24个专题、万字研究支柱、工具与79家机场品牌公开事实档案。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">站内搜索</span>
+      </nav>
+      <h1>站内搜索</h1>
+      <p class="page-lead">
+        检索公开专题、研究报告、消费指南与品牌事实档案。您的个人试用笔记仅保存在浏览器本地，绝不进入搜索索引。
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="tool-card-light">
+        <form id="pf-search-form" role="search" style="display:flex; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem;">
+          <label for="pf-input" class="visually-hidden">输入关键词</label>
+          <input id="pf-input" type="search" placeholder="输入：VPN试用、退款、取消订阅、光速云、月付、Kill Switch..." style="flex:1 1 260px;" />
+          <button type="submit" class="btn-dark-action">搜索</button>
+          <button type="button" class="btn-light-outline" id="pf-clear">清空</button>
+        </form>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem;">
+          {['VPN推荐','VPN试用','免费VPN','VPN退款','取消订阅','隐私政策','日志审计','Kill Switch','机场推荐','光速云','月付','年付'].map((term) => (
+            <button type="button" class="chip-link" data-quick-term={term} style="cursor:pointer;">{term}</button>
+          ))}
+        </div>
+
+        <p id="pf-meta" role="status" aria-live="polite" style="font-size:0.86rem; color:#2B4566; margin:0 0 0.75rem;">
+          请输入关键词开始检索（支持中英文混合）。
+        </p>
+
+        <ul id="pf-results" style="list-style:none; margin:0; padding:0; display:grid; gap:0.75rem;"></ul>
+
+        <noscript>
+          <div class="callout-info">当前未启用 JavaScript。您可通过 <a href="/sitemap/">HTML 网站地图</a> 直接浏览全部公开页面。</div>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById('pf-search-form');
+      const input = document.getElementById('pf-input');
+      const meta = document.getElementById('pf-meta');
+      const resultsEl = document.getElementById('pf-results');
+      let pagefindMod = null;
+
+      async function ensurePagefind() {
+        if (pagefindMod) return pagefindMod;
+        try {
+          pagefindMod = await import('/pagefind/pagefind.js');
+          if (typeof pagefindMod.init === 'function') await pagefindMod.init();
+          return pagefindMod;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function stripMarkTags(text) {
+        return String(text || '').replace(/<\/?mark>/g, '').replace(/<[^>]+>/g, '');
+      }
+
+      async function doSearch(query) {
+        const q = String(query || '').trim();
+        resultsEl.replaceChildren();
+        if (!q) {
+          meta.textContent = '请输入关键词开始检索（支持中英文混合）。';
+          return;
+        }
+        meta.textContent = '检索中…';
+        const pf = await ensurePagefind();
+        if (!pf) {
+          meta.textContent = '搜索索引尚未构建（请先运行 npm run search:index）。您可通过 HTML 网站地图浏览全部页面。';
+          return;
+        }
+        const search = await pf.search(q);
+        const total = search.results.length;
+        if (total === 0) {
+          meta.textContent = '未找到与“' + q + '”匹配的公开页面，请尝试更短的词或切换中英文别名。';
+          return;
+        }
+        meta.textContent = '共找到 ' + total + ' 条相关公开页面（展示前 ' + Math.min(total, 20) + ' 条）。';
+        const items = await Promise.all(search.results.slice(0, 20).map((r) => r.data()));
+        for (const item of items) {
+          const li = document.createElement('li');
+          li.style.cssText = 'background:#fff; border:1px solid #B7D9F2; border-radius:12px; padding:0.9rem 1rem;';
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.style.cssText = 'font-weight:800; font-size:1.02rem; color:#055A87; text-decoration:none;';
+          a.textContent = (item.meta && item.meta.title) || item.url;
+          const urlLine = document.createElement('div');
+          urlLine.style.cssText = 'font-size:0.78rem; color:#3D526B; margin:0.15rem 0 0.35rem; font-family:monospace;';
+          urlLine.textContent = item.url;
+          const snippet = document.createElement('p');
+          snippet.style.cssText = 'margin:0; font-size:0.88rem; color:#1B3552;';
+          snippet.textContent = stripMarkTags(item.excerpt || '');
+          li.append(a, urlLine, snippet);
+          resultsEl.appendChild(li);
+        }
+      }
+
+      form?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const url = new URL(window.location.href);
+        if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+        else url.searchParams.delete('q');
+        window.history.replaceState({}, '', url.toString());
+        void doSearch(input.value);
+      });
+
+      document.getElementById('pf-clear')?.addEventListener('click', function () {
+        input.value = '';
+        resultsEl.replaceChildren();
+        meta.textContent = '已清空查询。';
+        const url = new URL(window.location.href);
+        url.searchParams.delete('q');
+        window.history.replaceState({}, '', url.toString());
+      });
+
+      document.querySelectorAll('[data-quick-term]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.getAttribute('data-quick-term') || '';
+          void doSearch(input.value);
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initQ = params.get('q') || '';
+      if (initQ) {
+        input.value = initQ;
+        void doSearch(initQ);
+      }
+    })();
+  </script>
+</BaseLayout>

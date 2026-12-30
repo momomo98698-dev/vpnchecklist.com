@@ -1,0 +1,53 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import summaryData from '@/data/public/data-summary.json';
+
+const faqs = [
+  { q: '机场试用最该提前核对哪三件事？', a: '第一是是否允许真实单月购买或小额一次性流量包；第二是套餐按“购买日起每30天刷新”“自然月重置”还是“一次性总量永不刷新”计费；第三是节点倍率、设备限制与退款例外规则。' },
+  { q: '本站收录的 79 家机场档案是推荐排名吗？', a: '不是。JC-001 至 JC-079 编号仅反映原始资料顺序。其中前 34 家属于项目方授权推广资料组，后 45 家强制为仅收录不推广档案；所有档案当前均为“未测试”状态。' },
+  { q: '为什么有些机场套餐的卡片价格和详情说明不一样？', a: '本次导入中检出 14 行双值冲突（占 560 条原始行 2.50%），例如卡片标价与详情页标注不一致。本站已对这些行冻结确定性计算并给出警告，下单前务必以结算页为准。' },
+];
+---
+<TopicPageLayout
+  title="机场推荐 - 试用前核对条件、套餐限制与79家档案索引 | VPN选购清单"
+  description="不依赖虚构测速榜，基于79家授权档案（560条套餐行）拆解机场试用的真实计费周期、流量倍率、双值冲突与退出成本。"
+  h1="机场推荐：购买前核对条件与避坑要点"
+  canonicalPath="/airport-recommend/"
+  ogImage="/og/topic-airport-recommend.jpg"
+  badgeLabel="A02 · S+ P0 核心专题"
+  directAnswer={`选购或试用机场服务前，先不要轻信“全网最快”“晚高峰不限速”等商家描述。本站当前导入了 ${summaryData.brandCount} 家项目方确认档案（${summaryData.planRowCount} 条套餐行），其中 ${summaryData.dualValueConflictCount} 行检出卡片/详情双值冲突，所有档案均未经本站独立测速。建议优先选可单月试错的方案，用自己的设备完成两天以上实测后再做长期决定。`}
+  lastModified={SITE_CONFIG.dataConfirmedOn}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '浏览 79 家品牌档案', href: '/brands/', desc: '按原编号查阅全部套餐与冲突提醒' },
+    { label: '查看主推品牌光速云档案', href: '/brands/guangsuyun/', desc: 'JC-001 商业推广位（含明确披露）' },
+    { label: '真实单月月付方案', href: '/monthly/', desc: '过滤掉年付折算伪月付' },
+  ]}
+>
+  <h2>机场订阅与普通 VPN 的消费差异</h2>
+  <p>
+    与独立 VPN 应用不同，机场服务通常按流量额度、计费周期与节点倍率售卖，并依赖 Clash Verge Rev、v2rayN、Shadowrocket 等第三方开源或独立付费客户端导入配置。因此在购买前，除了关注价格，还必须核对<strong>软件成本（如 iOS 付费应用）与订阅成本是否分离</strong>。详细客户端核查见<a href="/clients/">客户端官方来源核对大全</a>。
+  </p>
+
+  <h2>基于 79 家数据库的五条核验铁律</h2>
+  <ol>
+    <li><strong>区分“年付月均”与“真实月付”</strong>：不少“96元/年、99元/年”轻量档折合 8 元出头，但必须一次性支付全年费用且不支持按月购买。请先在<a href="/monthly/">月付方案</a>里确认单月可购选项。</li>
+    <li><strong>看清“刷新周期”与“一次性总量”</strong>：标注“共 247 GB、永久不限时”的是扣减同一份余额；标注“69 GB/月、每30天刷新”的则到期清零。轻度备用与高频日常完全适合不同模型。</li>
+    <li><strong>检查节点倍率与二进制单位</strong>：高倍率节点按实际流量乘以倍率扣费（已计费数据切忌重复相乘）。同时注意数据库中有 <code>JC-073</code>、<code>JC-076</code> 含 <strong>GiB</strong> 单位（1 GiB = 1.073741824 GB）。</li>
+    <li><strong>警惕卡片与详情冲突行</strong>：本次导入规则检出 <code>14 / 560 = 2.50%</code> 的双值冲突行（涉及极连云、速界、SOGO云、可信云、全球云等部分套餐）。这仅代表本批文本检出率，不代表行业平均错误率，但足以说明下单前必须核对结算页。</li>
+    <li><strong>分清币种与非推广边界</strong>：<code>JC-043</code>、<code>JC-060</code> 含美元（USD）报价，未获取同日汇率前不与人民币混排。此外 <code>JC-035</code> 至 <code>JC-079</code> 为仅收录不推广档案，本站不投放任何购买引导。</li>
+  </ol>
+
+  <h2>授权主推品牌资料入口（商业披露）</h2>
+  <p>
+    按照本站商业配置，首页独立推广位展示品牌为 <a href="/brands/guangsuyun/">光速云（JC-001）</a>（含推广链接，通过链接注册可能为本站带来佣金）。其档案页保留了全部 7 条原始记录，并重点区分了“147元/次永久C套餐（247GB）”与“99元/年轻量B版（69GB/月）”，同时注明 AMM 优惠码对这两档明确排除。商业展示不影响本站任何工具的客观判断逻辑。
+  </p>
+
+  <h2>开始你的机场试用核对</h2>
+  <p>
+    无论最终考虑哪家服务，请先进入<a href="/tools/trial-checklist/">VPN试用检查清单</a>建立检查任务，并在<a href="/articles/airport-refund-and-quota-rules/">机场退款与流量限制核查</a>中提前了解常见例外条款。如涉及资金支出，建议先用<a href="/tools/cost/">费用试算器</a>算出完整 12/24 个月现金流。
+  </p>
+  <DeepTopicSection fileKey="airport-recommend" />
+</TopicPageLayout>

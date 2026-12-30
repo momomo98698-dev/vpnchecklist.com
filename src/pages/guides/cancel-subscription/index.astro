@@ -1,0 +1,65 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const faqs = [
+  { q: '删除手机上的 VPN 应用会自动取消续费吗？', a: '不会。无论在 Apple App Store 还是 Google Play，卸载应用都不会终止自动续费订阅，必须进入账户订阅管理页手动确认取消。' },
+  { q: '取消自动续费之后，钱会自动退回吗？', a: '不会。取消自动续费只停止下一个计费周期的扣款；当前周期已付费用如需退回，必须另外提交退款申请并符合对应渠道条款。' },
+];
+---
+<TopicPageLayout
+  title="取消续费 - 官网、Apple与Google Play官方取消步骤 | VPN选购清单"
+  description="汇总官方网站、Apple App Store 与 Google Play 三大订阅渠道的取消自动续费入口与确认步骤，避免误以为卸载即可停扣。"
+  h1="取消续费：按付款渠道找对官方入口"
+  canonicalPath="/guides/cancel-subscription/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C06 · S P0 核心知识"
+  directAnswer="取消自动续费必须回到“当初实际扣款的那个渠道”操作：官网信用卡/PayPal 购买回官网账户后台取消（注意完成全部确认步骤）；Apple 购买进 iOS 设置→Apple 账户→订阅；Google Play 购买进 Play 商店→付款和订阅→订阅。卸载应用不会停扣。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '退款条件核对工具', href: '/tools/refund-check/', desc: '取消后另行核对是否符合退款窗口' },
+    { label: 'Apple 订阅管理详解', href: '/articles/apple-subscription-management/', desc: '截图留证与到期时间检查' },
+    { label: '订阅渠道差异专题', href: '/guides/subscription-channels/', desc: '四类渠道权责对照' },
+  ]}
+>
+  <h2>三大渠道官方取消路径对照（2026-12-30 复核）</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="三大渠道取消自动续费步骤">
+    <table class="data-table">
+      <caption>请先翻看扣款收据确认自己属于哪一行</caption>
+      <thead>
+        <tr>
+          <th scope="col">购买渠道</th>
+          <th scope="col">官方管理入口</th>
+          <th scope="col">易漏掉的确认动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">服务商官方网站</th>
+          <td>登录商家账户后台 → Subscription / Billing（如 <a href="https://protonvpn.com/support/cancel-vpn-subscription" target="_blank" rel="noopener noreferrer">Proton VPN 官方取消说明</a>）</td>
+          <td>部分网站弹窗选择原因后还需点击最终 Submit 才真正生效，务必保留确认邮件或状态截图</td>
+        </tr>
+        <tr>
+          <th scope="row">Apple App Store</th>
+          <td>iPhone/iPad 设置 → 点击姓名 → 订阅；或查 <a href="https://support.apple.com/zh-cn/billing" target="_blank" rel="noopener noreferrer">Apple 账单与订阅支持</a></td>
+          <td>确认看到红色“将于某日到期”提示且无“取消订阅”按钮，才说明已停续费</td>
+        </tr>
+        <tr>
+          <th scope="row">Google Play</th>
+          <td>Play 商店 → 头像 → 付款和订阅 → 订阅；或访问 <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener noreferrer">Google Play 订阅页</a></td>
+          <td>卸载 App 绝不会取消；若存在多个 Google 账号，务必切到当初下单的账号</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>取消后建议保留的三样证据</h2>
+  <ol>
+    <li>取消成功页的状态截图（含当前周期截止日与日期时间戳）。</li>
+    <li>平台或商家发送的取消确认邮件。</li>
+    <li>在<a href="/tools/trial-notes/">个人试用笔记</a>中标记“已停续费”，并在下期扣款日前 2 天核对一次银行账单。</li>
+  </ol>
+  <DeepTopicSection fileKey="guides-cancel-subscription" />
+</TopicPageLayout>

@@ -1,0 +1,73 @@
+{
+  "researchId": "RES-001",
+  "frozenOn": "2026-12-27",
+  "sampleSize": 79,
+  "fieldsPerBrand": 9,
+  "totalDenominator": 711,
+  "totals": {
+    "sampleSize": 79,
+    "fieldsPerBrand": 9,
+    "totalDenominator": 711,
+    "verifiableCount": 309,
+    "conflictCount": 7,
+    "unknownCount": 395,
+    "coverageRatio": 0.4346
+  },
+  "fieldBreakdown": {
+    "firstPayment": {
+      "verifiable": 73,
+      "conflict": 6,
+      "unknown": 0,
+      "denominator": 79
+    },
+    "renewalRule": {
+      "verifiable": 0,
+      "conflict": 0,
+      "unknown": 79,
+      "denominator": 79
+    },
+    "minBillingCycle": {
+      "verifiable": 78,
+      "conflict": 0,
+      "unknown": 1,
+      "denominator": 79
+    },
+    "trialCondition": {
+      "verifiable": 1,
+      "conflict": 0,
+      "unknown": 78,
+      "denominator": 79
+    },
+    "refundPolicy": {
+      "verifiable": 0,
+      "conflict": 0,
+      "unknown": 79,
+      "denominator": 79
+    },
+    "cancelEntry": {
+      "verifiable": 0,
+      "conflict": 0,
+      "unknown": 79,
+      "denominator": 79
+    },
+    "deviceLimit": {
+      "verifiable": 78,
+      "conflict": 1,
+      "unknown": 0,
+      "denominator": 79
+    },
+    "privacyPolicy": {
+      "verifiable": 0,
+      "conflict": 0,
+      "unknown": 79,
+      "denominator": 79
+    },
+    "updatedAt": {
+      "verifiable": 79,
+      "conflict": 0,
+      "unknown": 0,
+      "denominator": 79
+    }
+  },
+  "disclaimer": "资料完整度不等于产品质量、速度或安全性。"
+}

@@ -1,0 +1,317 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { STAGE_META, DEFAULT_CHECKLIST_ITEMS } from '@/lib/trial-checklist';
+
+const checklistFaqs = [
+  { q: '为什么清单里有一项必要项不满足，总进度高也不能判定“可以继续考虑”？', a: '因为必要项对应安全来源、隐私透明、取消退订路径等底线红线，绝不能被大量可选项打勾通过所抵消。' },
+  { q: '清单里勾选的状态会上传到你们服务器或受推广链接影响吗？', a: '不会。所有状态仅存在您当前浏览器本地 IndexedDB 中，且关闭全部商业推广配置后判定逻辑完全保持一致。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'VPN试用检查清单',
+    url: `${SITE_CONFIG.siteUrl}/tools/trial-checklist/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+    description: '6大阶段可执行 VPN 试用检查清单，区分必要项与可选项，纯本地 IndexedDB 保存与 JSON 导出。',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: checklistFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="VPN试用检查清单 - 六步购买前核对工具 | VPN选购清单"
+  description="覆盖明确需求、准备安装、连接测试、安全保护、账户订阅与合规渠道六大阶段。支持满足/不满足/未验证/不适用四种状态与本地保存导出。"
+  canonicalPath="/tools/trial-checklist/"
+  ogImage="/og/tool-checklist.jpg"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '工具中心', href: '/tools/' },
+    { name: '试用检查清单', href: '/tools/trial-checklist/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span aria-current="page">试用检查清单</span>
+      </nav>
+      <h1>VPN试用检查清单</h1>
+      <p class="page-lead">
+        购买前按六个阶段逐项核对。<strong>必要项失败不能被可选项通过抵消；未验证项不会自动通过；全部不适用时进度显示为“未知”。</strong>
+      </p>
+      <div class="meta-badges">
+        <span class="badge badge-cyan">纯本地保存</span>
+        <span class="badge">不受商业推广影响</span>
+        <span class="badge">共 {DEFAULT_CHECKLIST_ITEMS.length} 项（含必要项与可选项）</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="tool-card-light" style="margin-bottom: 1.5rem;">
+        <div class="callout-warn" style="margin-top:0;">
+          <strong>隐私与安全提醒：</strong>请勿在本清单或关联笔记中输入账户密码、银行卡号、验证码或完整订阅链接。所有状态仅保存在当前浏览器本地。
+        </div>
+
+        <div class="field-group" style="max-width:460px; margin-bottom:1rem;">
+          <label for="cl-service-name">当前核验服务名（可选，从品牌档案进入时自动预填，不含任何预设结论）</label>
+          <input id="cl-service-name" type="text" maxlength="60" placeholder="例：光速云 / 某独立VPN月付档" />
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 1rem;">
+          <div style="background:#fff; padding:0.8rem 1rem; border-radius:12px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.8rem; color:#3D526B;">完成进度（已判断 / 适用）</div>
+            <div id="cl-progress" class="tabular-nums" style="font-size:1.55rem; font-weight:850; color:#053A63;">0%</div>
+            <div id="cl-denom" style="font-size:0.78rem; color:#526982;">0 / 39 适用项</div>
+          </div>
+          <div style="background:#fff; padding:0.8rem 1rem; border-radius:12px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.8rem; color:#3D526B;">必要项失败</div>
+            <div id="cl-req-fail" class="tabular-nums" style="font-size:1.55rem; font-weight:850; color:#9C2232;">0</div>
+            <div style="font-size:0.78rem; color:#526982;">不可被可选项抵消</div>
+          </div>
+          <div style="background:#fff; padding:0.8rem 1rem; border-radius:12px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.8rem; color:#3D526B;">待核验条件</div>
+            <div id="cl-unverified" class="tabular-nums" style="font-size:1.55rem; font-weight:850; color:#8A5300;">39</div>
+            <div style="font-size:0.78rem; color:#526982;">未验证不自动通过</div>
+          </div>
+          <div style="background:#fff; padding:0.8rem 1rem; border-radius:12px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.8rem; color:#3D526B;">当前综合结论</div>
+            <div id="cl-conclusion" style="font-size:1.05rem; font-weight:850; color:#053A63; margin-top:0.2rem;">没有足够信息判断</div>
+          </div>
+        </div>
+
+        <div id="cl-next-steps" class="callout-info" style="margin-bottom:1rem;"></div>
+
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+          <label style="display:inline-flex; align-items:center; gap:0.4rem; background:#fff; padding:0.42rem 0.75rem; border-radius:10px; border:1px solid #88B3D1; cursor:pointer;">
+            <input type="checkbox" id="cl-existing-ok" style="width:auto;" />
+            <span>我现有服务已满足需求</span>
+          </label>
+          <button type="button" class="btn-dark-action" id="cl-save-note-btn">同步摘要到个人试用笔记</button>
+          <button type="button" class="btn-light-outline" id="cl-export-btn">导出 JSON</button>
+          <button type="button" class="btn-light-outline" id="cl-print-btn">打印清单</button>
+          <button type="button" class="btn-light-outline" id="cl-all-na-btn">演示：全部设为不适用</button>
+          <button type="button" class="btn-light-outline" id="cl-reset-btn">重置全部为未验证</button>
+          <span id="cl-status-msg" role="status" aria-live="polite" style="font-size:0.82rem; font-weight:700; color:#0E7A56;"></span>
+        </div>
+      </div>
+
+      <form id="checklist-form" style="display:grid; gap:1.25rem;">
+        {STAGE_META.map((st) => {
+          const items = DEFAULT_CHECKLIST_ITEMS.filter((i) => i.stage === st.stage);
+          return (
+            <fieldset class="tool-card-light" style="border:1px solid #9ECAE9; margin:0;">
+              <legend style="font-size:1.05rem; font-weight:850; color:#FFFFFF; background:#052652; border:1px solid #13F2F4; border-radius:999px; padding:0.3rem 0.95rem;">
+                第{['一','二','三','四','五','六'][st.stage - 1]}阶段：{st.title}
+              </legend>
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem; color:#2B4566; font-size:0.88rem;">
+                <span>{st.shortDesc}</span>
+                <span style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                  {st.links.map((lk) => <a href={lk.href} class="chip-link">{lk.label}</a>)}
+                </span>
+              </div>
+
+              <div style="display:grid; gap:0.65rem;">
+                {items.map((item) => (
+                  <div
+                    style="background:#fff; border:1px solid #C8DFEF; border-radius:12px; padding:0.8rem 0.95rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem 1rem;"
+                  >
+                    <div style="flex: 1 1 280px;">
+                      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+                        <label for={`sel-${item.id}`} style="font-weight:800; color:#071B36;">{item.label}</label>
+                        <span class={item.level === 'required' ? 'badge badge-fail' : 'badge badge-unknown'}>
+                          {item.level === 'required' ? '必要项' : '可选项'}
+                        </span>
+                      </div>
+                      <p style="margin:0.2rem 0 0; font-size:0.82rem; color:#3D526B;">
+                        {item.hint}
+                        {item.knowledgeUrl && (
+                          <> · <a href={item.knowledgeUrl}>{item.knowledgeLabel}</a></>
+                        )}
+                      </p>
+                    </div>
+
+                    <div style="flex: 0 0 155px;">
+                      <select id={`sel-${item.id}`} data-item-id={item.id} aria-label={`${item.label} 状态`}>
+                        <option value="unverified" selected>未验证</option>
+                        <option value="pass">满足</option>
+                        <option value="fail">不满足</option>
+                        <option value="na">不适用</option>
+                      </select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+          );
+        })}
+      </form>
+
+      <article class="tool-card-light" style="margin-top:1.5rem;" data-exclude-wordcount="true">
+        <h2 style="margin-top:0; font-size:1.18rem; color:#071B36;">试用检查清单常见问题</h2>
+        <div class="faq-list">
+          {checklistFaqs.map((f) => (
+            <div class="faq-item">
+              <h3 data-faq-question="true">{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    import {
+      DEFAULT_CHECKLIST_ITEMS,
+      evaluateChecklist,
+      type CheckStatus,
+    } from '@/lib/trial-checklist';
+    import { createBrowserNotesAdapter, createEmptyNote } from '@/lib/trial-notes';
+
+    const adapter = createBrowserNotesAdapter();
+    const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('select[data-item-id]'));
+    const existingBox = document.getElementById('cl-existing-ok') as HTMLInputElement | null;
+    const serviceInput = document.getElementById('cl-service-name') as HTMLInputElement | null;
+    const progressEl = document.getElementById('cl-progress');
+    const denomEl = document.getElementById('cl-denom');
+    const reqFailEl = document.getElementById('cl-req-fail');
+    const unverifiedEl = document.getElementById('cl-unverified');
+    const conclusionEl = document.getElementById('cl-conclusion');
+    const nextStepsEl = document.getElementById('cl-next-steps');
+    const msgEl = document.getElementById('cl-status-msg');
+
+    function getStatuses(): Record<string, CheckStatus> {
+      const map: Record<string, CheckStatus> = {};
+      for (const sel of selects) {
+        const id = sel.dataset.itemId || '';
+        map[id] = (sel.value as CheckStatus) || 'unverified';
+      }
+      return map;
+    }
+
+    function render() {
+      const statuses = getStatuses();
+      const res = evaluateChecklist(statuses, DEFAULT_CHECKLIST_ITEMS, {
+        existingServiceSufficient: Boolean(existingBox?.checked),
+      });
+      if (progressEl) {
+        progressEl.textContent = res.progressPercent === null ? '未知' : `${res.progressPercent}%`;
+      }
+      if (denomEl) {
+        denomEl.textContent = res.applicableCount === 0
+          ? '适用分母为 0（进度未知）'
+          : `${res.judgedCount} / ${res.applicableCount} 适用项（排除 ${res.naCount} 不适用）`;
+      }
+      if (reqFailEl) reqFailEl.textContent = String(res.requiredFailures.length);
+      if (unverifiedEl) unverifiedEl.textContent = String(res.unverifiedCount);
+      if (conclusionEl) conclusionEl.textContent = res.conclusionLabel;
+
+      if (nextStepsEl) {
+        nextStepsEl.replaceChildren();
+        const strong = document.createElement('strong');
+        strong.textContent = '下一步建议：';
+        nextStepsEl.appendChild(strong);
+        const ul = document.createElement('ul');
+        ul.style.margin = '0.35rem 0 0';
+        for (const s of res.nextSteps) {
+          const li = document.createElement('li');
+          li.textContent = s;
+          ul.appendChild(li);
+        }
+        const disc = document.createElement('p');
+        disc.style.cssText = 'margin:0.45rem 0 0; font-size:0.8rem; color:#3D526B;';
+        disc.textContent = res.disclaimer;
+        nextStepsEl.append(ul, disc);
+      }
+    }
+
+    async function persist() {
+      await adapter.saveChecklist(getStatuses());
+      if (msgEl) {
+        msgEl.textContent = adapter.persistent ? '已保存到浏览器本地' : '临时内存模式（存储不可用）';
+      }
+    }
+
+    for (const sel of selects) {
+      sel.addEventListener('change', () => {
+        render();
+        void persist();
+      });
+    }
+    existingBox?.addEventListener('change', render);
+
+    document.getElementById('cl-reset-btn')?.addEventListener('click', () => {
+      for (const sel of selects) sel.value = 'unverified';
+      if (existingBox) existingBox.checked = false;
+      render();
+      void persist();
+    });
+
+    document.getElementById('cl-all-na-btn')?.addEventListener('click', () => {
+      for (const sel of selects) sel.value = 'na';
+      if (existingBox) existingBox.checked = false;
+      render();
+      void persist();
+    });
+
+    document.getElementById('cl-print-btn')?.addEventListener('click', () => window.print());
+
+    document.getElementById('cl-export-btn')?.addEventListener('click', () => {
+      const statuses = getStatuses();
+      const res = evaluateChecklist(statuses, DEFAULT_CHECKLIST_ITEMS, {
+        existingServiceSufficient: Boolean(existingBox?.checked),
+      });
+      const blob = new Blob(
+        [JSON.stringify({ app: 'vpnchecklist.com', tool: 'trial-checklist', exportedAt: new Date().toISOString().slice(0, 10), statuses, evaluation: res }, null, 2)],
+        { type: 'application/json;charset=utf-8' }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vpn-trial-checklist-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('cl-save-note-btn')?.addEventListener('click', async () => {
+      const statuses = getStatuses();
+      const res = evaluateChecklist(statuses, DEFAULT_CHECKLIST_ITEMS, {
+        existingServiceSufficient: Boolean(existingBox?.checked),
+      });
+      const svcName = (serviceInput?.value || '').trim().slice(0, 60) || '清单汇总记录';
+      const note = createEmptyNote({
+        serviceName: svcName,
+        experience: `结论：${res.conclusionLabel}；进度：${res.progressPercent === null ? '未知' : `${res.progressPercent}%`}；满足：${res.passCount}；不满足：${res.failCount}（必要项失败 ${res.requiredFailures.length}）；未验证：${res.unverifiedCount}。`,
+        pendingChecks: res.requiredUnverified.map((i) => i.label).slice(0, 5).join('；'),
+      });
+      await adapter.saveNote(note);
+      if (msgEl) msgEl.textContent = '已同步到个人试用笔记';
+    });
+
+    void (async () => {
+      // Neutral query prefill: ONLY populates service name, NEVER alters pass/fail statuses
+      const qService = new URLSearchParams(window.location.search).get('service');
+      if (qService && serviceInput) {
+        serviceInput.value = qService.trim().slice(0, 60);
+      }
+      const saved = await adapter.loadChecklist();
+      for (const sel of selects) {
+        const id = sel.dataset.itemId || '';
+        if (saved[id] && ['pass', 'fail', 'unverified', 'na'].includes(saved[id])) {
+          sel.value = saved[id];
+        }
+      }
+      render();
+    })();
+  </script>
+</BaseLayout>

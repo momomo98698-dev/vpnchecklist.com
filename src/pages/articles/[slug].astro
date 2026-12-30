@@ -1,0 +1,92 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import articleFaqs from '@/data/public/article-faqs.json';
+import officialRefs from '@/data/public/official-refs.json';
+
+interface ArticleMeta {
+  slug: string;
+  title: string;
+  description: string;
+  directAnswer: string;
+  badgeLabel: string;
+  category: string;
+  lastModified: string;
+  bodyMd: string;
+}
+
+export function getStaticPaths() {
+  const dir = path.resolve(process.cwd(), 'src/content/articles');
+  if (!fs.existsSync(dir)) return [];
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
+
+  return files.map((file) => {
+    const slug = file.replace(/\.md$/, '');
+    const raw = fs.readFileSync(path.join(dir, file), 'utf-8');
+    const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(raw);
+    const meta: Record<string, string> = {};
+    let bodyMd = raw;
+    if (m) {
+      bodyMd = m[2].trim();
+      for (const line of m[1].split(/\r?\n/)) {
+        const idx = line.indexOf(':');
+        if (idx > 0) {
+          const k = line.slice(0, idx).trim();
+          const v = line.slice(idx + 1).trim().replace(/^["']|["']$/g, '');
+          meta[k] = v;
+        }
+      }
+    }
+    const article: ArticleMeta = {
+      slug,
+      title: meta.title || slug,
+      description: meta.description || '',
+      directAnswer: meta.directAnswer || meta.description || '',
+      badgeLabel: meta.badgeLabel || '原创指南',
+      category: meta.category || '消费指南',
+      lastModified: meta.lastModified || SITE_CONFIG.buildDate,
+      bodyMd,
+    };
+    return { params: { slug }, props: { article } };
+  });
+}
+
+const { article } = Astro.props as { article: ArticleMeta };
+const bodyHtml = await marked.parse(article.bodyMd);
+const faqs = (articleFaqs as Record<string, Array<{ q: string; a: string }>>)[article.slug] || [];
+const refs = (officialRefs.articles as Record<string, Array<{ label: string; url: string }>>)[article.slug] || [];
+---
+<TopicPageLayout
+  title={`${article.title} | VPN选购清单`}
+  description={article.description}
+  h1={article.title}
+  canonicalPath={`/articles/${article.slug}/`}
+  breadcrumbGroup={{ label: '文章中心', href: '/articles/' }}
+  badgeLabel={`${article.category} · ${article.badgeLabel}`}
+  directAnswer={article.directAnswer}
+  lastModified={article.lastModified}
+  faqs={faqs}
+  relatedLinks={[
+    { label: 'VPN试用检查清单', href: '/tools/trial-checklist/', desc: '把检查方法落到真实记录' },
+    { label: '个人试用笔记', href: '/tools/trial-notes/', desc: '仅本地保存个人观察' },
+    { label: '万字支柱研究', href: '/research/vpn-buying-checklist/', desc: '阅读完整17章选购体系' },
+  ]}
+>
+  <Fragment set:html={bodyHtml} />
+  {refs.length > 0 && (
+    <section aria-labelledby="refs-heading" style="margin-top:1.8rem;" data-exclude-wordcount="true">
+      <h2 id="refs-heading">一手官方与标准参考来源</h2>
+      <ul>
+        {refs.map((r) => (
+          <li>
+            <a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a>
+            <span style="font-size:0.8rem; color:#526982;">（核验日期：{officialRefs.verifiedOn}）</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</TopicPageLayout>

@@ -1,0 +1,61 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="轻度使用 - 低频用户如何选择月付、免费版与一次性流量包 | VPN选购清单"
+  description="偶尔出差、查资料或留作备用的轻度用户，如何避免为每月过期清零的高额周期套餐多花冤枉钱。"
+  h1="轻度使用场景：低频成本与周期选择"
+  canonicalPath="/scenes/light-use/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B08 · A P1 场景专题"
+  directAnswer="如果你一年只集中使用 1–3 个月、或者每月流量不到 15 GB，买“月度自动清零的高额年付套餐”往往最浪费。优先在正规透明免费版、按需手动单月购买与一次性总量包三者之间做总现金流对比。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '免费与付费方案对比', href: '/free-vs-paid/', desc: '辨别免费层限制' },
+    { label: '费用试算器', href: '/tools/cost/', desc: '按实际使用月数比较支出' },
+    { label: '光速云（JC-001）档案示例', href: '/brands/guangsuyun/', desc: '对照永久总量包 vs 年付轻量B版' },
+  ]}
+>
+  <h2>三种低频省钱路径对比</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="轻度使用方案对比">
+    <table class="data-table">
+      <caption>根据实际使用频次选计费模型</caption>
+      <thead>
+        <tr>
+          <th scope="col">路径</th>
+          <th scope="col">适合人群</th>
+          <th scope="col">最大优点</th>
+          <th scope="col">核心风险</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">透明免费版</th>
+          <td>极低频查阅、接受限速或有限地区</td>
+          <td>零资金沉没成本</td>
+          <td>并发受限；不可选不明来源免费 App</td>
+        </tr>
+        <tr>
+          <th scope="row">按需单月购买</th>
+          <td>仅在出差或特定月份需要</td>
+          <td>不用即停，风险锁在单月</td>
+          <td>注意关闭自动续费；折算月均较高</td>
+        </tr>
+        <tr>
+          <th scope="row">一次性不限时流量包</th>
+          <td>全年分散使用、偶发备用</td>
+          <td>未用额度不随月份清零</td>
+          <td>首付较高，需承担服务商长期变动风险</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>账本示例：年付轻量 vs 一次性总量</h2>
+  <p>
+    以数据库 <code>JC-001</code>（光速云）公开资料为例：<strong>轻量B版</strong>为 <code>99 元/年（69 GB/月，每30天刷新）</code>，<strong>致敬斯诺克147永久C套餐</strong>为 <code>147 元/次（共 247 GB 总量）</code>。若你全年总用量只有 80 GB 且分散在 10 个月，轻量B版虽然首付少 48 元，但第二年仍需再次续费且每期剩余额度清零；而一次性总量包只有在服务商持续正常运营前提下才体现跨年价值——这就是为什么低频用户仍必须控制首付金额并保留备用方案。
+  </p>
+  <DeepTopicSection fileKey="scene-light-use" />
+</TopicPageLayout>

@@ -1,0 +1,12 @@
+{
+  "generatedAt": "2026-12-30",
+  "promoEnabled": true,
+  "distFileCount": 410,
+  "localPathHits": 0,
+  "rawArtifactLeaks": 0,
+  "promoLinksFound": 34,
+  "promoBadRel": 0,
+  "nonPromoAffiliateLeaks": 0,
+  "status": "PASS",
+  "errors": []
+}

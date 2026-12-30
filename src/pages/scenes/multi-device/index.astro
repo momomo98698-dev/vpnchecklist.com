@@ -1,0 +1,67 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="多设备 - 区分设备数、同时在线、来源IP与共享许可 | VPN选购清单"
+  description="不要把“不限设备数量”误解为允许随意共享账号。用五列核查口径搞清多设备并发、家庭共用与路由器计入规则。"
+  h1="多设备场景：同时在线与并发限制核对"
+  canonicalPath="/scenes/multi-device/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B03 · A P1 场景专题"
+  directAnswer="购买前务必把“安装设备数”“同时在线设备数”“同时来源 IP 数”“连接并发数”和“是否允许他人共享”拆开核对。资料里只要有一项写着未知，就绝不能推断为无限。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '路由器兼容核对', href: '/scenes/router/', desc: '单路由器是否视为一台设备' },
+    { label: '多设备研究方法（阻塞说明）', href: '/research/multi-device-study/', desc: '了解实测记录模板' },
+    { label: '服务对比器', href: '/compare/', desc: '横向比对设备限制字段' },
+  ]}
+>
+  <h2>五列多设备核查表</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="多设备限制五维核查">
+    <table class="data-table">
+      <caption>任何一项未在官方条款写明均按“未知”处理</caption>
+      <thead>
+        <tr>
+          <th scope="col">维度</th>
+          <th scope="col">真实含义</th>
+          <th scope="col">常见误解</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">可安装/绑定设备数</th>
+          <td>账号下允许登录或导入订阅的终端总数</td>
+          <td>误以为绑 10 台就允许 10 台同时传输</td>
+        </tr>
+        <tr>
+          <th scope="row">同时在线数</th>
+          <td>同一时刻保持活跃连接的终端上限</td>
+          <td>把“不限设备”等同为多人同时大流量并发</td>
+        </tr>
+        <tr>
+          <th scope="row">来源 IP 数限制</th>
+          <td>常见机场限制同一订阅同时出现的公网出口 IP 数量</td>
+          <td>忽略家庭 Wi-Fi 与手机蜂窝切换会瞬间产生双 IP</td>
+        </tr>
+        <tr>
+          <th scope="row">连接并发数</th>
+          <td>瞬时 TCP/UDP 会话总数上限</td>
+          <td>忽略 P2P、爬虫或同步盘会瞬间打满并发触发封禁</td>
+        </tr>
+        <tr>
+          <th scope="row">共享与转借许可</th>
+          <td>条款是否仅限个人或同家庭住址使用</td>
+          <td>把合租拼车当成合法默认权益，导致无退款封号</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>客户端跨平台授权同样需要分开查</h2>
+  <p>
+    即使网络服务允许同时在线多台设备，部分付费第三方客户端（如 iOS 端的 Surge 5 与 macOS 端的 Surge Mac）需要<strong>分别购买授权</strong>。在规划家庭或个人双机预算时，请把软件授权费一并计入<a href="/tools/cost/">费用试算器</a>。
+  </p>
+  <DeepTopicSection fileKey="scene-multi-device" />
+</TopicPageLayout>

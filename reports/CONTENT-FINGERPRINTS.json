@@ -1,0 +1,862 @@
+{
+  "generatedAt": "2026-12-30",
+  "pageCount": 171,
+  "crossSiteCheck": "NOT_RUN_no_sibling_site_body",
+  "fingerprints": [
+    {
+      "url": "/404.html",
+      "sha256Prefix": "f9d437b6e2358cc3",
+      "dedupHan": 60
+    },
+    {
+      "url": "/about/",
+      "sha256Prefix": "19f478174d519f41",
+      "dedupHan": 345
+    },
+    {
+      "url": "/airport-recommend/",
+      "sha256Prefix": "9bde1c7a875b8f06",
+      "dedupHan": 2641
+    },
+    {
+      "url": "/annual/",
+      "sha256Prefix": "90af7dc050104a9d",
+      "dedupHan": 2402
+    },
+    {
+      "url": "/articles/airport-plan-real-cost/",
+      "sha256Prefix": "4c2e2e5640f04db6",
+      "dedupHan": 1106
+    },
+    {
+      "url": "/articles/airport-refund-and-quota-rules/",
+      "sha256Prefix": "1acb85de41a0d180",
+      "dedupHan": 1075
+    },
+    {
+      "url": "/articles/airport-trial-checklist/",
+      "sha256Prefix": "3b3eb14f2a6cfddc",
+      "dedupHan": 987
+    },
+    {
+      "url": "/articles/apple-subscription-management/",
+      "sha256Prefix": "b9e9bf8f94c516e8",
+      "dedupHan": 1134
+    },
+    {
+      "url": "/articles/credit-card-chargeback-vs-refund/",
+      "sha256Prefix": "8e14f281192e5006",
+      "dedupHan": 1091
+    },
+    {
+      "url": "/articles/family-and-multi-device-limits/",
+      "sha256Prefix": "08ba1313ea70416e",
+      "dedupHan": 900
+    },
+    {
+      "url": "/articles/free-vpn-risks-and-limits/",
+      "sha256Prefix": "d47b81e3e43bf7fb",
+      "dedupHan": 1138
+    },
+    {
+      "url": "/articles/google-play-refund-guide/",
+      "sha256Prefix": "9a10ddaf6d9c2015",
+      "dedupHan": 1161
+    },
+    {
+      "url": "/articles/how-to-read-audit-reports/",
+      "sha256Prefix": "9605877c6d1dd743",
+      "dedupHan": 1086
+    },
+    {
+      "url": "/articles/",
+      "sha256Prefix": "208bfe702e9a75a1",
+      "dedupHan": 951
+    },
+    {
+      "url": "/articles/latency-jitter-packet-loss/",
+      "sha256Prefix": "d1eeac582cc2d1e4",
+      "dedupHan": 934
+    },
+    {
+      "url": "/articles/monthly-vs-annual-math/",
+      "sha256Prefix": "ba9cb56cd1538f84",
+      "dedupHan": 1020
+    },
+    {
+      "url": "/articles/openwrt-router-vpn-compatibility/",
+      "sha256Prefix": "d7f1ed9d768c4eda",
+      "dedupHan": 1051
+    },
+    {
+      "url": "/articles/personal-trial-record-template/",
+      "sha256Prefix": "06f81bcb0781e128",
+      "dedupHan": 1334
+    },
+    {
+      "url": "/articles/traffic-multiplier-and-billing/",
+      "sha256Prefix": "6bc4b1999a8e44f8",
+      "dedupHan": 1036
+    },
+    {
+      "url": "/articles/trial-decision-framework/",
+      "sha256Prefix": "8a92d332c0031f88",
+      "dedupHan": 1088
+    },
+    {
+      "url": "/articles/vpn-free-trial-vs-money-back/",
+      "sha256Prefix": "3a3f0936a45b8f98",
+      "dedupHan": 1119
+    },
+    {
+      "url": "/articles/vpn-renewal-price-trap/",
+      "sha256Prefix": "0be4ffd31ffcf919",
+      "dedupHan": 1123
+    },
+    {
+      "url": "/articles/vpn-vs-airport-vs-proxy/",
+      "sha256Prefix": "924b31ce8769ec6e",
+      "dedupHan": 1192
+    },
+    {
+      "url": "/brands/breezenet/",
+      "sha256Prefix": "ac64cbe160b5bba0",
+      "dedupHan": 347
+    },
+    {
+      "url": "/brands/civetnet/",
+      "sha256Prefix": "cfffb5854577cba0",
+      "dedupHan": 339
+    },
+    {
+      "url": "/brands/dalaoyun/",
+      "sha256Prefix": "93049c3746b283f4",
+      "dedupHan": 332
+    },
+    {
+      "url": "/brands/edgenova/",
+      "sha256Prefix": "88ce58852df688cc",
+      "dedupHan": 403
+    },
+    {
+      "url": "/brands/ermaoyun/",
+      "sha256Prefix": "b68665cd09d6c48a",
+      "dedupHan": 381
+    },
+    {
+      "url": "/brands/firefly/",
+      "sha256Prefix": "7b28052b62a928a4",
+      "dedupHan": 297
+    },
+    {
+      "url": "/brands/flashleap/",
+      "sha256Prefix": "683d40ac4516d630",
+      "dedupHan": 328
+    },
+    {
+      "url": "/brands/flycat/",
+      "sha256Prefix": "2d1985a613f5a377",
+      "dedupHan": 334
+    },
+    {
+      "url": "/brands/globalcloud/",
+      "sha256Prefix": "7883a84523623e9d",
+      "dedupHan": 411
+    },
+    {
+      "url": "/brands/guangnianti/",
+      "sha256Prefix": "74b965bc24ebb704",
+      "dedupHan": 336
+    },
+    {
+      "url": "/brands/guangsuyun/",
+      "sha256Prefix": "da5329644a4d1e14",
+      "dedupHan": 605
+    },
+    {
+      "url": "/brands/huanqiuti/",
+      "sha256Prefix": "4120154c72e9a067",
+      "dedupHan": 509
+    },
+    {
+      "url": "/brands/",
+      "sha256Prefix": "8ffec03103ca66ba",
+      "dedupHan": 703
+    },
+    {
+      "url": "/brands/invisible/",
+      "sha256Prefix": "0a50f5f6472b037d",
+      "dedupHan": 345
+    },
+    {
+      "url": "/brands/jc-035/",
+      "sha256Prefix": "13bc2f234689f530",
+      "dedupHan": 304
+    },
+    {
+      "url": "/brands/jc-036/",
+      "sha256Prefix": "5511ad71969911f0",
+      "dedupHan": 323
+    },
+    {
+      "url": "/brands/jc-037/",
+      "sha256Prefix": "a87f8ec3d6ea4369",
+      "dedupHan": 298
+    },
+    {
+      "url": "/brands/jc-038/",
+      "sha256Prefix": "01f05f9eea00d6b5",
+      "dedupHan": 285
+    },
+    {
+      "url": "/brands/jc-039/",
+      "sha256Prefix": "f74ca0f9f833f608",
+      "dedupHan": 289
+    },
+    {
+      "url": "/brands/jc-040/",
+      "sha256Prefix": "c78fc9c84076bd98",
+      "dedupHan": 335
+    },
+    {
+      "url": "/brands/jc-041/",
+      "sha256Prefix": "f9dd1184906c1bd3",
+      "dedupHan": 309
+    },
+    {
+      "url": "/brands/jc-042/",
+      "sha256Prefix": "e627c7737cce3195",
+      "dedupHan": 331
+    },
+    {
+      "url": "/brands/jc-043/",
+      "sha256Prefix": "2507b93172ddd695",
+      "dedupHan": 297
+    },
+    {
+      "url": "/brands/jc-044/",
+      "sha256Prefix": "a765fb70d66d6f80",
+      "dedupHan": 310
+    },
+    {
+      "url": "/brands/jc-045/",
+      "sha256Prefix": "7e08b714189e28e8",
+      "dedupHan": 324
+    },
+    {
+      "url": "/brands/jc-046/",
+      "sha256Prefix": "64ab87488a32c7eb",
+      "dedupHan": 322
+    },
+    {
+      "url": "/brands/jc-047/",
+      "sha256Prefix": "bb07b62800097f3a",
+      "dedupHan": 292
+    },
+    {
+      "url": "/brands/jc-048/",
+      "sha256Prefix": "99d1f4373ad3273b",
+      "dedupHan": 328
+    },
+    {
+      "url": "/brands/jc-049/",
+      "sha256Prefix": "ce1262d4404d8966",
+      "dedupHan": 285
+    },
+    {
+      "url": "/brands/jc-050/",
+      "sha256Prefix": "65f8f1ad4f9c8832",
+      "dedupHan": 317
+    },
+    {
+      "url": "/brands/jc-051/",
+      "sha256Prefix": "8127f19be1987dfd",
+      "dedupHan": 306
+    },
+    {
+      "url": "/brands/jc-052/",
+      "sha256Prefix": "77bc1e7d639c6957",
+      "dedupHan": 288
+    },
+    {
+      "url": "/brands/jc-053/",
+      "sha256Prefix": "ebb14f6f45b97110",
+      "dedupHan": 303
+    },
+    {
+      "url": "/brands/jc-054/",
+      "sha256Prefix": "c53f76aea9e23329",
+      "dedupHan": 352
+    },
+    {
+      "url": "/brands/jc-055/",
+      "sha256Prefix": "f6ffad631c63f700",
+      "dedupHan": 325
+    },
+    {
+      "url": "/brands/jc-056/",
+      "sha256Prefix": "5cf4c04dea7eb988",
+      "dedupHan": 298
+    },
+    {
+      "url": "/brands/jc-057/",
+      "sha256Prefix": "8bd3c443bf63bb45",
+      "dedupHan": 315
+    },
+    {
+      "url": "/brands/jc-058/",
+      "sha256Prefix": "959b165607041091",
+      "dedupHan": 321
+    },
+    {
+      "url": "/brands/jc-059/",
+      "sha256Prefix": "fde2f70d09d4e880",
+      "dedupHan": 322
+    },
+    {
+      "url": "/brands/jc-060/",
+      "sha256Prefix": "1703ad9515ae61aa",
+      "dedupHan": 296
+    },
+    {
+      "url": "/brands/jc-061/",
+      "sha256Prefix": "afde0c6c1f1dd7f9",
+      "dedupHan": 296
+    },
+    {
+      "url": "/brands/jc-062/",
+      "sha256Prefix": "d3bf17ab1fb5135c",
+      "dedupHan": 296
+    },
+    {
+      "url": "/brands/jc-063/",
+      "sha256Prefix": "8d88bc9c0e7bd204",
+      "dedupHan": 319
+    },
+    {
+      "url": "/brands/jc-064/",
+      "sha256Prefix": "b4e187d9af9b2e7b",
+      "dedupHan": 313
+    },
+    {
+      "url": "/brands/jc-065/",
+      "sha256Prefix": "fdbb6ba26947171b",
+      "dedupHan": 308
+    },
+    {
+      "url": "/brands/jc-066/",
+      "sha256Prefix": "814b28c9db188bb7",
+      "dedupHan": 295
+    },
+    {
+      "url": "/brands/jc-067/",
+      "sha256Prefix": "d6691c0c16ec10c4",
+      "dedupHan": 277
+    },
+    {
+      "url": "/brands/jc-068/",
+      "sha256Prefix": "ed2628964650f29b",
+      "dedupHan": 329
+    },
+    {
+      "url": "/brands/jc-069/",
+      "sha256Prefix": "70fb119dd6146119",
+      "dedupHan": 307
+    },
+    {
+      "url": "/brands/jc-070/",
+      "sha256Prefix": "ab8d81b03861dc79",
+      "dedupHan": 299
+    },
+    {
+      "url": "/brands/jc-071/",
+      "sha256Prefix": "551a74098f74bca0",
+      "dedupHan": 284
+    },
+    {
+      "url": "/brands/jc-072/",
+      "sha256Prefix": "d739f8e1487a866d",
+      "dedupHan": 321
+    },
+    {
+      "url": "/brands/jc-073/",
+      "sha256Prefix": "a160d805081cc2fe",
+      "dedupHan": 279
+    },
+    {
+      "url": "/brands/jc-074/",
+      "sha256Prefix": "e0c0f99bccf70b41",
+      "dedupHan": 296
+    },
+    {
+      "url": "/brands/jc-075/",
+      "sha256Prefix": "47ebce97f8b6ae89",
+      "dedupHan": 313
+    },
+    {
+      "url": "/brands/jc-076/",
+      "sha256Prefix": "ab53f8459f757d7f",
+      "dedupHan": 292
+    },
+    {
+      "url": "/brands/jc-077/",
+      "sha256Prefix": "ffbd71cb21d581be",
+      "dedupHan": 321
+    },
+    {
+      "url": "/brands/jc-078/",
+      "sha256Prefix": "b1968292c35c6480",
+      "dedupHan": 313
+    },
+    {
+      "url": "/brands/jc-079/",
+      "sha256Prefix": "fc679d6259f3af86",
+      "dedupHan": 327
+    },
+    {
+      "url": "/brands/jilianyun/",
+      "sha256Prefix": "2d80450349f01f77",
+      "dedupHan": 650
+    },
+    {
+      "url": "/brands/kexinyun/",
+      "sha256Prefix": "b36dc02e5d366be9",
+      "dedupHan": 384
+    },
+    {
+      "url": "/brands/kuaili/",
+      "sha256Prefix": "cd6c14cfc8b37504",
+      "dedupHan": 335
+    },
+    {
+      "url": "/brands/lingdongcloud/",
+      "sha256Prefix": "6d73dcefb342a713",
+      "dedupHan": 336
+    },
+    {
+      "url": "/brands/liulianyun/",
+      "sha256Prefix": "c6077fc1df2e0861",
+      "dedupHan": 343
+    },
+    {
+      "url": "/brands/roxi/",
+      "sha256Prefix": "45a900f41cd23513",
+      "dedupHan": 334
+    },
+    {
+      "url": "/brands/shandianshu/",
+      "sha256Prefix": "2be974794894c389",
+      "dedupHan": 333
+    },
+    {
+      "url": "/brands/shenxing/",
+      "sha256Prefix": "a9a06203350a9f3e",
+      "dedupHan": 345
+    },
+    {
+      "url": "/brands/sogoyun/",
+      "sha256Prefix": "6a916967a874a505",
+      "dedupHan": 458
+    },
+    {
+      "url": "/brands/speedworld/",
+      "sha256Prefix": "af2d181bd6a9fdfb",
+      "dedupHan": 425
+    },
+    {
+      "url": "/brands/tiziyun/",
+      "sha256Prefix": "4bcf0eb008bf9339",
+      "dedupHan": 349
+    },
+    {
+      "url": "/brands/twilight/",
+      "sha256Prefix": "6f501898e31d796f",
+      "dedupHan": 361
+    },
+    {
+      "url": "/brands/u1s1/",
+      "sha256Prefix": "106b6cb0bb5f6786",
+      "dedupHan": 301
+    },
+    {
+      "url": "/brands/wavenet/",
+      "sha256Prefix": "0c021197a7a66482",
+      "dedupHan": 327
+    },
+    {
+      "url": "/brands/weitu/",
+      "sha256Prefix": "eb7399482d5ff22c",
+      "dedupHan": 339
+    },
+    {
+      "url": "/brands/worryfree/",
+      "sha256Prefix": "b6c4750dab843d3e",
+      "dedupHan": 361
+    },
+    {
+      "url": "/brands/xiaoming-cloud/",
+      "sha256Prefix": "3d311e42f530f35b",
+      "dedupHan": 322
+    },
+    {
+      "url": "/brands/xingdaomeng/",
+      "sha256Prefix": "0d7050a02f132962",
+      "dedupHan": 346
+    },
+    {
+      "url": "/brands/yifanyun/",
+      "sha256Prefix": "ec6b973043685ce5",
+      "dedupHan": 342
+    },
+    {
+      "url": "/brands/yunjiexian/",
+      "sha256Prefix": "3c337b2ef7c565f0",
+      "dedupHan": 329
+    },
+    {
+      "url": "/brands/yuzoucloud/",
+      "sha256Prefix": "2192bf8d22a0c7bf",
+      "dedupHan": 339
+    },
+    {
+      "url": "/clients/clash-meta-for-android/",
+      "sha256Prefix": "e96e3bec093b3cdc",
+      "dedupHan": 457
+    },
+    {
+      "url": "/clients/clash-mi/",
+      "sha256Prefix": "56c1958c227363f9",
+      "dedupHan": 449
+    },
+    {
+      "url": "/clients/clash-nyanpasu/",
+      "sha256Prefix": "32cac015b528a93b",
+      "dedupHan": 461
+    },
+    {
+      "url": "/clients/clash-party/",
+      "sha256Prefix": "f5283a06e1b05f40",
+      "dedupHan": 460
+    },
+    {
+      "url": "/clients/clash-verge-rev/",
+      "sha256Prefix": "3560b65523edbd08",
+      "dedupHan": 441
+    },
+    {
+      "url": "/clients/flclash/",
+      "sha256Prefix": "92bf34c3f1780b73",
+      "dedupHan": 457
+    },
+    {
+      "url": "/clients/hiddify/",
+      "sha256Prefix": "32668a6b910c20df",
+      "dedupHan": 466
+    },
+    {
+      "url": "/clients/homeproxy/",
+      "sha256Prefix": "43ec9727e8950cce",
+      "dedupHan": 457
+    },
+    {
+      "url": "/clients/",
+      "sha256Prefix": "4da37e00186f59b2",
+      "dedupHan": 2197
+    },
+    {
+      "url": "/clients/karing/",
+      "sha256Prefix": "83dd59c529aa641d",
+      "dedupHan": 438
+    },
+    {
+      "url": "/clients/nekobox-android/",
+      "sha256Prefix": "8c60fee63832406f",
+      "dedupHan": 467
+    },
+    {
+      "url": "/clients/nikki/",
+      "sha256Prefix": "098267ed21f74e6e",
+      "dedupHan": 463
+    },
+    {
+      "url": "/clients/oneclick/",
+      "sha256Prefix": "8fe205c096029c4d",
+      "dedupHan": 442
+    },
+    {
+      "url": "/clients/openclash/",
+      "sha256Prefix": "b3ef46f98b205750",
+      "dedupHan": 457
+    },
+    {
+      "url": "/clients/passwall2/",
+      "sha256Prefix": "e11ba91c565e5f19",
+      "dedupHan": 452
+    },
+    {
+      "url": "/clients/potatso/",
+      "sha256Prefix": "da8aa3c446e496f3",
+      "dedupHan": 452
+    },
+    {
+      "url": "/clients/quantumult-x/",
+      "sha256Prefix": "6834ae100aa6f4fd",
+      "dedupHan": 455
+    },
+    {
+      "url": "/clients/shadowrocket/",
+      "sha256Prefix": "1e5336f6597fe850",
+      "dedupHan": 459
+    },
+    {
+      "url": "/clients/sing-box-android/",
+      "sha256Prefix": "6694053f7577f4cf",
+      "dedupHan": 439
+    },
+    {
+      "url": "/clients/sing-box-desktop/",
+      "sha256Prefix": "7e04821f4096ca91",
+      "dedupHan": 448
+    },
+    {
+      "url": "/clients/sing-box-ios/",
+      "sha256Prefix": "b3a1a2e44cc0e6b7",
+      "dedupHan": 442
+    },
+    {
+      "url": "/clients/sing-box-macos/",
+      "sha256Prefix": "32c6f2bf69104f8e",
+      "dedupHan": 442
+    },
+    {
+      "url": "/clients/stash/",
+      "sha256Prefix": "e7978f7dfb6966b6",
+      "dedupHan": 459
+    },
+    {
+      "url": "/clients/streisand/",
+      "sha256Prefix": "398cc603ad1906f5",
+      "dedupHan": 442
+    },
+    {
+      "url": "/clients/surge-ios/",
+      "sha256Prefix": "cd031ccf2ed5d9ab",
+      "dedupHan": 438
+    },
+    {
+      "url": "/clients/surge-mac/",
+      "sha256Prefix": "e0ea29492aa41aab",
+      "dedupHan": 444
+    },
+    {
+      "url": "/clients/v2raya/",
+      "sha256Prefix": "612121f265b17e62",
+      "dedupHan": 462
+    },
+    {
+      "url": "/clients/v2rayn/",
+      "sha256Prefix": "b9de9b77020e6a3c",
+      "dedupHan": 453
+    },
+    {
+      "url": "/clients/v2rayng/",
+      "sha256Prefix": "0cbd78ad32dc79eb",
+      "dedupHan": 434
+    },
+    {
+      "url": "/compare/",
+      "sha256Prefix": "ff381cc3cec6a1e6",
+      "dedupHan": 912
+    },
+    {
+      "url": "/contact/",
+      "sha256Prefix": "029ca42c04f18eb1",
+      "dedupHan": 239
+    },
+    {
+      "url": "/disclosure/",
+      "sha256Prefix": "f7105937e4502d3d",
+      "dedupHan": 221
+    },
+    {
+      "url": "/editorial-policy/",
+      "sha256Prefix": "13dcebf13154f6a7",
+      "dedupHan": 273
+    },
+    {
+      "url": "/free-vs-paid/",
+      "sha256Prefix": "55fd17a2f5389564",
+      "dedupHan": 2245
+    },
+    {
+      "url": "/guides/cancel-subscription/",
+      "sha256Prefix": "e7afc263648bbbab",
+      "dedupHan": 1632
+    },
+    {
+      "url": "/guides/connection-test/",
+      "sha256Prefix": "e1ade27c041c3ce1",
+      "dedupHan": 1754
+    },
+    {
+      "url": "/guides/kill-switch/",
+      "sha256Prefix": "8fd6239173f26d54",
+      "dedupHan": 1555
+    },
+    {
+      "url": "/guides/no-logs-audit/",
+      "sha256Prefix": "9b377fd45e1a287b",
+      "dedupHan": 1606
+    },
+    {
+      "url": "/guides/privacy/",
+      "sha256Prefix": "76210b7044376c46",
+      "dedupHan": 2336
+    },
+    {
+      "url": "/guides/refund/",
+      "sha256Prefix": "818fb8f76c3eaf65",
+      "dedupHan": 2361
+    },
+    {
+      "url": "/guides/subscription-channels/",
+      "sha256Prefix": "41482de7652ad70a",
+      "dedupHan": 1286
+    },
+    {
+      "url": "/",
+      "sha256Prefix": "9dcc2e511dc5fd23",
+      "dedupHan": 913
+    },
+    {
+      "url": "/methodology/",
+      "sha256Prefix": "02542f8a4bc61a11",
+      "dedupHan": 2388
+    },
+    {
+      "url": "/monthly/",
+      "sha256Prefix": "31bafb6d18062992",
+      "dedupHan": 2595
+    },
+    {
+      "url": "/pricing/",
+      "sha256Prefix": "25c21ebe0ecdfb7f",
+      "dedupHan": 747
+    },
+    {
+      "url": "/privacy/",
+      "sha256Prefix": "564a2a74103923f4",
+      "dedupHan": 306
+    },
+    {
+      "url": "/research/",
+      "sha256Prefix": "173d5c955b34ba07",
+      "dedupHan": 1220
+    },
+    {
+      "url": "/research/multi-device-study/",
+      "sha256Prefix": "2256e207d2b21c78",
+      "dedupHan": 1156
+    },
+    {
+      "url": "/research/transparency-study/",
+      "sha256Prefix": "b10c91feb235231e",
+      "dedupHan": 1282
+    },
+    {
+      "url": "/research/trial-and-refund-study/",
+      "sha256Prefix": "4ed324cd8c60ad4a",
+      "dedupHan": 1293
+    },
+    {
+      "url": "/research/vpn-buying-checklist/",
+      "sha256Prefix": "08b10b23c7e6e58f",
+      "dedupHan": 15189
+    },
+    {
+      "url": "/reviews/",
+      "sha256Prefix": "c9626cd023468488",
+      "dedupHan": 881
+    },
+    {
+      "url": "/scenes/desktop/",
+      "sha256Prefix": "55054548c6fdf1a3",
+      "dedupHan": 1590
+    },
+    {
+      "url": "/scenes/light-use/",
+      "sha256Prefix": "b28b942e395ceb96",
+      "dedupHan": 1260
+    },
+    {
+      "url": "/scenes/meeting/",
+      "sha256Prefix": "031d8c649bad312b",
+      "dedupHan": 1275
+    },
+    {
+      "url": "/scenes/mobile/",
+      "sha256Prefix": "b169a6a81de51d2e",
+      "dedupHan": 1662
+    },
+    {
+      "url": "/scenes/multi-device/",
+      "sha256Prefix": "6e34f842416c4bbf",
+      "dedupHan": 1103
+    },
+    {
+      "url": "/scenes/remote-work/",
+      "sha256Prefix": "bef9abf6aab267c0",
+      "dedupHan": 1177
+    },
+    {
+      "url": "/scenes/router/",
+      "sha256Prefix": "e4618915d30b047a",
+      "dedupHan": 1673
+    },
+    {
+      "url": "/scenes/streaming/",
+      "sha256Prefix": "cb325a940aebae21",
+      "dedupHan": 1335
+    },
+    {
+      "url": "/search/",
+      "sha256Prefix": "6c49771e0908a5c0",
+      "dedupHan": 67
+    },
+    {
+      "url": "/sitemap/",
+      "sha256Prefix": "74356ea759d1c0ca",
+      "dedupHan": 749
+    },
+    {
+      "url": "/tools/cost/",
+      "sha256Prefix": "b6eb08f33e56d4bc",
+      "dedupHan": 296
+    },
+    {
+      "url": "/tools/",
+      "sha256Prefix": "e3bd0db52b96daa9",
+      "dedupHan": 346
+    },
+    {
+      "url": "/tools/refund-check/",
+      "sha256Prefix": "92c89c78892a51fc",
+      "dedupHan": 87
+    },
+    {
+      "url": "/tools/trial-checklist/",
+      "sha256Prefix": "5cd75e8933f1a603",
+      "dedupHan": 224
+    },
+    {
+      "url": "/tools/trial-notes/",
+      "sha256Prefix": "91da00cbbf2c016e",
+      "dedupHan": 164
+    },
+    {
+      "url": "/vpn-recommend/",
+      "sha256Prefix": "81f0ce0ce743fca0",
+      "dedupHan": 2704
+    }
+  ]
+}

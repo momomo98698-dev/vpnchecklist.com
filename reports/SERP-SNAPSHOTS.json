@@ -1,0 +1,22 @@
+{
+  "updatedAt": "2026-12-30",
+  "targetMarkets": {
+    "P0": [
+      "Bing 中国大陆简体",
+      "Google 全球中文简体"
+    ],
+    "P1": [
+      "Google 中国香港",
+      "Google 新加坡",
+      "Google 中国台湾（繁体优先）"
+    ],
+    "P2": [
+      "Google 美国",
+      "Google 日本",
+      "Google 马来西亚（补充）"
+    ]
+  },
+  "baselineNote": "前期普通公开检索20个查询、候选主机名40个、读取11个重点页面；指定地区直接排名快照为0，不得伪造Google或Bing地区名次。",
+  "snapshotCount": 0,
+  "snapshots": []
+}

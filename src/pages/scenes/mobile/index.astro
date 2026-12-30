@@ -1,0 +1,40 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="手机使用 - iOS与Android试用VPN权限、切网与订阅检查 | VPN选购清单"
+  description="针对 iPhone/iPad 和 Android 手机用户的 VPN 试用清单：核对商店地区、系统 VPN 权限、锁屏断线、Wi-Fi/蜂窝切换与退订路径。"
+  h1="手机使用场景：Android 与 iOS 试用核对"
+  canonicalPath="/scenes/mobile/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B01 · S P0 场景专题"
+  directAnswer="手机端试用 VPN 除连接体验外，最关键的是两点：一是客户端的系统权限与后台保活（尤其 Android 锁屏断连）；二是确认账单是否走 Apple App Store 或 Google Play，卸载 App 并不会自动取消自动续费。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '客户端核对（iOS/Android）', href: '/clients/', desc: 'Shadowrocket、v2rayNG 等核验卡' },
+    { label: '取消续费指南', href: '/guides/cancel-subscription/', desc: 'Apple 与 Google Play 官方取消路径' },
+    { label: '个人试用笔记', href: '/tools/trial-notes/', desc: '记录切网与耗电观察' },
+  ]}
+>
+  <h2>iOS / iPadOS 手机试用重点</h2>
+  <ul>
+    <li><strong>区分应用购买费与网络服务费</strong>：例如 App Store 上的工具类应用（如 Shadowrocket、Stash、Surge 5）本身只包含软件授权，不包含任何节点或网络订阅。</li>
+    <li><strong>核对开发者与商店地区</strong>：同名仿冒应用频繁出现。某地区商店搜索不到不能直接推断全球下架，务必对照项目官方目录确认开发者 ID。</li>
+    <li><strong>检查系统 VPN 配置与订阅账单</strong>：订阅入口统一位于“设置 → Apple 账户 → 订阅”；申请退款需另行前往 Apple 官方 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a>。</li>
+  </ul>
+
+  <h2>Android 手机试用重点</h2>
+  <ul>
+    <li><strong>核对 CPU ABI 与包名签名</strong>：侧载官方 APK 时区分 <code>arm64-v8a</code> 与通用包，切勿安装来历不明的修改版；安装提示与已有应用冲突时先检查原包来源。</li>
+    <li><strong>锁屏断线与省电策略排查</strong>：许多定制安卓系统会后台清理常驻 VPN 进程。试用期至少测试一次锁屏 30 分钟后的重连表现，以及从 Wi-Fi 切换到 4G/5G 移动数据的过渡情况。</li>
+    <li><strong>检查权限最小化</strong>：普通 VPN 客户端只需申请创建 VPN 连接及通知等必要权限，若索要通讯录、短信、精确位置等无关权限，应标记必要项不满足。</li>
+  </ul>
+
+  <h2>手机试用双时段记录建议</h2>
+  <p>
+    建议至少覆盖“通勤蜂窝网络”与“晚间家用 Wi-Fi”两种网络环境，将切网耗时、发热/耗电主观体感、锁屏中断次数分别记入<a href="/tools/trial-notes/">个人试用笔记</a>。
+  </p>
+  <DeepTopicSection fileKey="scene-mobile" />
+</TopicPageLayout>

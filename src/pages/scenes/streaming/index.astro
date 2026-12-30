@@ -1,0 +1,33 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="在线观影 - 网络性能观察、账号资格与地区限制说明 | VPN选购清单"
+  description="说明在线观影体验排查需要区分网页可达、账号可登录与持续播放三层证据，遵守平台服务规则，不承诺绕过地区限制。"
+  h1="在线观影场景：性能观察与平台边界"
+  canonicalPath="/scenes/streaming/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B07 · A P1 场景专题"
+  directAnswer="在线视频播放卡顿或提示地区受限时，需分开核对网络吞吐、平台地区版权规则与自身账号资格。本站不承诺任何服务可长期绕过流媒体平台规则，也不将“某次网页可打开”等同为稳定可用。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '轻度使用成本对比', href: '/scenes/light-use/', desc: '避免闲置浪费高额月流量' },
+    { label: '流量倍率计算器', href: '/tools/cost/', desc: '核对高清播放的实际流量消耗' },
+    { label: '连接测试指南', href: '/guides/connection-test/', desc: '区分三层验证口径' },
+  ]}
+>
+  <h2>区分三层验证口径（别被营销截图误导）</h2>
+  <ul>
+    <li><strong>第 1 层：脚本检测或网页可达</strong>：只说明某个时间点某台节点能收到网页响应，不证明账户能登录或视频能播放。</li>
+    <li><strong>第 2 层：账号正常登录与目录加载</strong>：仍受平台地区政策、账号归属地、订阅等级及风控规则制约。</li>
+    <li><strong>第 3 层：晚间高峰持续播放</strong>：涉及持续吞吐量、解码性能、设备 Wi-Fi 质量与平台 CDN 调度，单次截图不能推断长期“4K 不卡顿”。</li>
+  </ul>
+
+  <h2>高清流量与倍率消耗估算</h2>
+  <p>
+    若你使用的是按流量计费的机场订阅，长时间观看高码率视频会迅速耗尽月度额度；遇到标注高于 1 倍的节点时，请用<a href="/tools/cost/">流量倍率计算器</a>提前核对真实扣费量，并切记<strong>已计费数据不得再次乘以倍率</strong>。此外使用第三方服务请始终遵守目标平台服务条款与当地适用法律。
+  </p>
+  <DeepTopicSection fileKey="scene-streaming" />
+</TopicPageLayout>

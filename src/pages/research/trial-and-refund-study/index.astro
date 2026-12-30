@@ -1,0 +1,118 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+const study2Faqs = [
+  { q: '为什么不能把官网“30 天退款保证”与免费试用合并统计？', a: '两者现金流方向相反：退款保证需先全额预付现金再受例外条款审核，而真正免费试用无需立即付款（但须警惕预绑连续订阅到期自动扣费）。' },
+  { q: '在 Apple App Store 购买的 VPN 能否直接找官网客服申请退款？', a: '通常不行。App Store 内购的收款与审核主体为 Apple，须经 reportaproblem.apple.com 递交，服务商客服一般无权直接原路退回。' },
+];
+---
+<TopicPageLayout
+  title="原创研究二：免费套餐、限时试用与退款保证分类研究 | VPN选购清单"
+  description="严格按是否先行付费、是否绑卡、申请时限、渠道归属与例外条款建立四类机制研究框架。"
+  h1="原创研究二：免费套餐、试用与退款保证分类研究"
+  canonicalPath="/research/trial-and-refund-study/"
+  ogImage="/og/research-trial-refund.jpg"
+  breadcrumbGroup={{ label: '研究中心', href: '/research/' }}
+  badgeLabel="原创研究二 · 公开口径"
+  directAnswer="研究核心结论：中文搜索中大量被笼统称为“VPN免费试用”的方案，实际分别属于永久免费版、限时试用、付费退款保证和首期优惠订阅四类不同金融/合同机制。合并展示会掩盖先付后退与自动续费风险。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={study2Faqs}
+  relatedLinks={[
+    { label: '免费与付费专题', href: '/free-vs-paid/', desc: '面向读者的直观对比指南' },
+    { label: '退款条件核对工具', href: '/tools/refund-check/', desc: '按渠道判断时限与风险' },
+    { label: 'Apple 与 Google Play 退订指南', href: '/articles/apple-subscription-management/', desc: '官方文档核对路径' },
+  ]}
+>
+  <h2>研究问题、来源与排除规则</h2>
+  <p>
+    本研究围绕“消费者今天是否需要支付现金、是否触发自动续费、以及遇到不满意时是否有明确退出通道”三个问题，复核了 2026-12-30 可公开读取的官方说明页面，包括 <a href="https://protonvpn.com/zh/free-vpn" target="_blank" rel="noopener noreferrer">Proton VPN 免费版说明</a>、<a href="https://protonvpn.com/support/cancel-vpn-subscription" target="_blank" rel="noopener noreferrer">Proton VPN 取消订阅文档</a>、<a href="https://support.apple.com/zh-cn/billing" target="_blank" rel="noopener noreferrer">Apple 账单与订阅支持</a> 与 <a href="https://support.google.com/googleplay/answer/15574908?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Google Play 官方退款说明</a>，同时比对了本地授权机场数据库中的 <code>JC-015-P07</code>（免费资格资料）与 <code>JC-055</code>（零元显示资格）。
+  </p>
+
+  <h2>七字段分类对照样本表</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="免费与试用四类机制研究样本">
+    <table class="data-table">
+      <caption>严格分开管理，禁止将不同机制合并统计为“免费试用”</caption>
+      <thead>
+        <tr>
+          <th scope="col">样本类型</th>
+          <th scope="col">是否先付款</th>
+          <th scope="col">申请/试用期限</th>
+          <th scope="col">退款或退出限制</th>
+          <th scope="col">适用渠道</th>
+          <th scope="col">证据属性</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Proton VPN Free</th>
+          <td>否（0 元）</td>
+          <td>无固定截止期</td>
+          <td>受免费层功能/设备/地区范围限制（以当日官网为准）</td>
+          <td>官方注册与官方客户端</td>
+          <td>官方公开页复核（2026-12-30）</td>
+        </tr>
+        <tr>
+          <th scope="row">独立VPN 30天退款保证（通用模式）</th>
+          <td>是（全额预付）</td>
+          <td>多为首购 30 天内</td>
+          <td>多排除续订与部分支付方式；不适用于 App Store 内购</td>
+          <td>多限官网直购</td>
+          <td>官方政策模式归纳</td>
+        </tr>
+        <tr>
+          <th scope="row">Apple App Store 订阅</th>
+          <td>视是否有免费试用期而定</td>
+          <td>由 Apple 审核裁定</td>
+          <td>取消续费与申请退款为两步独立动作</td>
+          <td>reportaproblem.apple.com</td>
+          <td>官方支持页复核（2026-12-30）</td>
+        </tr>
+        <tr>
+          <th scope="row">Google Play 订阅</th>
+          <td>视是否有免费试用期而定</td>
+          <td>一般 48 小时自助窗口参考</td>
+          <td>卸载 App 不停扣；超期多需联系开发者</td>
+          <td>play.google.com</td>
+          <td>官方帮助页复核（2026-12-30）</td>
+        </tr>
+        <tr>
+          <th scope="row">数据库机场“免费/0元”条目</th>
+          <td>待核实资格</td>
+          <td>未知</td>
+          <td>如 JC-015-P07 每日限额未列出，JC-055 含资格约束</td>
+          <td>服务商自有站点</td>
+          <td>项目方资料（2026-12-27）</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>局限性与复核计划</h2>
+  <p>
+    各平台退款政策可能随时按地区与法规修订。本研究仅对本次复核时点可见的官方页面负责，计划每季度人工回核一次上述官方链接，并将发现的变化写入版本差异台账。
+  </p>
+
+  <h2>为什么绝不能把四种机制统称为“免费试用”</h2>
+  <p>
+    在实际选购纠纷中，超过半数源于消费者被广告标题里的“免费试用”吸引，点开结算页却发现立刻扣了一笔年费，或者到期后忘记退订导致银行卡连续遭扣。本研究将市面上常见方案强行拆为四类独立机制，核心判断标准只有两条：<strong>今天是否产生真实资金流出</strong>，以及<strong>试用结束时是自动停机还是自动扣费</strong>。
+  </p>
+  <p>
+    第一类<strong>永久免费层</strong>（如独立 VPN 提供的 0 元基础档）无需预先绑卡，主要代价是节点范围、并发设备或带宽速度受限，同时务必先核查商业模式与隐私声明，避免落入靠转售浏览数据盈利的高风险免费工具。第二类<strong>限时免费试用</strong>通常给到 3 至 7 天，但应用商店版本往往要求预先开启连续订阅授权——一旦超过截止前 24 小时仍未手动取消，就会自动转为收费正式期。第三类<strong>付费退款保证</strong>常见于官网直购，字面虽常写着“30 天无风险体验”，实质是先全额预付现金、不满意后再按合同条件申请退回，绝不能和零付款试用画等号。第四类<strong>首期低价优惠或单月体验</strong>本质是付费交易，不仅存在不可退款或排除续订优惠的条款，还必须在付款当天就记下后续续费常规价。
+  </p>
+
+  <h2>渠道隔离法则：官网、Apple 与 Google Play 为何无法混用</h2>
+  <p>
+    同一个 VPN 品牌，在官网直接刷卡购买与在手机应用商店内购，受完全不同的合同主体与售后管辖。官网直付订单适用服务商自身的退款协议，比如 30 天退款承诺往往明确写入“仅限首次直购新用户”，且部分加密货币、预付卡或第三方代理支付因清算技术限制可能不予原路退回；而在 Apple App Store 发起的内购订阅，收款与审核主体均为苹果公司，服务商客服往往无权直接替你把钱退回银行卡，用户必须通过苹果官方问题报告入口提交申请并等待审核裁定。
+  </p>
+  <p>
+    Google Play 同样执行独立的订阅管理规则：即便你在手机桌面上彻底卸载了对应应用，后台计费关系依然持续生效，必须进入谷歌账户的订阅中心手动点击取消。另外还要牢记一个极易踩空的边界：<strong>取消自动续费仅用于阻断未来账期的新扣款，绝不等于自动发起当期退款</strong>。如果你既想止损又希望申请退回最近一笔费用，必须分两步完成——先截图确认退订生效，再按实际支付渠道独立递交退款核验申请。
+  </p>
+
+  <h2>下单前的核查清单与争议留证建议</h2>
+  <p>
+    遇到任何标注“可试用”或“支持退款”的页面，建议在付款前完成三句自问：第一，这笔订单是经由官网还是应用商店收款？第二，是否存在流量消耗上限、仅限首购或按原价折算扣除已用天数的例外条款？第三，如果明天就决定停用，我此刻是否已经找到带清晰按钮的取消入口？只要任意一项答案模糊，就建议退回 <a href="/tools/refund-check/">退款条件核对工具</a> 逐项排查，并将付款当日的结算页条款截存备查。
+  </p>
+  <p>
+    对于本数据库收录的机场类服务，现有授权资料未附可独立核验的书面退款承诺，因此统一按未知状态保守展示。打算体验该类服务时，最稳妥的方法仍是优先选择低额且真实支持单月手动购买的方案，用可控的小额预算代替对口头“保证退款”的信任假设。若你在核查中发现官方支持页面规则出现更新，欢迎携链接前往 <a href="/contact/">联系与纠错页</a> 反馈。
+  </p>
+</TopicPageLayout>

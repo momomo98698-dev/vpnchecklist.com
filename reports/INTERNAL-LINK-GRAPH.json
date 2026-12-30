@@ -1,0 +1,490 @@
+{
+  "generatedAt": "2026-12-30",
+  "totalNodes": 171,
+  "totalEdges": 7309,
+  "brokenCount": 0,
+  "orphanCount": 0,
+  "orphans": [],
+  "sampleEdges": [
+    {
+      "from": "/404.html",
+      "to": "/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/compare/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/monthly/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/annual/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/free-vs-paid/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/methodology/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/search/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/sitemap/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/tools/refund-check/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/research/vpn-buying-checklist/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/brands/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/about/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/privacy/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/editorial-policy/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/disclosure/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/contact/"
+    },
+    {
+      "from": "/404.html",
+      "to": "/sitemap/"
+    },
+    {
+      "from": "/about/",
+      "to": "/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/about/",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/about/",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/about/",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/about/",
+      "to": "/"
+    },
+    {
+      "from": "/about/",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/about/",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/about/",
+      "to": "/compare/"
+    },
+    {
+      "from": "/about/",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/about/",
+      "to": "/monthly/"
+    },
+    {
+      "from": "/about/",
+      "to": "/annual/"
+    },
+    {
+      "from": "/about/",
+      "to": "/free-vs-paid/"
+    },
+    {
+      "from": "/about/",
+      "to": "/methodology/"
+    },
+    {
+      "from": "/about/",
+      "to": "/"
+    },
+    {
+      "from": "/about/",
+      "to": "/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/about/",
+      "to": "/tools/refund-check/"
+    },
+    {
+      "from": "/about/",
+      "to": "/research/vpn-buying-checklist/"
+    },
+    {
+      "from": "/about/",
+      "to": "/brands/"
+    },
+    {
+      "from": "/about/",
+      "to": "/about/"
+    },
+    {
+      "from": "/about/",
+      "to": "/privacy/"
+    },
+    {
+      "from": "/about/",
+      "to": "/editorial-policy/"
+    },
+    {
+      "from": "/about/",
+      "to": "/disclosure/"
+    },
+    {
+      "from": "/about/",
+      "to": "/contact/"
+    },
+    {
+      "from": "/about/",
+      "to": "/sitemap/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/compare/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/monthly/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/annual/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/free-vs-paid/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/methodology/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/clients/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/monthly/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/brands/guangsuyun/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/articles/airport-refund-and-quota-rules/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/clients/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/brands/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/articles/airport-trial-checklist/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/brands/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/brands/guangsuyun/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/monthly/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/tools/refund-check/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/research/vpn-buying-checklist/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/brands/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/about/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/privacy/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/editorial-policy/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/disclosure/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/contact/"
+    },
+    {
+      "from": "/airport-recommend/",
+      "to": "/sitemap/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/tools/cost/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/tools/trial-checklist/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/tools/trial-notes/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/vpn-recommend/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/airport-recommend/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/compare/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/pricing/"
+    },
+    {
+      "from": "/annual/",
+      "to": "/monthly/"
+    }
+  ]
+}

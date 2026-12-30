@@ -1,0 +1,104 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import summaryData from '@/data/public/data-summary.json';
+
+const researchFaqs = [
+  { q: '为什么研究三（多设备实测）目前标记为 BLOCKED？', a: '因为当前执行环境缺少获授权的多设备真实测试网络。本站拒绝造假 28/90/365 天历史监控曲线，仅提前交付标准实验协议、字段规范与复算脚本。' },
+  { q: '本站三项原创研究的数据可以自行复算吗？', a: '可以。消费条件透明度研究（309/711）与成功率公式均直接基于仓内公开数据切片和本地单元测试/脚本复算，结果可逐位核验。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: researchFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="研究中心 - 万字支柱与三项独立消费研究 | VPN选购清单"
+  description="汇总 VPN选购清单 的万字核心研究支柱与三项原创研究：消费条件透明度、免费/试用/退款分类以及多设备试用研究方法。"
+  canonicalPath="/research/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '研究中心', href: '/research/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">研究中心</span>
+      </nav>
+      <h1>研究中心</h1>
+      <p class="page-lead">
+        每项研究均明确列出研究问题、数据来源、样本冻结日期、分母规则、局限与复核计划。缺乏真实授权测试环境的项目如实标记为 <code>BLOCKED</code>，绝不伪造历史监控曲线。
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.25rem;">
+      <a href="/research/vpn-buying-checklist/" class="dark-panel" style="text-decoration:none; color:#fff; border-color:var(--color-border-cyan);">
+        <span class="badge badge-cyan" style="margin-bottom:0.5rem;">S++ 万字核心支柱 · 已完成</span>
+        <h2 style="margin:0.2rem 0 0.45rem; font-size:1.45rem;">VPN选购与试用完整清单：从设备兼容、隐私政策到续费退款的全面检查指南</h2>
+        <p style="margin:0; color:#C2D7EE;">17 个完整章节，单页去重有效汉字超过 10,000 字（排除表格、代码、目录、问答与模板），涵盖购买前需求、隐私审计、续费账本、渠道退订与试用记录决策全流程。</p>
+      </a>
+
+      <div class="grid-3">
+        <a href="/research/transparency-study/" class="dark-panel" style="text-decoration:none; color:#fff; display:grid; gap:0.5rem;">
+          <span class="badge badge-ok" style="width:fit-content;">原创研究一 · 可复算</span>
+          <h3 style="margin:0; font-size:1.12rem;">消费条件透明度研究</h3>
+          <p style="margin:0; font-size:0.88rem; color:#C2D7EE;">冻结 {summaryData.brandCount} 家样本 × 9 项适用消费字段（分母 {summaryData.transparencySummary.totalDenominator}），统计可核查、冲突与未知分布。</p>
+        </a>
+
+        <a href="/research/trial-and-refund-study/" class="dark-panel" style="text-decoration:none; color:#fff; display:grid; gap:0.5rem;">
+          <span class="badge badge-ok" style="width:fit-content;">原创研究二 · 公开口径</span>
+          <h3 style="margin:0; font-size:1.12rem;">免费套餐、试用与退款保证分类研究</h3>
+          <p style="margin:0; font-size:0.88rem; color:#C2D7EE;">拆解四类获取机制与官网/Apple/Google Play 官方规则差异，拒绝混称“免费试用”。</p>
+        </a>
+
+        <a href="/research/multi-device-study/" class="dark-panel" style="text-decoration:none; color:#fff; display:grid; gap:0.5rem;">
+          <span class="badge badge-warn" style="width:fit-content;">原创研究三 · 实测 BLOCKED</span>
+          <h3 style="margin:0; font-size:1.12rem;">多设备及实际试用体验研究</h3>
+          <p style="margin:0; font-size:0.88rem; color:#C2D7EE;">完整交付实验协议、成功率公式、隔离复算脚本与记录模板；因缺授权实测网络环境，真实结论标 BLOCKED。</p>
+        </a>
+      </div>
+
+      <article class="light-article-card" style="margin-top:0.5rem;">
+        <h2>本站研究方法的核心准则与阅读顺序</h2>
+        <p>
+          大多数选购攻略容易陷入两个极端：要么只有空泛的主观评价，让人读完依然不敢付款；要么挂着来源不明的百分比榜单，把商家宣传词伪装成客观跑分。<strong>VPN选购清单研究中心</strong>坚持把“可核查的事实边界”“严格一致的统计分母”与“坦诚披露的未知缺口”放在结论前面，确保每份报告都能被读者独立核验和复算。
+        </p>
+        <p>
+          如果你是第一次访问本站准备选型，建议按照“<strong>先建立框架、再核对条款、最后亲手试用</strong>”的顺序阅读：第一步浏览万字核心支柱，一次理清 VPN、机场与代理服务的架构差异以及隐私、续费、退订全链条风险；第二步结合原创研究一与原创研究二，了解当前 79 家导入档案中哪些消费条款已可查、哪些退款和隐私链接仍属空白，避免把“免费”“试用”“退款保证”混为一谈；第三步带着原创研究三的标准化记录协议和本地 <a href="/tools/trial-notes/">个人试用笔记工具</a>，在自己的实际设备与网络时段里完成验证。
+        </p>
+
+        <h2>数据冻结、可复算与诚实阻塞管理</h2>
+        <p>
+          所有涉及品牌档案、套餐价格与透明度的统计结果均锁定在 <code>{summaryData.confirmedOn}</code> 项目方确认快照上。我们绝不悄悄用构建日期覆盖历史观察时间，也不把未知字段填成零或默认合规。对同一数据池进行的每次计算都配有本地可复算脚本与单元测试：当你发现某家服务商出现金额或设备数双值冲突时，系统会并列冻结并排除出低价排序，直至核清最新结算页。
+        </p>
+        <p>
+          对于尚未取得必要授权条件的工作——典型如跨多台真实设备的双时段连续实测、分市场真实搜索引擎位次快照以及跨站旧正文查重——研究中心严格标示为 <code>BLOCKED</code> 或 <code>NOT_RUN</code>，绝不会为了撑满图表而编造 28 天、90 天或 365 天监控折线。同时本站商业披露与研究结论物理隔离：即便关闭全部商业推广配置，上述四份研究页面中的样本分母、公式计算与局限提示仍保持逐字一致。
+        </p>
+
+        <h2>读者如何在研究基础上完成独立核查</h2>
+        <p>
+          研究文章无法替你决定最终下单哪一款产品，但能帮你把最耗费精力的盲区提前摊开。进入任一具体研究页面后，请先检查顶部的样本范围、证据属性与适用日期，确认它是否覆盖你正准备购买的服务类型（独立 VPN 应用、机场订阅或代理服务）和付款渠道（官网直购、Apple App Store 或 Google Play）。当实际结算页与旧快照不一致时，请始终以付款当日可见的官方书面条款和带日期截图为准，也欢迎通过 <a href="/contact/">联系与纠错入口</a> 提交变化线索供后续批次复核。
+        </p>
+        <p>
+          关于本站更详细的证据分级标准（A/B/C/D 四级隔离）以及反偏置回归机制，可前往 <a href="/methodology/">评测方法专题</a> 进一步查看。每一轮外部官方规则变更或新样本导入都会记录独立快照版本，方便后续追踪差异而不破坏历史结论的可追溯性。
+        </p>
+
+        <section aria-labelledby="res-faq-heading" style="margin-top:1.5rem;" data-exclude-wordcount="true">
+          <h2 id="res-faq-heading">研究中心常见问题</h2>
+          <div class="faq-list">
+            {researchFaqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

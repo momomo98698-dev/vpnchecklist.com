@@ -1,0 +1,1094 @@
+{
+  "generatedAt": "2026-12-30",
+  "count": 136,
+  "pages": [
+    {
+      "pageId": "HOME",
+      "url": "/",
+      "type": "home",
+      "depth": "S++",
+      "priority": "P0",
+      "kw": "VPN选购清单"
+    },
+    {
+      "pageId": "A01",
+      "url": "/vpn-recommend/",
+      "type": "topic",
+      "depth": "S+",
+      "priority": "P0",
+      "kw": "VPN推荐"
+    },
+    {
+      "pageId": "A02",
+      "url": "/airport-recommend/",
+      "type": "topic",
+      "depth": "S+",
+      "priority": "P0",
+      "kw": "机场推荐"
+    },
+    {
+      "pageId": "A03",
+      "url": "/compare/",
+      "type": "tool",
+      "depth": "T",
+      "priority": "P0",
+      "kw": "VPN对比"
+    },
+    {
+      "pageId": "A04",
+      "url": "/pricing/",
+      "type": "tool",
+      "depth": "T",
+      "priority": "P0",
+      "kw": "VPN套餐价格"
+    },
+    {
+      "pageId": "A05",
+      "url": "/monthly/",
+      "type": "topic",
+      "depth": "S",
+      "priority": "P1",
+      "kw": "VPN月付"
+    },
+    {
+      "pageId": "A06",
+      "url": "/annual/",
+      "type": "topic",
+      "depth": "S",
+      "priority": "P1",
+      "kw": "VPN年付"
+    },
+    {
+      "pageId": "A07",
+      "url": "/free-vs-paid/",
+      "type": "topic",
+      "depth": "S+",
+      "priority": "P0",
+      "kw": "免费VPN与付费VPN"
+    },
+    {
+      "pageId": "A08",
+      "url": "/methodology/",
+      "type": "topic",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "VPN评测方法"
+    },
+    {
+      "pageId": "B01",
+      "url": "/scenes/mobile/",
+      "type": "scene",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "手机VPN"
+    },
+    {
+      "pageId": "B02",
+      "url": "/scenes/desktop/",
+      "type": "scene",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "电脑VPN"
+    },
+    {
+      "pageId": "B03",
+      "url": "/scenes/multi-device/",
+      "type": "scene",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "VPN多设备"
+    },
+    {
+      "pageId": "B04",
+      "url": "/scenes/router/",
+      "type": "scene",
+      "depth": "S",
+      "priority": "P1",
+      "kw": "路由器VPN"
+    },
+    {
+      "pageId": "B05",
+      "url": "/scenes/remote-work/",
+      "type": "scene",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "远程办公VPN"
+    },
+    {
+      "pageId": "B06",
+      "url": "/scenes/meeting/",
+      "type": "scene",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "视频会议网络"
+    },
+    {
+      "pageId": "B07",
+      "url": "/scenes/streaming/",
+      "type": "scene",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "在线观影网络"
+    },
+    {
+      "pageId": "B08",
+      "url": "/scenes/light-use/",
+      "type": "scene",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "轻度使用VPN"
+    },
+    {
+      "pageId": "C01",
+      "url": "/guides/privacy/",
+      "type": "guide",
+      "depth": "S+",
+      "priority": "P0",
+      "kw": "VPN隐私政策"
+    },
+    {
+      "pageId": "C02",
+      "url": "/guides/no-logs-audit/",
+      "type": "guide",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "VPN日志审计"
+    },
+    {
+      "pageId": "C03",
+      "url": "/clients/",
+      "type": "hub",
+      "depth": "A",
+      "priority": "P0",
+      "kw": "VPN客户端"
+    },
+    {
+      "pageId": "C04",
+      "url": "/guides/connection-test/",
+      "type": "guide",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "VPN连接测试"
+    },
+    {
+      "pageId": "C05",
+      "url": "/guides/kill-switch/",
+      "type": "guide",
+      "depth": "S",
+      "priority": "P1",
+      "kw": "VPN断线保护"
+    },
+    {
+      "pageId": "C06",
+      "url": "/guides/cancel-subscription/",
+      "type": "guide",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "VPN取消订阅"
+    },
+    {
+      "pageId": "C07",
+      "url": "/guides/refund/",
+      "type": "guide",
+      "depth": "S+",
+      "priority": "P0",
+      "kw": "VPN退款条件"
+    },
+    {
+      "pageId": "C08",
+      "url": "/guides/subscription-channels/",
+      "type": "guide",
+      "depth": "A",
+      "priority": "P0",
+      "kw": "VPN订阅渠道"
+    },
+    {
+      "pageId": "PILLAR",
+      "url": "/research/vpn-buying-checklist/",
+      "type": "pillar",
+      "depth": "S++",
+      "priority": "P0",
+      "kw": "VPN选购与试用完整清单"
+    },
+    {
+      "pageId": "RES01",
+      "url": "/research/transparency-study/",
+      "type": "research",
+      "depth": "S+",
+      "priority": "P0",
+      "kw": "VPN消费条件透明度"
+    },
+    {
+      "pageId": "RES02",
+      "url": "/research/trial-and-refund-study/",
+      "type": "research",
+      "depth": "S",
+      "priority": "P1",
+      "kw": "VPN免费试用与退款保证"
+    },
+    {
+      "pageId": "RES03",
+      "url": "/research/multi-device-study/",
+      "type": "research",
+      "depth": "S",
+      "priority": "P1",
+      "kw": "VPN多设备连接测试"
+    },
+    {
+      "pageId": "C01",
+      "url": "/clients/clash-verge-rev/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Clash Verge Rev Windows 安装包怎么选？"
+    },
+    {
+      "pageId": "C02",
+      "url": "/clients/v2rayn/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "v2rayN 多核心版本有什么区别？"
+    },
+    {
+      "pageId": "C03",
+      "url": "/clients/flclash/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "FlClash 手机和电脑配置能通用吗？"
+    },
+    {
+      "pageId": "C04",
+      "url": "/clients/clash-nyanpasu/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Clash Nyanpasu 更新前要备份什么？"
+    },
+    {
+      "pageId": "C05",
+      "url": "/clients/hiddify/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Hiddify 导入成功为什么没有可用项？"
+    },
+    {
+      "pageId": "C06",
+      "url": "/clients/karing/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Karing 多个订阅怎么区分？"
+    },
+    {
+      "pageId": "C07",
+      "url": "/clients/clash-mi/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Clash Mi 能直接使用 Clash 配置吗？"
+    },
+    {
+      "pageId": "C08",
+      "url": "/clients/clash-party/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Clash Party 旧版改名后如何迁移？"
+    },
+    {
+      "pageId": "C09",
+      "url": "/clients/v2rayng/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "v2rayNG 安卓 APK 版本怎么选？"
+    },
+    {
+      "pageId": "C10",
+      "url": "/clients/clash-meta-for-android/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Clash Meta for Android 安卓 VPN 权限怎么检查？"
+    },
+    {
+      "pageId": "C11",
+      "url": "/clients/nekobox-android/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "NekoBox for Android 还在维护吗？"
+    },
+    {
+      "pageId": "C12",
+      "url": "/clients/sing-box-android/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "sing-box for Android 与命令行版有什么区别？"
+    },
+    {
+      "pageId": "C13",
+      "url": "/clients/shadowrocket/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Shadowrocket 购买后还需要订阅吗？"
+    },
+    {
+      "pageId": "C14",
+      "url": "/clients/stash/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Stash 覆写与原始配置有什么区别？"
+    },
+    {
+      "pageId": "C15",
+      "url": "/clients/quantumult-x/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Quantumult X 如何核对规则资源版本？"
+    },
+    {
+      "pageId": "C16",
+      "url": "/clients/surge-ios/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Surge 5 和 Mac 版授权通用吗？"
+    },
+    {
+      "pageId": "C17",
+      "url": "/clients/sing-box-ios/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "sing-box for iOS 在哪里查看官方分发渠道？"
+    },
+    {
+      "pageId": "C18",
+      "url": "/clients/streisand/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Streisand 支持哪些配置类型？"
+    },
+    {
+      "pageId": "C19",
+      "url": "/clients/potatso/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Potatso 旧教程现在还适用吗？"
+    },
+    {
+      "pageId": "C20",
+      "url": "/clients/oneclick/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "OneClick 如何区分同名应用？"
+    },
+    {
+      "pageId": "C21",
+      "url": "/clients/surge-mac/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Surge Mac 更新服务到期后还能用吗？"
+    },
+    {
+      "pageId": "C22",
+      "url": "/clients/sing-box-macos/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "sing-box for macOS 安装包和命令行工具怎么区分？"
+    },
+    {
+      "pageId": "C23",
+      "url": "/clients/v2raya/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "v2rayA 管理页面和后台服务有什么区别？"
+    },
+    {
+      "pageId": "C24",
+      "url": "/clients/sing-box-desktop/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "sing-box for Desktop 与核心包如何辨别？"
+    },
+    {
+      "pageId": "C25",
+      "url": "/clients/openclash/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "OpenClash 安装前要检查哪些依赖？"
+    },
+    {
+      "pageId": "C26",
+      "url": "/clients/passwall2/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "PassWall2 插件和核心需要分别更新吗？"
+    },
+    {
+      "pageId": "C27",
+      "url": "/clients/nikki/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "Nikki 哪些固件符合要求？"
+    },
+    {
+      "pageId": "C28",
+      "url": "/clients/homeproxy/",
+      "type": "client",
+      "depth": "A",
+      "priority": "P1",
+      "kw": "HomeProxy 能否在当前固件上安装？"
+    },
+    {
+      "pageId": "JC-001",
+      "url": "/brands/guangsuyun/",
+      "type": "brand",
+      "depth": "S",
+      "priority": "P0",
+      "kw": "光速云 套餐与条款"
+    },
+    {
+      "pageId": "JC-002",
+      "url": "/brands/twilight/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "暮光加速 套餐与条款"
+    },
+    {
+      "pageId": "JC-003",
+      "url": "/brands/flycat/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "飞猫云 套餐与条款"
+    },
+    {
+      "pageId": "JC-004",
+      "url": "/brands/breezenet/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "微风网络 套餐与条款"
+    },
+    {
+      "pageId": "JC-005",
+      "url": "/brands/dalaoyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "大佬云 套餐与条款"
+    },
+    {
+      "pageId": "JC-006",
+      "url": "/brands/xingdaomeng/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "星岛梦 套餐与条款"
+    },
+    {
+      "pageId": "JC-007",
+      "url": "/brands/jilianyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "极连云 套餐与条款"
+    },
+    {
+      "pageId": "JC-008",
+      "url": "/brands/speedworld/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "速界 套餐与条款"
+    },
+    {
+      "pageId": "JC-009",
+      "url": "/brands/invisible/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "隐形人 套餐与条款"
+    },
+    {
+      "pageId": "JC-010",
+      "url": "/brands/u1s1/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "U1s1 套餐与条款"
+    },
+    {
+      "pageId": "JC-011",
+      "url": "/brands/weitu/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "唯兔云 套餐与条款"
+    },
+    {
+      "pageId": "JC-012",
+      "url": "/brands/guangnianti/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "光年梯 套餐与条款"
+    },
+    {
+      "pageId": "JC-013",
+      "url": "/brands/kuaili/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "快狸 套餐与条款"
+    },
+    {
+      "pageId": "JC-014",
+      "url": "/brands/ermaoyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "二猫云 套餐与条款"
+    },
+    {
+      "pageId": "JC-015",
+      "url": "/brands/roxi/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Roxi 套餐与条款"
+    },
+    {
+      "pageId": "JC-016",
+      "url": "/brands/xiaoming-cloud/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "小明Cloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-017",
+      "url": "/brands/worryfree/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "无忧链接 套餐与条款"
+    },
+    {
+      "pageId": "JC-018",
+      "url": "/brands/firefly/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Firefly 套餐与条款"
+    },
+    {
+      "pageId": "JC-019",
+      "url": "/brands/yuzoucloud/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "宇宙云 套餐与条款"
+    },
+    {
+      "pageId": "JC-020",
+      "url": "/brands/civetnet/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "灵猫网络 套餐与条款"
+    },
+    {
+      "pageId": "JC-021",
+      "url": "/brands/yifanyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "一翻云 套餐与条款"
+    },
+    {
+      "pageId": "JC-022",
+      "url": "/brands/sogoyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "SOGO云 套餐与条款"
+    },
+    {
+      "pageId": "JC-023",
+      "url": "/brands/kexinyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "可信云 套餐与条款"
+    },
+    {
+      "pageId": "JC-024",
+      "url": "/brands/flashleap/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "闪跃 套餐与条款"
+    },
+    {
+      "pageId": "JC-025",
+      "url": "/brands/globalcloud/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "全球云 套餐与条款"
+    },
+    {
+      "pageId": "JC-026",
+      "url": "/brands/shandianshu/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "闪电鼠 套餐与条款"
+    },
+    {
+      "pageId": "JC-027",
+      "url": "/brands/yunjiexian/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "云界线 套餐与条款"
+    },
+    {
+      "pageId": "JC-028",
+      "url": "/brands/liulianyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "榴莲云 套餐与条款"
+    },
+    {
+      "pageId": "JC-029",
+      "url": "/brands/shenxing/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "神行加速 套餐与条款"
+    },
+    {
+      "pageId": "JC-030",
+      "url": "/brands/huanqiuti/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "环球梯 套餐与条款"
+    },
+    {
+      "pageId": "JC-031",
+      "url": "/brands/tiziyun/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "梯子云 套餐与条款"
+    },
+    {
+      "pageId": "JC-032",
+      "url": "/brands/lingdongcloud/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "灵动云 套餐与条款"
+    },
+    {
+      "pageId": "JC-033",
+      "url": "/brands/wavenet/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "浪网（WaveNet） 套餐与条款"
+    },
+    {
+      "pageId": "JC-034",
+      "url": "/brands/edgenova/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "边缘节点 套餐与条款"
+    },
+    {
+      "pageId": "JC-035",
+      "url": "/brands/jc-035/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "魔戒 套餐与条款"
+    },
+    {
+      "pageId": "JC-036",
+      "url": "/brands/jc-036/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "良心云 套餐与条款"
+    },
+    {
+      "pageId": "JC-037",
+      "url": "/brands/jc-037/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "SakuraCat 套餐与条款"
+    },
+    {
+      "pageId": "JC-038",
+      "url": "/brands/jc-038/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "iKuuu 套餐与条款"
+    },
+    {
+      "pageId": "JC-039",
+      "url": "/brands/jc-039/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "GLaDOS 套餐与条款"
+    },
+    {
+      "pageId": "JC-040",
+      "url": "/brands/jc-040/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "飞鸟云 套餐与条款"
+    },
+    {
+      "pageId": "JC-041",
+      "url": "/brands/jc-041/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "COCODUCK 小黄鸭 套餐与条款"
+    },
+    {
+      "pageId": "JC-042",
+      "url": "/brands/jc-042/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "一分机场 套餐与条款"
+    },
+    {
+      "pageId": "JC-043",
+      "url": "/brands/jc-043/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Mitce 套餐与条款"
+    },
+    {
+      "pageId": "JC-044",
+      "url": "/brands/jc-044/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "夜煞云 Night Furyx 套餐与条款"
+    },
+    {
+      "pageId": "JC-045",
+      "url": "/brands/jc-045/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Riolu 精灵学院 套餐与条款"
+    },
+    {
+      "pageId": "JC-046",
+      "url": "/brands/jc-046/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "丛雨云 套餐与条款"
+    },
+    {
+      "pageId": "JC-047",
+      "url": "/brands/jc-047/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "FSCloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-048",
+      "url": "/brands/jc-048/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "一元机场 套餐与条款"
+    },
+    {
+      "pageId": "JC-049",
+      "url": "/brands/jc-049/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "MESL Cloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-050",
+      "url": "/brands/jc-050/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "XFLTD 养鸡场 套餐与条款"
+    },
+    {
+      "pageId": "JC-051",
+      "url": "/brands/jc-051/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "大哥云 套餐与条款"
+    },
+    {
+      "pageId": "JC-052",
+      "url": "/brands/jc-052/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Bitz+Net 套餐与条款"
+    },
+    {
+      "pageId": "JC-053",
+      "url": "/brands/jc-053/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "CokeCloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-054",
+      "url": "/brands/jc-054/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "LiltPupu 千速喵 套餐与条款"
+    },
+    {
+      "pageId": "JC-055",
+      "url": "/brands/jc-055/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "YkkCloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-056",
+      "url": "/brands/jc-056/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "CatNet 套餐与条款"
+    },
+    {
+      "pageId": "JC-057",
+      "url": "/brands/jc-057/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "小鲤鱼 套餐与条款"
+    },
+    {
+      "pageId": "JC-058",
+      "url": "/brands/jc-058/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "雨燕云 套餐与条款"
+    },
+    {
+      "pageId": "JC-059",
+      "url": "/brands/jc-059/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "BigME 大米机场 套餐与条款"
+    },
+    {
+      "pageId": "JC-060",
+      "url": "/brands/jc-060/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "JustMySocks 套餐与条款"
+    },
+    {
+      "pageId": "JC-061",
+      "url": "/brands/jc-061/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "TaiShan Net 套餐与条款"
+    },
+    {
+      "pageId": "JC-062",
+      "url": "/brands/jc-062/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "WgetCloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-063",
+      "url": "/brands/jc-063/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "果粒橙 套餐与条款"
+    },
+    {
+      "pageId": "JC-064",
+      "url": "/brands/jc-064/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "CyberGuard（CG 加速器） 套餐与条款"
+    },
+    {
+      "pageId": "JC-065",
+      "url": "/brands/jc-065/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "一枝红杏 套餐与条款"
+    },
+    {
+      "pageId": "JC-066",
+      "url": "/brands/jc-066/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Nexitally 奶昔 套餐与条款"
+    },
+    {
+      "pageId": "JC-067",
+      "url": "/brands/jc-067/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "TAG 套餐与条款"
+    },
+    {
+      "pageId": "JC-068",
+      "url": "/brands/jc-068/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "次元链接 Cylink 套餐与条款"
+    },
+    {
+      "pageId": "JC-069",
+      "url": "/brands/jc-069/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "青云梯 套餐与条款"
+    },
+    {
+      "pageId": "JC-070",
+      "url": "/brands/jc-070/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "FastLink 套餐与条款"
+    },
+    {
+      "pageId": "JC-071",
+      "url": "/brands/jc-071/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "AmyTelecom 套餐与条款"
+    },
+    {
+      "pageId": "JC-072",
+      "url": "/brands/jc-072/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "狗狗加速 套餐与条款"
+    },
+    {
+      "pageId": "JC-073",
+      "url": "/brands/jc-073/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "FlowerCloud 套餐与条款"
+    },
+    {
+      "pageId": "JC-074",
+      "url": "/brands/jc-074/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "SSRDOG 套餐与条款"
+    },
+    {
+      "pageId": "JC-075",
+      "url": "/brands/jc-075/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "悠兔 套餐与条款"
+    },
+    {
+      "pageId": "JC-076",
+      "url": "/brands/jc-076/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "Infiniport 套餐与条款"
+    },
+    {
+      "pageId": "JC-077",
+      "url": "/brands/jc-077/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "泡泡狗 套餐与条款"
+    },
+    {
+      "pageId": "JC-078",
+      "url": "/brands/jc-078/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "FATCAT 肥猫云 套餐与条款"
+    },
+    {
+      "pageId": "JC-079",
+      "url": "/brands/jc-079/",
+      "type": "brand",
+      "depth": "B",
+      "priority": "P2",
+      "kw": "飞机云 套餐与条款"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="路由器 - 购买前固件兼容、依赖与回退检查清单 | VPN选购清单"
+  description="在路由器部署代理插件或VPN前核对固件分支、CPU架构、存储空间、防火墙依赖及可恢复备份，无备份禁止盲目操作。"
+  h1="路由器场景：型号、固件与依赖预检"
+  canonicalPath="/scenes/router/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B04 · S P1 场景专题"
+  directAnswer="家用原厂路由器大多不直接支持复杂代理插件；若打算使用 OpenWrt/ImmortalWrt（如 OpenClash、PassWall2、Nikki、HomeProxy），必须在购买前核对固件分支、CPU 架构、可用存储空间、防火墙组件及配置备份方案。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '客户端大全（Router筛选）', href: '/clients/', desc: '查看 OpenClash/PassWall2/Nikki/HomeProxy' },
+    { label: '多设备并发口径', href: '/scenes/multi-device/', desc: '区分整屋流量与来源IP限制' },
+    { label: 'VPN试用检查清单', href: '/tools/trial-checklist/', desc: '先在电脑验证可用再迁移至路由器' },
+  ]}
+>
+  <h2>部署前五项强制预检</h2>
+  <ol>
+    <li><strong>确认设备与网络所有权</strong>：仅在自有、已获授权的家庭网络环境中测试，禁止擅自改动受管办公或宿舍主路由。</li>
+    <li><strong>核对固件分支与架构</strong>：同一 CPU 架构（如 aarch64、mipsel）并不保证软件包跨 OpenWrt 与 ImmortalWrt 分支通用，必须查对软件源依赖说明。</li>
+    <li><strong>检查剩余 Flash/RAM 空间</strong>：内核二进制文件与地理规则数据库体积持续增长，老旧低内存路由容易出现升级后启动失败或 OOM 重启。</li>
+    <li><strong>核对防火墙组件版本</strong>：<code>iptables</code> 与 <code>nftables</code>（fw3/fw4）混装会导致插件依赖冲突或局域网断网。</li>
+    <li><strong>建立物理回退方案</strong>：操作前导出原固件配置备份，并确保身边有网线可直连管理后台；没有恢复把握时请立即停止并改用单机客户端。</li>
+  </ol>
+
+  <h2>先单机试用，再考虑整屋接入</h2>
+  <p>
+    排错成本上，电脑与手机客户端远低于路由器。切勿刚买新服务就直接写入软路由：一旦出现故障，极难分辨是服务节点问题、订阅解析失败、DNS 配置错误还是固件依赖冲突。请先在电脑完成<a href="/guides/connection-test/">连接测试</a>，再考虑路由器部署。
+  </p>
+  <DeepTopicSection fileKey="scene-router" />
+</TopicPageLayout>

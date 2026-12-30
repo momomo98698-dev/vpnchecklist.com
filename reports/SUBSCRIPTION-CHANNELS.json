@@ -1,0 +1,29 @@
+{
+  "verifiedOn": "2026-12-30",
+  "channels": [
+    {
+      "id": "direct_web",
+      "name": "官方网站直接购买",
+      "cancelEntry": "商家账户后台 Subscription / Billing",
+      "refundAuthority": "服务商条款与客服"
+    },
+    {
+      "id": "apple_app_store",
+      "name": "Apple App Store",
+      "cancelEntry": "https://support.apple.com/zh-cn/billing",
+      "refundAuthority": "https://reportaproblem.apple.com/"
+    },
+    {
+      "id": "google_play",
+      "name": "Google Play",
+      "cancelEntry": "https://play.google.com/store/account/subscriptions",
+      "refundAuthority": "https://support.google.com/googleplay/answer/15574908?hl=zh-Hans"
+    },
+    {
+      "id": "third_party",
+      "name": "第三方代购/拼车",
+      "cancelEntry": "原下单平台",
+      "refundAuthority": "无统一保障（高风险）"
+    }
+  ]
+}

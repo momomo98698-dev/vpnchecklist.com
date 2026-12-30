@@ -1,0 +1,1198 @@
+{
+  "generatedAt": "2026-12-30",
+  "pillarUrl": "/research/vpn-buying-checklist/",
+  "uniqueOutboundTargets": 28,
+  "uniqueInboundSources": 170,
+  "outboundSample": [
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/",
+      "anchor": "VPN选购清单vpnchecklist.com"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/tools/cost/",
+      "anchor": "费用试算"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/tools/trial-checklist/",
+      "anchor": "试用清单"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/tools/trial-notes/",
+      "anchor": "试用笔记"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/vpn-recommend/",
+      "anchor": "VPN推荐"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/airport-recommend/",
+      "anchor": "机场推荐"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/pricing/",
+      "anchor": "套餐价格"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/compare/",
+      "anchor": "服务对比"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/monthly/",
+      "anchor": "月付方案"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/annual/",
+      "anchor": "年付方案"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/free-vs-paid/",
+      "anchor": "免费与付费"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/methodology/",
+      "anchor": "评测方法"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/research/",
+      "anchor": "研究中心"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/clients/",
+      "anchor": "客户端核对大全"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/guides/connection-test/",
+      "anchor": "连接测试指南"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/guides/privacy/",
+      "anchor": "隐私政策解读"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/research/transparency-study/",
+      "anchor": "透明度研究"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/guides/kill-switch/",
+      "anchor": "断线保护指南"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/guides/subscription-channels/",
+      "anchor": "购买渠道说明"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/guides/cancel-subscription/",
+      "anchor": "取消续费指南"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/tools/refund-check/",
+      "anchor": "退款条件核对工具"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/brands/",
+      "anchor": "79家机场品牌事实档案"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/about/",
+      "anchor": "关于本站"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/privacy/",
+      "anchor": "隐私政策（本站）"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/editorial-policy/",
+      "anchor": "编辑规范"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/disclosure/",
+      "anchor": "商业推广披露"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/contact/",
+      "anchor": "联系与纠错"
+    },
+    {
+      "direction": "outbound",
+      "source": "/research/vpn-buying-checklist/",
+      "target": "/sitemap/",
+      "anchor": "HTML网站地图"
+    }
+  ],
+  "inboundSample": [
+    {
+      "direction": "inbound",
+      "source": "/404.html",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/about/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/airport-recommend/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/annual/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/airport-plan-real-cost/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/airport-refund-and-quota-rules/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/airport-trial-checklist/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/apple-subscription-management/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/credit-card-chargeback-vs-refund/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/family-and-multi-device-limits/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/free-vpn-risks-and-limits/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/google-play-refund-guide/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/how-to-read-audit-reports/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/latency-jitter-packet-loss/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/monthly-vs-annual-math/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/openwrt-router-vpn-compatibility/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/personal-trial-record-template/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/traffic-multiplier-and-billing/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/trial-decision-framework/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/vpn-free-trial-vs-money-back/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/vpn-renewal-price-trap/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/articles/vpn-vs-airport-vs-proxy/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱研究阅读完整17章选购体系"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/breezenet/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/civetnet/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/dalaoyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/edgenova/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/ermaoyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/firefly/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/flashleap/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/flycat/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/globalcloud/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/guangnianti/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/guangsuyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/huanqiuti/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/invisible/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-035/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-036/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-037/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-038/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-039/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-040/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-041/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-042/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-043/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-044/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-045/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-046/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-047/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-048/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-049/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-050/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-051/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-052/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-053/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-054/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-055/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-056/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-057/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-058/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-059/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-060/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-061/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-062/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-063/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-064/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-065/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-066/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-067/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-068/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-069/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-070/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-071/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-072/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-073/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-074/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-075/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-076/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-077/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-078/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jc-079/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/jilianyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/kexinyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/kuaili/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/lingdongcloud/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/liulianyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/roxi/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/shandianshu/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/shenxing/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/sogoyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/speedworld/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/tiziyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/twilight/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/u1s1/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/wavenet/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/weitu/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/worryfree/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/xiaoming-cloud/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/xingdaomeng/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/yifanyun/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/yunjiexian/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/brands/yuzoucloud/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/clash-meta-for-android/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/clash-mi/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/clash-nyanpasu/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/clash-party/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/clash-verge-rev/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/flclash/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/hiddify/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/homeproxy/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/karing/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/nekobox-android/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/nikki/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/oneclick/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/openclash/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/passwall2/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/potatso/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/quantumult-x/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/shadowrocket/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/sing-box-android/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/sing-box-desktop/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/sing-box-ios/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/sing-box-macos/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/stash/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/streisand/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/surge-ios/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/surge-mac/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/v2raya/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/v2rayn/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/clients/v2rayng/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/compare/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/contact/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/disclosure/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/editorial-policy/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/free-vs-paid/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/cancel-subscription/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/connection-test/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/kill-switch/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/no-logs-audit/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/privacy/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/refund/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/guides/subscription-channels/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "VPN选购与试用完整清单（万字旗舰支柱）S++ 支柱研究 · 17章检查指南"
+    },
+    {
+      "direction": "inbound",
+      "source": "/methodology/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/monthly/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/pricing/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/privacy/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/research/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "S++ 万字核心支柱 · 已完成VPN选购与试用完整清单：从设备兼容、隐私政策到续费退款的全面检查指南17 个完整章节，"
+    },
+    {
+      "direction": "inbound",
+      "source": "/research/multi-device-study/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/research/transparency-study/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/research/trial-and-refund-study/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/reviews/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/desktop/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/light-use/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/meeting/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/mobile/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/multi-device/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/remote-work/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/router/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/scenes/streaming/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/search/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/sitemap/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/tools/cost/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/tools/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/tools/refund-check/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/tools/trial-checklist/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/tools/trial-notes/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    },
+    {
+      "direction": "inbound",
+      "source": "/vpn-recommend/",
+      "target": "/research/vpn-buying-checklist/",
+      "anchor": "万字支柱：VPN选购与试用完整清单"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import brandsData from '@/data/public/brands.json';
+import summaryData from '@/data/public/data-summary.json';
+
+const featured = brandsData.slice(0, 12);
+const reviewFaqs = [
+  { q: '为什么评测中心目前把 79 家档案全部标为“未测试”？', a: '因为当前环境未获授权接入统一的多设备真实测试网络，本站拒绝引用来源不明的第三方跑分截图，也严禁编造延迟、丢包或在线率历史曲线。' },
+  { q: '“未测试”是否意味着这些服务不能买或质量很差？', a: '不是。“未测试”仅诚实表述本站尚未对其完成受控实测，既不是差评也不是推荐背书。读者可在充分核对价格、条款与风险后先用短周期亲自验证。' },
+  { q: '我想记录自己试用某家服务的真实表现，应该放在哪里？', a: '请使用本站的个人试用笔记工具，所有记录默认只保存在您当前浏览器的本地存储中，不会自动上传服务器或混入本站公开评测库。' },
+];
+
+const reviewsJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: reviewFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="评测中心 - 项目方核实资料与独立实测状态公示 | VPN选购清单"
+  description="严格区分项目方资料导入、商家公开声明、第三方研究与本站独立实测。当前79家档案均未执行本站网络测速，不提供虚假评分或榜单。"
+  canonicalPath="/reviews/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '评测中心', href: '/reviews/' }]}
+  jsonLd={reviewsJsonLd}
+  lastModified={SITE_CONFIG.dataConfirmedOn}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">评测中心</span>
+      </nav>
+      <h1>评测中心</h1>
+      <p class="page-lead">
+        本站不制造虚假测速截图或综合评分榜。所有评测档案严格区分“项目方确认资料”与“本站独立实测”。当前 <strong>{summaryData.brandCount} 家机场档案均标注为“未测试”</strong>。
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <div class="callout-info" style="margin:0;">
+        <strong>证据状态说明：</strong>项目方于 <code>{summaryData.confirmedOn}</code> 确认了 79 家档案的套餐与报价快照，但确认动作本身<strong>不包含</strong>访问商家实时页面、执行节点测速或核验退款成功案例。如需记录您自己的连接体验，请使用<a href="/tools/trial-checklist/">试用检查清单</a>与<a href="/tools/trial-notes/">个人试用笔记</a>。
+      </div>
+
+      <div class="grid-3">
+        {featured.map((b) => (
+          <a href={b.canonicalPath} class="dark-panel" style="text-decoration:none; color:#fff; display:grid; gap:0.45rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:1.08rem;">{b.name}</strong>
+              <span class="badge">{b.brandId}</span>
+            </div>
+            <p style="margin:0; font-size:0.84rem; color:#C2D7EE;">研究方向：{b.researchFocus}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.35rem; font-size:0.75rem;">
+              <span class="badge badge-unknown">实测：未测试</span>
+              <span class="badge">{b.planCount} 行 / {b.offerCount} 分支</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div style="text-align:center;">
+        <a href="/brands/" class="btn-primary">查看全部 79 家品牌事实档案 →</a>
+      </div>
+
+      <article class="light-article-card">
+        <h2 style="margin-top:0;">为什么我们把“资料核对”与“网络实测”拆成两本账</h2>
+        <p>
+          市面上不少评测站仅靠复制商家宣传语、贴一张来历不明的测速图，就敢给每款产品打出精确到小数点后一位的“综合得分”。这种伪量化评价不仅掩盖了不同网络运营商与时段之间的巨大波动，还很容易与商业返佣混成一团。<strong>VPN选购清单评测中心</strong>选择更透明也更克制的做法：把每一条结论严格归入“项目方确认资料”“官方公开条款核读”“第三方观察线索”与“本站受控实测”四个独立轨道。
+        </p>
+        <p>
+          在现阶段，这批档案能为你提供的核心价值，是帮你提前排查<strong>价格口径差异、冲突条款冻结、货币与单位陷阱、优惠码排除规则以及缺失的隐私/退款信息</strong>。至于连接成功率、晚高峰稳定性、音视频通话抖动等真正随环境和网络变动的体验指标，在取得授权实测网络与脱敏原始日志之前，本站一律如实挂出<code>未测试</code>状态，同时将标准实验协议完整公开在 <a href="/research/multi-device-study/">原创研究三</a>，方便读者对照自行复现验证。
+        </p>
+        <p>
+          如果你正准备动手测一家新服务，推荐按这个三步组合使用站内工具：先打开 <a href="/research/transparency-study/">消费条件透明度研究</a> 了解同类档案常见信息盲区；再用 <a href="/tools/trial-checklist/">VPN 试用检查清单</a> 逐项把关官方软件来源与退款边界；最后在 <a href="/tools/trial-notes/">个人试用笔记</a> 里记录连续多天的真实观察。每完成一项客观记录，都比盲信陌生评分可靠得多。
+        </p>
+
+        <section aria-labelledby="reviews-faq-heading" style="margin-top:1.5rem;" data-exclude-wordcount="true">
+          <h2 id="reviews-faq-heading">评测中心常见问题</h2>
+          <div class="faq-list">
+            {reviewFaqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

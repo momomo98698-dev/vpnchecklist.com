@@ -1,0 +1,85 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const faqs = [
+  { q: '为什么这里没有直接给出“VPN排行榜前五名”？', a: '因为本站未获授权导入国际商业VPN推广或完成可比环境下的独立实测。提供无证据支撑的排行榜会误导预算与安全判断；本站改为提供可执行的购买筛选清单。' },
+  { q: '第一次购买 VPN 前最容易忽略哪一项条件？', a: '多数用户只看首期促销月均价，却忽略了“是否支持单月购买”“到期续费原价是多少”以及“退款条款是看官网还是看 Apple/Google Play”。' },
+  { q: '独立 VPN 应用和机场订阅可以混为一谈吗？', a: '不可以。两者在客户端来源、隐私审计惯例、计费单位（不限时或流量包）与退款机制上存在本质差异，应分开筛选和核对。' },
+];
+---
+<TopicPageLayout
+  title="购买VPN推荐 - 怎么选才不踩坑的筛选清单与证据标准 | VPN选购清单"
+  description="按设备兼容、真实月付资格、隐私政策、独立审计、取消订阅入口与退款窗口筛选VPN。无实测依据绝不制作虚假排行榜。"
+  h1="购买VPN推荐：先用筛选标准，再做购买决定"
+  canonicalPath="/vpn-recommend/"
+  ogImage="/og/topic-vpn-recommend.jpg"
+  badgeLabel="A01 · S+ P0 核心专题"
+  directAnswer="挑选 VPN 最可靠的顺序不是先看别人的“年度推荐榜”，而是依次确认：① 使用场景与设备系统；② 服务类型（独立 VPN 应用、机场订阅还是代理 IP）；③ 能否用低成本月付或明确退款窗口试用；④ 隐私政策、审计范围与续费原价是否透明。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '开始六步试用检查清单', href: '/tools/trial-checklist/', desc: '逐项勾选并本地保存' },
+    { label: '机场推荐与核对指南', href: '/airport-recommend/', desc: '79家授权机场事实档案' },
+    { label: '服务横向对比器', href: '/compare/', desc: '对比三类服务的差异与缺口' },
+  ]}
+>
+  <h2>第一步：明确你要买的是哪一类网络服务</h2>
+  <p>
+    中文搜索语境下，“VPN推荐”经常同时指向三种完全不同的服务形态。把它们混在一起比较月均价和条款，是新手踩坑的首要原因：
+  </p>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="三类网络服务核心差异">
+    <table class="data-table">
+      <caption>购买前先辨明服务类型</caption>
+      <thead>
+        <tr>
+          <th scope="col">服务类型</th>
+          <th scope="col">常见计费方式</th>
+          <th scope="col">客户端与协议</th>
+          <th scope="col">订阅与退款特征</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">独立 VPN 应用</th>
+          <td>月付/年付/多年付，通常不限名义流量</td>
+          <td>官方专属客户端，常见 WireGuard / OpenVPN</td>
+          <td>常见首购 30 天退款保证；区分官网、Apple、Google Play</td>
+        </tr>
+        <tr>
+          <th scope="row">机场订阅服务</th>
+          <td>按月流量刷新或一次性总量包</td>
+          <td>多用第三方开源客户端或专属壳客户端</td>
+          <td>多为手动续购；退款条件差异大，常缺少公开审计</td>
+        </tr>
+        <tr>
+          <th scope="row">代理 IP 服务</th>
+          <td>按 GB、IP 数量或时长计费</td>
+          <td>HTTP / HTTPS / SOCKS5 接入</td>
+          <td>面向特定业务出口，与个人隐私保护 VPN 目标不同</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>第二步：五维购买筛选门槛（不满足建议先搁置）</h2>
+  <ul>
+    <li><strong>设备与官方客户端来源</strong>：明确支持你手上的系统与芯片架构（例如 Windows x64/ARM64、macOS Apple Silicon、iOS 对应商店区），绝不使用来源不明的修改版安装包。</li>
+    <li><strong>可核查的首次实付价格</strong>：分清币种（CNY 与 USD 不可混算）、税费与最低真实购买周期；年付折算的“月均价”不能当作可单月试错的门槛。</li>
+    <li><strong>明确的续费与取消规则</strong>：付款前确认是否开启自动续费，并在官方帮助中心找到对应渠道的取消步骤。</li>
+    <li><strong>公开且带日期的隐私说明</strong>：优先查阅可公开访问的隐私政策页面，确认收集字段、日志保存期限及第三方共享说明。关于无日志与审计核验，可对照 <a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener noreferrer">EFF 隐私自卫 VPN 选购指南</a> 与本站<a href="/guides/no-logs-audit/">日志审计专题</a>。</li>
+    <li><strong>可回退的试用方式</strong>：优先选择真实单月购买、经核实的免费版（如 <a href="https://protonvpn.com/zh/free-vpn" target="_blank" rel="noopener noreferrer">Proton VPN 免费版说明</a>），或在明确了解例外条款的前提下记录首购退款截止日。</li>
+  </ul>
+
+  <h2>第三步：为什么本站不虚构国际 VPN 榜单</h2>
+  <p>
+    本工程当前未获授权导入任何国际商业 VPN 品牌的专属推广链接、实时核验账单或跨区域测速样本。按照<a href="/methodology/">评测方法</a>与<a href="/editorial-policy/">编辑规范</a>，在缺乏可复核证据的情况下，本站拒绝复制网络上的“十大排名”文案，也拒绝把机场套餐标成 VPN 应用官方套餐。你可以直接将任何正在考虑的产品填入<a href="/tools/trial-checklist/">VPN试用检查清单</a>与<a href="/tools/cost/">费用试算器</a>，自行得出不受推广偏置影响的结论。
+  </p>
+
+  <h2>第四步：试用结束后留下还是退出</h2>
+  <p>
+    试用期内至少在不同时间段（例如工作日白天与晚间常用时段）完成多次连接观察，在<a href="/tools/trial-notes/">个人试用笔记</a>中记录断开次数、常用任务是否完成以及真实费用提醒。只要出现任一<strong>必要项失败</strong>（例如官方取消入口缺失、隐私声明含糊、设备权限异常或核心任务无法完成），即使价格再低或可选项得分再高，也应果断停止续费。
+  </p>
+  <DeepTopicSection fileKey="vpn-recommend" />
+</TopicPageLayout>

@@ -1,0 +1,37 @@
+{
+  "verifiedOn": "2026-12-30",
+  "boundaryRule": "[startDate inclusive, endDate exclusive)",
+  "calendarMath": "real calendar months clamping month-end and leap years (2024-01-31 + 1m = 2024-02-29)",
+  "verifiedCases": [
+    {
+      "case": "CE-12",
+      "input": "96元/年不可单月购",
+      "output": "首付96、折算8元/月、不进月付榜",
+      "status": "PASS"
+    },
+    {
+      "case": "CE-13",
+      "input": "10GB实际 × 2倍",
+      "output": "20GB计费",
+      "status": "PASS"
+    },
+    {
+      "case": "CE-14",
+      "input": "20GB已计费",
+      "output": "20GB（不再乘倍率）",
+      "status": "PASS"
+    },
+    {
+      "case": "CE-20",
+      "input": "首年96 + 续费144",
+      "output": "12月96 / 24月240",
+      "status": "PASS"
+    },
+    {
+      "case": "CE-21",
+      "input": "首年96 + 续费未知",
+      "output": "12月96 / 24月null（已知96、缺1期）",
+      "status": "PASS"
+    }
+  ]
+}

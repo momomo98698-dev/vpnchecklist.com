@@ -1,0 +1,3777 @@
+{
+  "generatedAt": "2026-12-30",
+  "totalExtractedFaqAnswers": 377,
+  "note": "全部条目自最终 built HTML FAQPage JSON-LD 逐字提取，待真人审核后发布上线。",
+  "answers": [
+    {
+      "answerId": "ANS-001",
+      "url": "/airport-recommend/",
+      "question": "机场试用最该提前核对哪三件事？",
+      "shortAnswer": "第一是是否允许真实单月购买或小额一次性流量包；第二是套餐按“购买日起每30天刷新”“自然月重置”还是“一次性总量永不刷新”计费；第三是节点倍率、设备限制与退款例外规则。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-002",
+      "url": "/airport-recommend/",
+      "question": "本站收录的 79 家机场档案是推荐排名吗？",
+      "shortAnswer": "不是。JC-001 至 JC-079 编号仅反映原始资料顺序。其中前 34 家属于项目方授权推广资料组，后 45 家强制为仅收录不推广档案；所有档案当前均为“未测试”状态。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-003",
+      "url": "/airport-recommend/",
+      "question": "为什么有些机场套餐的卡片价格和详情说明不一样？",
+      "shortAnswer": "本次导入中检出 14 行双值冲突（占 560 条原始行 2.50%），例如卡片标价与详情页标注不一致。本站已对这些行冻结确定性计算并给出警告，下单前务必以结算页为准。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-004",
+      "url": "/annual/",
+      "question": "首次支付96元覆盖12个月、续费144元，24个月总成本怎么算？",
+      "shortAnswer": "按统一边界规则 [起始日, 结束日) 累计现金事件：前12个月实际支出96元，第13个月续费144元，故24个月总计240元，而非按首期优惠外推的192元。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-005",
+      "url": "/annual/",
+      "question": "如果商家的年付续费价未公开怎么办？",
+      "shortAnswer": "应将续费金额留作“未知”，只展示已知的首期现金支出，切忌假设首期折扣会永久延续。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-006",
+      "url": "/articles/airport-plan-real-cost/",
+      "question": "为什么机场套餐的标称单价常和实际支出差一倍以上？",
+      "shortAnswer": "主要源自三项隐藏变量：未用月额度期末清零、主力节点使用 2 倍或更高倍率系数，以及部分档案采用 GiB 而非十进制 GB 标示容量，建议按实耗流量复算有效单价。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-007",
+      "url": "/articles/airport-plan-real-cost/",
+      "question": "一次性总量包一定比月付机场更便宜吗？",
+      "shortAnswer": "不是。总量包仅在用量低频分散、且能持续稳定使用较长周期时减少清零损耗；若每月稳定高频耗尽大部分配额，常规周期包账面单价往往更低。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-008",
+      "url": "/articles/airport-refund-and-quota-rules/",
+      "question": "机场套餐标注“不限设备”就代表不会触发风控吗？",
+      "shortAnswer": "不会。设备数量与同时在线公网来源 IP 数属于不同维度，跨地区多网络持续并发仍可能触发共享风控或重置订阅令牌。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-009",
+      "url": "/articles/airport-refund-and-quota-rules/",
+      "question": "发现套餐卡片与详情金额不一致时该怎么处理？",
+      "shortAnswer": "应以付款当日结算页实际显示金额、币种和书面条款为准，并在完成核实前暂停把该记录纳入客观低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-010",
+      "url": "/articles/airport-trial-checklist/",
+      "question": "新找的机场可以先买特价年付体验吗？",
+      "shortAnswer": "不建议。当前资料库中多数机场未附可独立核验的书面退款承诺，首次验证应优先选择真实支持单月手动购买的套餐或小额按量包，把试错成本锁死在可承受范围内。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-011",
+      "url": "/articles/airport-trial-checklist/",
+      "question": "试用机场时发现流量掉得比实际下载快怎么办？",
+      "shortAnswer": "先检查所连节点的流量倍率标注。若使用 2 倍率节点下载 1 GB 文件，面板扣除 2 GB 属于按倍率计费；排查完毕前可对照本站流量倍率换算指南复核。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-012",
+      "url": "/articles/apple-subscription-management/",
+      "question": "在 iPhone 桌面删除 App 之后，Apple 订阅会停扣吗？",
+      "shortAnswer": "不会。必须在系统“设置 → Apple 账户 → 订阅”中看到已取消状态与到期日期，卸载图标绝不会终止后台自动续费。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-013",
+      "url": "/articles/apple-subscription-management/",
+      "question": "为什么在 Apple 订阅列表里找不到正在扣费的软件？",
+      "shortAnswer": "常见原因是当前登录的 Apple 账户与下单时所用地区/邮箱不一致，或扣费归属家庭共享组织者账户，建议先查历史收据邮件抬头。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-014",
+      "url": "/articles/credit-card-chargeback-vs-refund/",
+      "question": "取消自动续费之后钱会自动退回吗？",
+      "shortAnswer": "不会。取消自动续费仅阻止未来账期再次扣款，当期已扣款项仍须按实际收款渠道（官网、Apple 或 Google Play）单独提交退款申请。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-015",
+      "url": "/articles/credit-card-chargeback-vs-refund/",
+      "question": "忘记取消自动续费能直接找银行拒付吗？",
+      "shortAnswer": "不建议跳过官方渠道直接拒付。银行拒付主要面向盗刷、重复扣费或明确违约场景；因本人忘关授权而盲目拒付不仅易被驳回，还可能导致账号与卡号触发风控。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-016",
+      "url": "/articles/family-and-multi-device-limits/",
+      "question": "标称“不限设备”就一定能给异地朋友共用吗？",
+      "shortAnswer": "不一定。很多服务会监控同时在线的公网来源 IP 与跨地域漂移，高频异地共用仍可能触发账号风控或强制重置订阅凭证，购买前应仔细核对服务条款。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-017",
+      "url": "/articles/family-and-multi-device-limits/",
+      "question": "个人同时用电脑和手机算几台设备？",
+      "shortAnswer": "算 2 台同时在线终端。评估套餐时只需盯住高峰期同一时刻联网产生流量的设备数，而不必把抽屉里的闲置旧手机也全部计入并发。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-018",
+      "url": "/articles/free-vpn-risks-and-limits/",
+      "question": "免费 VPN 宣称“无限流量且无广告”，主要风险在哪里？",
+      "shortAnswer": "带宽与服务器具备刚性成本。缺乏清晰付费产品线交叉补贴的免费工具，需重点防范隐私数据变现、跟踪 SDK 植入或将设备接入陌生代理出口池的风险。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-019",
+      "url": "/articles/free-vpn-risks-and-limits/",
+      "question": "所有 0 元免费 VPN 都不能使用吗？",
+      "shortAnswer": "并非如此。由透明付费业务补贴、公开隐私声明并明确标注节点与速度限制的合规免费层，可用于轻度了解客户端兼容性或偶发低敏浏览。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-020",
+      "url": "/articles/google-play-refund-guide/",
+      "question": "Google Play 订阅在扣款后多久内可以自助申请退款？",
+      "shortAnswer": "通常在购买后约 48 小时参考窗口内可尝试通过官方自助退款流程提交审核；超过该窗口多需直接联系开发者协商，且平台不保证每笔必然获批。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-021",
+      "url": "/articles/google-play-refund-guide/",
+      "question": "在 Google Play 里点击“暂停订阅”等于永久取消吗？",
+      "shortAnswer": "不是。暂停只是暂时延后计费周期，期满后仍会自动恢复扣款；如不再需要，务必点击明确的“取消订阅”并保存截图回执。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-022",
+      "url": "/articles/how-to-read-audit-reports/",
+      "question": "通过过一次独立无日志审计，就代表以后永远绝对安全吗？",
+      "shortAnswer": "不能这样外推。任何审计报告只证明在特定委托范围、审查窗口与版本状态下核验了哪些系统组件，无法替代后续版本变更后的持续复核。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-023",
+      "url": "/articles/how-to-read-audit-reports/",
+      "question": "查看一份 VPN 审计报告最先该核对哪三项信息？",
+      "shortAnswer": "优先确认独立审计机构名称、审计截止日期与具体范围（是否覆盖生产服务器、应用客户端或仅限部分配置），以及全文是否公开供外界复核。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-024",
+      "url": "/articles/",
+      "question": "文章中心的指南与 24 个核心专题是什么关系？",
+      "shortAnswer": "24 个专题承担系统性决策框架与筛选入口，文章中心则针对单一高频实操疑问（如流量倍率、拒付边界、路由器硬件门槛）提供独立且不重复的拆解步骤。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-025",
+      "url": "/articles/",
+      "question": "文章结论是否会受商业推广链接影响？",
+      "shortAnswer": "不会。所有原创指南均与商业推广配置物理隔离，关闭推广开关后文章结论、公式与核查清单完全保持一致。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-026",
+      "url": "/articles/latency-jitter-packet-loss/",
+      "question": "为什么下载测速很快，但开视频会议却频繁卡顿？",
+      "shortAnswer": "视频会议更敏感于实时双向时延、抖动与丢包率，而非单向峰值下载带宽。建议在晚高峰结合连续通话体验综合观察。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-027",
+      "url": "/articles/latency-jitter-packet-loss/",
+      "question": "记录延迟数据时需要标明哪些环境信息？",
+      "shortAnswer": "至少记下日期、时段、网络运营商类型（宽带或 5G）、设备系统以及是否跨地区连接，单次无条件截图没有横向比较意义。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-028",
+      "url": "/articles/monthly-vs-annual-math/",
+      "question": "如何快速判断年付套餐是否比月付划算？",
+      "shortAnswer": "用年付首付现金除以真实单月可购价格得到保本使用月数；若无法确定未来能否稳定满意用满该月数以上，优先保持月付灵活性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-029",
+      "url": "/articles/monthly-vs-annual-math/",
+      "question": "比较年付和月付时可以只看折算后的“每月几元”吗？",
+      "shortAnswer": "不行。必须同时摆出今天一次离袋的整笔现金、首期结束后是否按更高常规价续费，以及一旦中途换网是否能退回余款。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-030",
+      "url": "/articles/openwrt-router-vpn-compatibility/",
+      "question": "老旧百元级家用路由器适合直接运行加密隧道吗？",
+      "shortAnswer": "通常不适合。低端路由器的处理器缺乏高效加密指令集且闪存与内存偏小，不仅容易吞吐骤降，还可能因配置异常引发全家断网。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-031",
+      "url": "/articles/openwrt-router-vpn-compatibility/",
+      "question": "第一次尝试路由器部署怎样降低断网风险？",
+      "shortAnswer": "优先保留原主路由作为稳定直连网关，先在局域网内用独立旁路设备做隔离验证，并提前备份原厂配置文件与 SHA-256 校验镜像。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-032",
+      "url": "/articles/personal-trial-record-template/",
+      "question": "写试用记录模板时绝对不能填写哪些内容？",
+      "shortAnswer": "严禁记录账户登录密码、二次验证恢复码、完整银行卡号或安全码，以及带有 token/sub 鉴权参数的完整订阅链接。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-033",
+      "url": "/articles/personal-trial-record-template/",
+      "question": "为什么导出 CSV 时要前置单引号处理以 =、+、-、@ 开头的内容？",
+      "shortAnswer": "这属于 CSV 公式注入防护，可防止 Excel 等电子表格软件将你随手记下的备注误解析为可执行的公式表达式。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-034",
+      "url": "/articles/traffic-multiplier-and-billing/",
+      "question": "已计费流量 20 GB 还需要再乘 2 倍率吗？",
+      "shortAnswer": "不需要。流量倍率只能作用在原始实际传输量上（例如 10 GB × 2 = 20 GB）；若账单已注明为已计费流量，再次乘倍率会导致结果重复翻倍。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-035",
+      "url": "/articles/traffic-multiplier-and-billing/",
+      "question": "为什么有的套餐写 GB、有的写 GiB？",
+      "shortAnswer": "GB 采用十进制（1000^3 字节），GiB 采用二进制（1024^3 字节，约等于 1.073741824 GB）。跨品牌对比每 GB 单价前必须先统一单位口径。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-036",
+      "url": "/articles/trial-decision-framework/",
+      "question": "如果试用结束后有一项必要条件不达标，能用其他亮点抵消吗？",
+      "shortAnswer": "不能。例如取消入口含糊、官方来源存疑或核心办公任务反复中断属于硬性短板，即便网速峰值再高也不应抵消失败项。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-037",
+      "url": "/articles/trial-decision-framework/",
+      "question": "试用期间遇到信息查不清，应该怎么给出结论？",
+      "shortAnswer": "应标记为“仍需补充验证”或“没有足够信息判断”，并优先暂停长周期付款，待向官方确认条款或在短周期复测后再决定留用。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-038",
+      "url": "/articles/vpn-free-trial-vs-money-back/",
+      "question": "30 天退款保证等于免费试用吗？",
+      "shortAnswer": "不等同。退款保证需要你今天先全额预付现金，仅在符合合同条件且未触发排除条款（如仅限首购或特定支付方式）时才可申请退回。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-039",
+      "url": "/articles/vpn-free-trial-vs-money-back/",
+      "question": "应用商店的 7 天免费试用会不会自动扣钱？",
+      "shortAnswer": "多数会。若不打算续用，必须在试用截止前至少 24 小时进入 Apple 或 Google Play 的订阅管理页手动取消并截图留证，仅卸载应用不会停扣。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-040",
+      "url": "/articles/vpn-renewal-price-trap/",
+      "question": "如果商家没有公开续费价格，能按首年优惠价估算第二年吗？",
+      "shortAnswer": "不能。首年大幅折扣往往仅限新户首期，续费未知时必须在预算表中标为未知并保留已知首期小计，绝不能盲目外推翻倍。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-041",
+      "url": "/articles/vpn-renewal-price-trap/",
+      "question": "买完年付后怎样防止一年后被静默续费？",
+      "shortAnswer": "付款当日即确认能否关停自动续费且保留当期已购权益，并在到期前至少 48 小时设置本地日历提醒复核扣款状态。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-042",
+      "url": "/articles/vpn-vs-airport-vs-proxy/",
+      "question": "独立 VPN、机场订阅与代理 IP 是同一类服务吗？",
+      "shortAnswer": "不是。三者在网络架构、客户端生态、隐私承诺、审计披露与计费口径上均不相同，选型前须先明确个人用途而非混排低价。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-043",
+      "url": "/articles/vpn-vs-airport-vs-proxy/",
+      "question": "普通个人日常保护隐私应该先看哪一类服务？",
+      "shortAnswer": "若核心诉求是加密保护、正规应用商店订阅与可核查隐私/审计政策，通常优先对比具备透明条款的独立 VPN 应用。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-044",
+      "url": "/brands/breezenet/",
+      "question": "微风网络（JC-004）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，微风网络 档案含人民币月付报价，最低标价 ¥25/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-045",
+      "url": "/brands/breezenet/",
+      "question": "微风网络（JC-004）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "微风网络 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-046",
+      "url": "/brands/breezenet/",
+      "question": "微风网络（JC-004）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。微风网络 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-047",
+      "url": "/brands/civetnet/",
+      "question": "灵猫网络（JC-020）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，灵猫网络 档案含人民币月付报价，最低标价 ¥25/月（共 10 条套餐行 / 10 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-048",
+      "url": "/brands/civetnet/",
+      "question": "灵猫网络（JC-020）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "灵猫网络 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-049",
+      "url": "/brands/civetnet/",
+      "question": "灵猫网络（JC-020）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。灵猫网络 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-050",
+      "url": "/brands/dalaoyun/",
+      "question": "大佬云（JC-005）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，大佬云 档案含人民币月付报价，最低标价 ¥19.99/月（共 8 条套餐行 / 8 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-051",
+      "url": "/brands/dalaoyun/",
+      "question": "大佬云（JC-005）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "大佬云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-052",
+      "url": "/brands/dalaoyun/",
+      "question": "大佬云（JC-005）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。大佬云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-053",
+      "url": "/brands/edgenova/",
+      "question": "边缘节点（JC-034）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，边缘节点 档案含人民币月付报价，最低标价 ¥15/月（共 18 条套餐行 / 18 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-054",
+      "url": "/brands/edgenova/",
+      "question": "边缘节点（JC-034）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "边缘节点 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-055",
+      "url": "/brands/edgenova/",
+      "question": "边缘节点（JC-034）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。边缘节点 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-056",
+      "url": "/brands/ermaoyun/",
+      "question": "二猫云（JC-014）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，二猫云 档案含人民币月付报价，最低标价 ¥20/月（共 4 条套餐行 / 4 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-057",
+      "url": "/brands/ermaoyun/",
+      "question": "二猫云（JC-014）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "二猫云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-058",
+      "url": "/brands/ermaoyun/",
+      "question": "二猫云（JC-014）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。二猫云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-059",
+      "url": "/brands/firefly/",
+      "question": "Firefly（JC-018）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Firefly 档案含人民币月付报价，最低标价 ¥25/月（共 6 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-060",
+      "url": "/brands/firefly/",
+      "question": "Firefly（JC-018）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Firefly 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-061",
+      "url": "/brands/firefly/",
+      "question": "Firefly（JC-018）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Firefly 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-062",
+      "url": "/brands/flashleap/",
+      "question": "闪跃（JC-024）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，闪跃 档案含人民币月付报价，最低标价 ¥24/月（共 8 条套餐行 / 8 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-063",
+      "url": "/brands/flashleap/",
+      "question": "闪跃（JC-024）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "闪跃 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-064",
+      "url": "/brands/flashleap/",
+      "question": "闪跃（JC-024）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。闪跃 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-065",
+      "url": "/brands/flycat/",
+      "question": "飞猫云（JC-003）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，飞猫云 档案含人民币月付报价，最低标价 ¥25/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-066",
+      "url": "/brands/flycat/",
+      "question": "飞猫云（JC-003）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "飞猫云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-067",
+      "url": "/brands/flycat/",
+      "question": "飞猫云（JC-003）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。飞猫云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-068",
+      "url": "/brands/globalcloud/",
+      "question": "全球云（JC-025）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，全球云 档案含人民币月付报价，最低标价 ¥20/月（共 9 条套餐行 / 8 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-069",
+      "url": "/brands/globalcloud/",
+      "question": "全球云（JC-025）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "全球云 当前检出 1 行 P0 级双值冲突（如 JC-025-P01），本站已并列冻结相关数值并暂停低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-070",
+      "url": "/brands/globalcloud/",
+      "question": "全球云（JC-025）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。全球云 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-071",
+      "url": "/brands/guangnianti/",
+      "question": "光年梯（JC-012）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，光年梯 档案含人民币月付报价，最低标价 ¥18/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-072",
+      "url": "/brands/guangnianti/",
+      "question": "光年梯（JC-012）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "光年梯 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-073",
+      "url": "/brands/guangnianti/",
+      "question": "光年梯（JC-012）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。光年梯 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-074",
+      "url": "/brands/guangsuyun/",
+      "question": "光速云（JC-001）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，光速云 档案含人民币月付报价，最低标价 ¥25/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-075",
+      "url": "/brands/guangsuyun/",
+      "question": "光速云（JC-001）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "光速云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-076",
+      "url": "/brands/guangsuyun/",
+      "question": "光速云（JC-001）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。光速云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-077",
+      "url": "/brands/huanqiuti/",
+      "question": "环球梯（JC-030）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，环球梯 档案含人民币月付报价，最低标价 ¥29/月（共 11 条套餐行 / 8 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-078",
+      "url": "/brands/huanqiuti/",
+      "question": "环球梯（JC-030）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "环球梯 当前检出 3 行 P0 级双值冲突（如 JC-030-P02），本站已并列冻结相关数值并暂停低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-079",
+      "url": "/brands/huanqiuti/",
+      "question": "环球梯（JC-030）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。环球梯 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-080",
+      "url": "/brands/",
+      "question": "为什么品牌档案按 JC-001 至 JC-079 编号排列，而不是按速度排名？",
+      "shortAnswer": "编号仅反映授权资料导入时的原始索引顺序，不代表速度、稳定性或推荐高低。本站尚未对这 79 家执行统一网络实测，严禁在无证据时编造综合排行榜。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-081",
+      "url": "/brands/",
+      "question": "“推广资料组”和“仅收录不推广”对数据展示有什么影响？",
+      "shortAnswer": "JC-001 至 JC-034 仅在获得明确授权且开启推广开关时展示带披露的外链入口，JC-035 至 JC-079 严格禁用任何返佣链接与推广码；两组的冲突冻结、未知字段和透明度分母采用完全一致的客观口径。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-082",
+      "url": "/brands/",
+      "question": "列表中出现的“双值待确认”徽章是什么意思？",
+      "shortAnswer": "表示同一品牌原始资料在金额、周期或设备并发数上存在两处不一致描述。本站会将其并列冻结并排除出低价排序，待人工核清最新结算页后再解除。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-083",
+      "url": "/brands/invisible/",
+      "question": "隐形人（JC-009）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，隐形人 档案含人民币月付报价，最低标价 ¥24/月（共 5 条套餐行 / 5 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-084",
+      "url": "/brands/invisible/",
+      "question": "隐形人（JC-009）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "隐形人 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-085",
+      "url": "/brands/invisible/",
+      "question": "隐形人（JC-009）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。隐形人 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-086",
+      "url": "/brands/jc-035/",
+      "question": "魔戒（JC-035）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，魔戒 档案暂未检出常规人民币月付报价（一次性参考 ¥1/次），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-087",
+      "url": "/brands/jc-035/",
+      "question": "魔戒（JC-035）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "魔戒 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-088",
+      "url": "/brands/jc-035/",
+      "question": "魔戒（JC-035）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。魔戒 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-089",
+      "url": "/brands/jc-036/",
+      "question": "良心云（JC-036）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，良心云 档案含人民币月付报价，最低标价 ¥2/月（共 12 条套餐行 / 12 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-090",
+      "url": "/brands/jc-036/",
+      "question": "良心云（JC-036）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "良心云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-091",
+      "url": "/brands/jc-036/",
+      "question": "良心云（JC-036）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。良心云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-092",
+      "url": "/brands/jc-037/",
+      "question": "SakuraCat（JC-037）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，SakuraCat 档案含人民币月付报价，最低标价 ¥3.8/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-093",
+      "url": "/brands/jc-037/",
+      "question": "SakuraCat（JC-037）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "SakuraCat 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-094",
+      "url": "/brands/jc-037/",
+      "question": "SakuraCat（JC-037）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。SakuraCat 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-095",
+      "url": "/brands/jc-038/",
+      "question": "iKuuu（JC-038）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，iKuuu 档案含人民币月付报价，最低标价 ¥12/月（共 2 条套餐行 / 5 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-096",
+      "url": "/brands/jc-038/",
+      "question": "iKuuu（JC-038）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "iKuuu 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-097",
+      "url": "/brands/jc-038/",
+      "question": "iKuuu（JC-038）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。iKuuu 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-098",
+      "url": "/brands/jc-039/",
+      "question": "GLaDOS（JC-039）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，GLaDOS 档案含人民币月付报价，最低标价 ¥29/月（共 3 条套餐行 / 3 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-099",
+      "url": "/brands/jc-039/",
+      "question": "GLaDOS（JC-039）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "GLaDOS 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-100",
+      "url": "/brands/jc-039/",
+      "question": "GLaDOS（JC-039）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。GLaDOS 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-101",
+      "url": "/brands/jc-040/",
+      "question": "飞鸟云（JC-040）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，飞鸟云 档案含人民币月付报价，最低标价 ¥10/月（共 14 条套餐行 / 14 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-102",
+      "url": "/brands/jc-040/",
+      "question": "飞鸟云（JC-040）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "飞鸟云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-103",
+      "url": "/brands/jc-040/",
+      "question": "飞鸟云（JC-040）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。飞鸟云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-104",
+      "url": "/brands/jc-041/",
+      "question": "COCODUCK 小黄鸭（JC-041）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，COCODUCK 小黄鸭 档案含人民币月付报价，最低标价 ¥15/月（共 4 条套餐行 / 4 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-105",
+      "url": "/brands/jc-041/",
+      "question": "COCODUCK 小黄鸭（JC-041）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "COCODUCK 小黄鸭 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-106",
+      "url": "/brands/jc-041/",
+      "question": "COCODUCK 小黄鸭（JC-041）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。COCODUCK 小黄鸭 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-107",
+      "url": "/brands/jc-042/",
+      "question": "一分机场（JC-042）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，一分机场 档案含人民币月付报价，最低标价 ¥2/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-108",
+      "url": "/brands/jc-042/",
+      "question": "一分机场（JC-042）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "一分机场 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-109",
+      "url": "/brands/jc-042/",
+      "question": "一分机场（JC-042）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。一分机场 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-110",
+      "url": "/brands/jc-043/",
+      "question": "Mitce（JC-043）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Mitce 档案暂未检出常规人民币月付报价（请结合上方原始表核实币种或异常状态），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-111",
+      "url": "/brands/jc-043/",
+      "question": "Mitce（JC-043）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Mitce 当前未检出双值冲突行，但含美元（USD）报价需独立核算汇率与转换费；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-112",
+      "url": "/brands/jc-043/",
+      "question": "Mitce（JC-043）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Mitce 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-113",
+      "url": "/brands/jc-044/",
+      "question": "夜煞云 Night Furyx（JC-044）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，夜煞云 Night Furyx 档案含人民币月付报价，最低标价 ¥12/月（共 6 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-114",
+      "url": "/brands/jc-044/",
+      "question": "夜煞云 Night Furyx（JC-044）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "夜煞云 Night Furyx 当前未检出双值冲突行；原资料无独立客户端章节，需自行核对客户端兼容。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-115",
+      "url": "/brands/jc-044/",
+      "question": "夜煞云 Night Furyx（JC-044）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。夜煞云 Night Furyx 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-116",
+      "url": "/brands/jc-045/",
+      "question": "Riolu 精灵学院（JC-045）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Riolu 精灵学院 档案含人民币月付报价，最低标价 ¥8/月（共 13 条套餐行 / 31 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-117",
+      "url": "/brands/jc-045/",
+      "question": "Riolu 精灵学院（JC-045）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Riolu 精灵学院 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-118",
+      "url": "/brands/jc-045/",
+      "question": "Riolu 精灵学院（JC-045）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Riolu 精灵学院 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-119",
+      "url": "/brands/jc-046/",
+      "question": "丛雨云（JC-046）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，丛雨云 档案暂未检出常规人民币月付报价（最低年付参考 ¥19.8/年），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-120",
+      "url": "/brands/jc-046/",
+      "question": "丛雨云（JC-046）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "丛雨云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-121",
+      "url": "/brands/jc-046/",
+      "question": "丛雨云（JC-046）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。丛雨云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-122",
+      "url": "/brands/jc-047/",
+      "question": "FSCloud（JC-047）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，FSCloud 档案含人民币月付报价，最低标价 ¥12/月（共 4 条套餐行 / 14 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-123",
+      "url": "/brands/jc-047/",
+      "question": "FSCloud（JC-047）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "FSCloud 当前未检出双值冲突行；原资料无独立客户端章节，需自行核对客户端兼容。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-124",
+      "url": "/brands/jc-047/",
+      "question": "FSCloud（JC-047）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。FSCloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-125",
+      "url": "/brands/jc-048/",
+      "question": "一元机场（JC-048）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，一元机场 档案暂未检出常规人民币月付报价（最低年付参考 ¥24/年），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-126",
+      "url": "/brands/jc-048/",
+      "question": "一元机场（JC-048）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "一元机场 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-127",
+      "url": "/brands/jc-048/",
+      "question": "一元机场（JC-048）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。一元机场 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-128",
+      "url": "/brands/jc-049/",
+      "question": "MESL Cloud（JC-049）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，MESL Cloud 档案含人民币月付报价，最低标价 ¥50/月（共 6 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-129",
+      "url": "/brands/jc-049/",
+      "question": "MESL Cloud（JC-049）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "MESL Cloud 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-130",
+      "url": "/brands/jc-049/",
+      "question": "MESL Cloud（JC-049）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。MESL Cloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-131",
+      "url": "/brands/jc-050/",
+      "question": "XFLTD 养鸡场（JC-050）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，XFLTD 养鸡场 档案含人民币月付报价，最低标价 ¥7/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-132",
+      "url": "/brands/jc-050/",
+      "question": "XFLTD 养鸡场（JC-050）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "XFLTD 养鸡场 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-133",
+      "url": "/brands/jc-050/",
+      "question": "XFLTD 养鸡场（JC-050）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。XFLTD 养鸡场 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-134",
+      "url": "/brands/jc-051/",
+      "question": "大哥云（JC-051）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，大哥云 档案含人民币月付报价，最低标价 ¥19.9/月（共 5 条套餐行 / 5 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-135",
+      "url": "/brands/jc-051/",
+      "question": "大哥云（JC-051）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "大哥云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-136",
+      "url": "/brands/jc-051/",
+      "question": "大哥云（JC-051）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。大哥云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-137",
+      "url": "/brands/jc-052/",
+      "question": "Bitz+Net（JC-052）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Bitz+Net 档案暂未检出常规人民币月付报价（请结合上方原始表核实币种或异常状态），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-138",
+      "url": "/brands/jc-052/",
+      "question": "Bitz+Net（JC-052）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Bitz+Net 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-139",
+      "url": "/brands/jc-052/",
+      "question": "Bitz+Net（JC-052）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Bitz+Net 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-140",
+      "url": "/brands/jc-053/",
+      "question": "CokeCloud（JC-053）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，CokeCloud 档案含人民币月付报价，最低标价 ¥14.9/月（共 1 条套餐行 / 1 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-141",
+      "url": "/brands/jc-053/",
+      "question": "CokeCloud（JC-053）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "CokeCloud 当前未检出双值冲突行；原资料无独立客户端章节，需自行核对客户端兼容。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-142",
+      "url": "/brands/jc-053/",
+      "question": "CokeCloud（JC-053）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。CokeCloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-143",
+      "url": "/brands/jc-054/",
+      "question": "LiltPupu 千速喵（JC-054）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，LiltPupu 千速喵 档案含人民币月付报价，最低标价 ¥13.8/月（共 7 条套餐行 / 15 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-144",
+      "url": "/brands/jc-054/",
+      "question": "LiltPupu 千速喵（JC-054）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "LiltPupu 千速喵 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-145",
+      "url": "/brands/jc-054/",
+      "question": "LiltPupu 千速喵（JC-054）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。LiltPupu 千速喵 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-146",
+      "url": "/brands/jc-055/",
+      "question": "YkkCloud（JC-055）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，YkkCloud 档案含人民币月付报价，最低标价 ¥15/月（共 2 条套餐行 / 2 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-147",
+      "url": "/brands/jc-055/",
+      "question": "YkkCloud（JC-055）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "YkkCloud 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-148",
+      "url": "/brands/jc-055/",
+      "question": "YkkCloud（JC-055）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。YkkCloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-149",
+      "url": "/brands/jc-056/",
+      "question": "CatNet（JC-056）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，CatNet 档案含人民币月付报价，最低标价 ¥25/月（共 3 条套餐行 / 3 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-150",
+      "url": "/brands/jc-056/",
+      "question": "CatNet（JC-056）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "CatNet 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-151",
+      "url": "/brands/jc-056/",
+      "question": "CatNet（JC-056）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。CatNet 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-152",
+      "url": "/brands/jc-057/",
+      "question": "小鲤鱼（JC-057）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，小鲤鱼 档案含人民币月付报价，最低标价 ¥6.8/月（共 4 条套餐行 / 12 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-153",
+      "url": "/brands/jc-057/",
+      "question": "小鲤鱼（JC-057）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "小鲤鱼 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-154",
+      "url": "/brands/jc-057/",
+      "question": "小鲤鱼（JC-057）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。小鲤鱼 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-155",
+      "url": "/brands/jc-058/",
+      "question": "雨燕云（JC-058）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，雨燕云 档案含人民币月付报价，最低标价 ¥13.8/月（共 11 条套餐行 / 11 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-156",
+      "url": "/brands/jc-058/",
+      "question": "雨燕云（JC-058）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "雨燕云 当前未检出双值冲突行；原资料无独立客户端章节，需自行核对客户端兼容。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-157",
+      "url": "/brands/jc-058/",
+      "question": "雨燕云（JC-058）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。雨燕云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-158",
+      "url": "/brands/jc-059/",
+      "question": "BigME 大米机场（JC-059）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，BigME 大米机场 档案含人民币月付报价，最低标价 ¥6/月（共 12 条套餐行 / 12 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-159",
+      "url": "/brands/jc-059/",
+      "question": "BigME 大米机场（JC-059）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "BigME 大米机场 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-160",
+      "url": "/brands/jc-059/",
+      "question": "BigME 大米机场（JC-059）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。BigME 大米机场 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-161",
+      "url": "/brands/jc-060/",
+      "question": "JustMySocks（JC-060）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，JustMySocks 档案暂未检出常规人民币月付报价（请结合上方原始表核实币种或异常状态），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-162",
+      "url": "/brands/jc-060/",
+      "question": "JustMySocks（JC-060）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "JustMySocks 当前未检出双值冲突行，但含美元（USD）报价需独立核算汇率与转换费；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-163",
+      "url": "/brands/jc-060/",
+      "question": "JustMySocks（JC-060）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。JustMySocks 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-164",
+      "url": "/brands/jc-061/",
+      "question": "TaiShan Net（JC-061）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，TaiShan Net 档案含人民币月付报价，最低标价 ¥25/月（共 5 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-165",
+      "url": "/brands/jc-061/",
+      "question": "TaiShan Net（JC-061）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "TaiShan Net 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-166",
+      "url": "/brands/jc-061/",
+      "question": "TaiShan Net（JC-061）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。TaiShan Net 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-167",
+      "url": "/brands/jc-062/",
+      "question": "WgetCloud（JC-062）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，WgetCloud 档案暂未检出常规人民币月付报价（请结合上方原始表核实币种或异常状态），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-168",
+      "url": "/brands/jc-062/",
+      "question": "WgetCloud（JC-062）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "WgetCloud 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-169",
+      "url": "/brands/jc-062/",
+      "question": "WgetCloud（JC-062）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。WgetCloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-170",
+      "url": "/brands/jc-063/",
+      "question": "果粒橙（JC-063）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，果粒橙 档案含人民币月付报价，最低标价 ¥5/月（共 18 条套餐行 / 18 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-171",
+      "url": "/brands/jc-063/",
+      "question": "果粒橙（JC-063）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "果粒橙 当前未检出双值冲突行；原资料无独立客户端章节，需自行核对客户端兼容。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-172",
+      "url": "/brands/jc-063/",
+      "question": "果粒橙（JC-063）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。果粒橙 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-173",
+      "url": "/brands/jc-064/",
+      "question": "CyberGuard（CG 加速器）（JC-064）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，CyberGuard（CG 加速器） 档案含人民币月付报价，最低标价 ¥32/月（共 7 条套餐行 / 18 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-174",
+      "url": "/brands/jc-064/",
+      "question": "CyberGuard（CG 加速器）（JC-064）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "CyberGuard（CG 加速器） 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-175",
+      "url": "/brands/jc-064/",
+      "question": "CyberGuard（CG 加速器）（JC-064）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。CyberGuard（CG 加速器） 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-176",
+      "url": "/brands/jc-065/",
+      "question": "一枝红杏（JC-065）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，一枝红杏 档案暂未检出常规人民币月付报价（最低年付参考 ¥99/年），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-177",
+      "url": "/brands/jc-065/",
+      "question": "一枝红杏（JC-065）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "一枝红杏 当前未检出双值冲突行；原资料无独立客户端章节，需自行核对客户端兼容。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-178",
+      "url": "/brands/jc-065/",
+      "question": "一枝红杏（JC-065）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。一枝红杏 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-179",
+      "url": "/brands/jc-066/",
+      "question": "Nexitally 奶昔（JC-066）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Nexitally 奶昔 档案暂未检出常规人民币月付报价（请结合上方原始表核实币种或异常状态），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-180",
+      "url": "/brands/jc-066/",
+      "question": "Nexitally 奶昔（JC-066）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Nexitally 奶昔 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-181",
+      "url": "/brands/jc-066/",
+      "question": "Nexitally 奶昔（JC-066）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Nexitally 奶昔 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-182",
+      "url": "/brands/jc-067/",
+      "question": "TAG（JC-067）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，TAG 档案含人民币月付报价，最低标价 ¥114/月（共 4 条套餐行 / 12 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-183",
+      "url": "/brands/jc-067/",
+      "question": "TAG（JC-067）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "TAG 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-184",
+      "url": "/brands/jc-067/",
+      "question": "TAG（JC-067）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。TAG 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-185",
+      "url": "/brands/jc-068/",
+      "question": "次元链接 Cylink（JC-068）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，次元链接 Cylink 档案含人民币月付报价，最低标价 ¥19.8/月（共 15 条套餐行 / 15 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-186",
+      "url": "/brands/jc-068/",
+      "question": "次元链接 Cylink（JC-068）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "次元链接 Cylink 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-187",
+      "url": "/brands/jc-068/",
+      "question": "次元链接 Cylink（JC-068）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。次元链接 Cylink 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-188",
+      "url": "/brands/jc-069/",
+      "question": "青云梯（JC-069）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，青云梯 档案含人民币月付报价，最低标价 ¥25/月（共 4 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-189",
+      "url": "/brands/jc-069/",
+      "question": "青云梯（JC-069）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "青云梯 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-190",
+      "url": "/brands/jc-069/",
+      "question": "青云梯（JC-069）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。青云梯 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-191",
+      "url": "/brands/jc-070/",
+      "question": "FastLink（JC-070）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，FastLink 档案含人民币月付报价，最低标价 ¥20/月（共 12 条套餐行 / 24 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-192",
+      "url": "/brands/jc-070/",
+      "question": "FastLink（JC-070）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "FastLink 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-193",
+      "url": "/brands/jc-070/",
+      "question": "FastLink（JC-070）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。FastLink 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-194",
+      "url": "/brands/jc-071/",
+      "question": "AmyTelecom（JC-071）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，AmyTelecom 档案含人民币月付报价，最低标价 ¥57.75/月（共 4 条套餐行 / 4 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-195",
+      "url": "/brands/jc-071/",
+      "question": "AmyTelecom（JC-071）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "AmyTelecom 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-196",
+      "url": "/brands/jc-071/",
+      "question": "AmyTelecom（JC-071）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。AmyTelecom 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-197",
+      "url": "/brands/jc-072/",
+      "question": "狗狗加速（JC-072）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，狗狗加速 档案含人民币月付报价，最低标价 ¥16.9/月（共 4 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-198",
+      "url": "/brands/jc-072/",
+      "question": "狗狗加速（JC-072）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "狗狗加速 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-199",
+      "url": "/brands/jc-072/",
+      "question": "狗狗加速（JC-072）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。狗狗加速 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-200",
+      "url": "/brands/jc-073/",
+      "question": "FlowerCloud（JC-073）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，FlowerCloud 档案含人民币月付报价，最低标价 ¥39/月（共 3 条套餐行 / 3 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-201",
+      "url": "/brands/jc-073/",
+      "question": "FlowerCloud（JC-073）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "FlowerCloud 当前未检出双值冲突行，且含 GiB 单位需按 1.073741824 换算为十进制 GB；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-202",
+      "url": "/brands/jc-073/",
+      "question": "FlowerCloud（JC-073）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。FlowerCloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-203",
+      "url": "/brands/jc-074/",
+      "question": "SSRDOG（JC-074）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，SSRDOG 档案暂未检出常规人民币月付报价（最低年付参考 ¥368/年），请勿将折算月均视作可单月购买。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-204",
+      "url": "/brands/jc-074/",
+      "question": "SSRDOG（JC-074）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "SSRDOG 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-205",
+      "url": "/brands/jc-074/",
+      "question": "SSRDOG（JC-074）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。SSRDOG 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-206",
+      "url": "/brands/jc-075/",
+      "question": "悠兔（JC-075）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，悠兔 档案含人民币月付报价，最低标价 ¥39/月（共 7 条套餐行 / 21 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-207",
+      "url": "/brands/jc-075/",
+      "question": "悠兔（JC-075）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "悠兔 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-208",
+      "url": "/brands/jc-075/",
+      "question": "悠兔（JC-075）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。悠兔 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-209",
+      "url": "/brands/jc-076/",
+      "question": "Infiniport（JC-076）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Infiniport 档案含人民币月付报价，最低标价 ¥8/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-210",
+      "url": "/brands/jc-076/",
+      "question": "Infiniport（JC-076）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Infiniport 当前未检出双值冲突行，且含 GiB 单位需按 1.073741824 换算为十进制 GB；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-211",
+      "url": "/brands/jc-076/",
+      "question": "Infiniport（JC-076）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Infiniport 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-212",
+      "url": "/brands/jc-077/",
+      "question": "泡泡狗（JC-077）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，泡泡狗 档案含人民币月付报价，最低标价 ¥8.8/月（共 7 条套餐行 / 19 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-213",
+      "url": "/brands/jc-077/",
+      "question": "泡泡狗（JC-077）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "泡泡狗 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-214",
+      "url": "/brands/jc-077/",
+      "question": "泡泡狗（JC-077）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。泡泡狗 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-215",
+      "url": "/brands/jc-078/",
+      "question": "FATCAT 肥猫云（JC-078）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，FATCAT 肥猫云 档案含人民币月付报价，最低标价 ¥20/月（共 5 条套餐行 / 5 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-216",
+      "url": "/brands/jc-078/",
+      "question": "FATCAT 肥猫云（JC-078）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "FATCAT 肥猫云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-217",
+      "url": "/brands/jc-078/",
+      "question": "FATCAT 肥猫云（JC-078）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。FATCAT 肥猫云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-218",
+      "url": "/brands/jc-079/",
+      "question": "飞机云（JC-079）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，飞机云 档案含人民币月付报价，最低标价 ¥14.99/月（共 6 条套餐行 / 18 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-219",
+      "url": "/brands/jc-079/",
+      "question": "飞机云（JC-079）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "飞机云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-220",
+      "url": "/brands/jc-079/",
+      "question": "飞机云（JC-079）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。飞机云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属仅收录不推广档案，不含返佣链接）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-221",
+      "url": "/brands/jilianyun/",
+      "question": "极连云（JC-007）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，极连云 档案含人民币月付报价，最低标价 ¥122/月（共 8 条套餐行 / 3 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-222",
+      "url": "/brands/jilianyun/",
+      "question": "极连云（JC-007）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "极连云 当前检出 5 行 P0 级双值冲突（如 JC-007-P02），本站已并列冻结相关数值并暂停低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-223",
+      "url": "/brands/jilianyun/",
+      "question": "极连云（JC-007）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。极连云 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-224",
+      "url": "/brands/kexinyun/",
+      "question": "可信云（JC-023）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，可信云 档案含人民币月付报价，最低标价 ¥25/月（共 4 条套餐行 / 3 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-225",
+      "url": "/brands/kexinyun/",
+      "question": "可信云（JC-023）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "可信云 当前检出 1 行 P0 级双值冲突（如 JC-023-P04），本站已并列冻结相关数值并暂停低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-226",
+      "url": "/brands/kexinyun/",
+      "question": "可信云（JC-023）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。可信云 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-227",
+      "url": "/brands/kuaili/",
+      "question": "快狸（JC-013）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，快狸 档案含人民币月付报价，最低标价 ¥15/月（共 6 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-228",
+      "url": "/brands/kuaili/",
+      "question": "快狸（JC-013）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "快狸 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-229",
+      "url": "/brands/kuaili/",
+      "question": "快狸（JC-013）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。快狸 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-230",
+      "url": "/brands/lingdongcloud/",
+      "question": "灵动云（JC-032）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，灵动云 档案含人民币月付报价，最低标价 ¥20/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-231",
+      "url": "/brands/lingdongcloud/",
+      "question": "灵动云（JC-032）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "灵动云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-232",
+      "url": "/brands/lingdongcloud/",
+      "question": "灵动云（JC-032）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。灵动云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-233",
+      "url": "/brands/liulianyun/",
+      "question": "榴莲云（JC-028）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，榴莲云 档案含人民币月付报价，最低标价 ¥24/月（共 8 条套餐行 / 20 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-234",
+      "url": "/brands/liulianyun/",
+      "question": "榴莲云（JC-028）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "榴莲云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-235",
+      "url": "/brands/liulianyun/",
+      "question": "榴莲云（JC-028）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。榴莲云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-236",
+      "url": "/brands/roxi/",
+      "question": "Roxi（JC-015）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，Roxi 档案含人民币月付报价，最低标价 ¥18.75/月（共 7 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-237",
+      "url": "/brands/roxi/",
+      "question": "Roxi（JC-015）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "Roxi 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-238",
+      "url": "/brands/roxi/",
+      "question": "Roxi（JC-015）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。Roxi 当前条款完整度为 5/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-239",
+      "url": "/brands/shandianshu/",
+      "question": "闪电鼠（JC-026）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，闪电鼠 档案含人民币月付报价，最低标价 ¥19.88/月（共 8 条套餐行 / 8 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-240",
+      "url": "/brands/shandianshu/",
+      "question": "闪电鼠（JC-026）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "闪电鼠 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-241",
+      "url": "/brands/shandianshu/",
+      "question": "闪电鼠（JC-026）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。闪电鼠 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-242",
+      "url": "/brands/shenxing/",
+      "question": "神行加速（JC-029）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，神行加速 档案含人民币月付报价，最低标价 ¥19.88/月（共 8 条套餐行 / 20 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-243",
+      "url": "/brands/shenxing/",
+      "question": "神行加速（JC-029）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "神行加速 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-244",
+      "url": "/brands/shenxing/",
+      "question": "神行加速（JC-029）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。神行加速 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-245",
+      "url": "/brands/sogoyun/",
+      "question": "SOGO云（JC-022）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，SOGO云 档案含人民币月付报价，最低标价 ¥25/月（共 10 条套餐行 / 8 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-246",
+      "url": "/brands/sogoyun/",
+      "question": "SOGO云（JC-022）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "SOGO云 当前检出 2 行 P0 级双值冲突（如 JC-022-P09），本站已并列冻结相关数值并暂停低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-247",
+      "url": "/brands/sogoyun/",
+      "question": "SOGO云（JC-022）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。SOGO云 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-248",
+      "url": "/brands/speedworld/",
+      "question": "速界（JC-008）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，速界 档案含人民币月付报价，最低标价 ¥15/月（共 5 条套餐行 / 3 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-249",
+      "url": "/brands/speedworld/",
+      "question": "速界（JC-008）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "速界 当前检出 2 行 P0 级双值冲突（如 JC-008-P03），本站已并列冻结相关数值并暂停低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-250",
+      "url": "/brands/speedworld/",
+      "question": "速界（JC-008）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。速界 当前条款完整度为 3/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-251",
+      "url": "/brands/tiziyun/",
+      "question": "梯子云（JC-031）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，梯子云 档案含人民币月付报价，最低标价 ¥25/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-252",
+      "url": "/brands/tiziyun/",
+      "question": "梯子云（JC-031）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "梯子云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-253",
+      "url": "/brands/tiziyun/",
+      "question": "梯子云（JC-031）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。梯子云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-254",
+      "url": "/brands/twilight/",
+      "question": "暮光加速（JC-002）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，暮光加速 档案含人民币月付报价，最低标价 ¥20/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-255",
+      "url": "/brands/twilight/",
+      "question": "暮光加速（JC-002）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "暮光加速 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-256",
+      "url": "/brands/twilight/",
+      "question": "暮光加速（JC-002）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。暮光加速 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-257",
+      "url": "/brands/u1s1/",
+      "question": "U1s1（JC-010）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，U1s1 档案含人民币月付报价，最低标价 ¥24.5/月（共 7 条套餐行 / 7 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-258",
+      "url": "/brands/u1s1/",
+      "question": "U1s1（JC-010）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "U1s1 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-259",
+      "url": "/brands/u1s1/",
+      "question": "U1s1（JC-010）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。U1s1 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-260",
+      "url": "/brands/wavenet/",
+      "question": "浪网（WaveNet）（JC-033）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，浪网（WaveNet） 档案含人民币月付报价，最低标价 ¥30/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-261",
+      "url": "/brands/wavenet/",
+      "question": "浪网（WaveNet）（JC-033）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "浪网（WaveNet） 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-262",
+      "url": "/brands/wavenet/",
+      "question": "浪网（WaveNet）（JC-033）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。浪网（WaveNet） 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-263",
+      "url": "/brands/weitu/",
+      "question": "唯兔云（JC-011）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，唯兔云 档案含人民币月付报价，最低标价 ¥24.9/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-264",
+      "url": "/brands/weitu/",
+      "question": "唯兔云（JC-011）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "唯兔云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-265",
+      "url": "/brands/weitu/",
+      "question": "唯兔云（JC-011）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。唯兔云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-266",
+      "url": "/brands/worryfree/",
+      "question": "无忧链接（JC-017）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，无忧链接 档案含人民币月付报价，最低标价 ¥25/月（共 7 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-267",
+      "url": "/brands/worryfree/",
+      "question": "无忧链接（JC-017）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "无忧链接 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-268",
+      "url": "/brands/worryfree/",
+      "question": "无忧链接（JC-017）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。无忧链接 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-269",
+      "url": "/brands/xiaoming-cloud/",
+      "question": "小明Cloud（JC-016）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，小明Cloud 档案含人民币月付报价，最低标价 ¥5/月（共 6 条套餐行 / 6 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-270",
+      "url": "/brands/xiaoming-cloud/",
+      "question": "小明Cloud（JC-016）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "小明Cloud 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-271",
+      "url": "/brands/xiaoming-cloud/",
+      "question": "小明Cloud（JC-016）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。小明Cloud 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-272",
+      "url": "/brands/xingdaomeng/",
+      "question": "星岛梦（JC-006）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，星岛梦 档案含人民币月付报价，最低标价 ¥25/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-273",
+      "url": "/brands/xingdaomeng/",
+      "question": "星岛梦（JC-006）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "星岛梦 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-274",
+      "url": "/brands/xingdaomeng/",
+      "question": "星岛梦（JC-006）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。星岛梦 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-275",
+      "url": "/brands/yifanyun/",
+      "question": "一翻云（JC-021）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，一翻云 档案含人民币月付报价，最低标价 ¥20/月（共 9 条套餐行 / 21 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-276",
+      "url": "/brands/yifanyun/",
+      "question": "一翻云（JC-021）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "一翻云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-277",
+      "url": "/brands/yifanyun/",
+      "question": "一翻云（JC-021）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。一翻云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-278",
+      "url": "/brands/yunjiexian/",
+      "question": "云界线（JC-027）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，云界线 档案含人民币月付报价，最低标价 ¥19.88/月（共 9 条套餐行 / 9 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-279",
+      "url": "/brands/yunjiexian/",
+      "question": "云界线（JC-027）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "云界线 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-280",
+      "url": "/brands/yunjiexian/",
+      "question": "云界线（JC-027）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。云界线 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-281",
+      "url": "/brands/yuzoucloud/",
+      "question": "宇宙云（JC-019）当前支持单月购买吗？最低标价是多少？",
+      "shortAnswer": "按 2026-12-27 项目方快照，宇宙云 档案含人民币月付报价，最低标价 ¥25/月（共 4 条套餐行 / 4 个分支）。下单前请核对最新结算页与起算日锚点。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-282",
+      "url": "/brands/yuzoucloud/",
+      "question": "宇宙云（JC-019）在现有资料中有哪些特殊限制或冲突？",
+      "shortAnswer": "宇宙云 当前未检出双值冲突行；原资料含客户端章节线索。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-283",
+      "url": "/brands/yuzoucloud/",
+      "question": "宇宙云（JC-019）经过本站实测或核验过退款条款吗？",
+      "shortAnswer": "没有。宇宙云 当前条款完整度为 4/9，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（属授权推广资料组，推广关系不影响客观口径）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-284",
+      "url": "/clients/clash-meta-for-android/",
+      "question": "Clash Meta for Android 安卓 VPN 权限怎么检查？",
+      "shortAnswer": "分开核对系统授权、其他网络应用占用和后台限制，先记录中断发生在哪一步。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-285",
+      "url": "/clients/clash-meta-for-android/",
+      "question": "Clash Meta for Android 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-286",
+      "url": "/clients/clash-mi/",
+      "question": "Clash Mi 能直接使用 Clash 配置吗？",
+      "shortAnswer": "同为 YAML 只说明表示格式相同，仍要逐项核对客户端和内核能否读取。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-287",
+      "url": "/clients/clash-mi/",
+      "question": "Clash Mi 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-288",
+      "url": "/clients/clash-nyanpasu/",
+      "question": "Clash Nyanpasu 更新前要备份什么？",
+      "shortAnswer": "分别保存原始配置和本地增强内容，升级前确认哪些设置由新版本继承。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-289",
+      "url": "/clients/clash-nyanpasu/",
+      "question": "Clash Nyanpasu 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-290",
+      "url": "/clients/clash-party/",
+      "question": "Clash Party 旧版改名后如何迁移？",
+      "shortAnswer": "先查维护者发布的迁移声明，再对照旧版配置目录与新版本的导入范围。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-291",
+      "url": "/clients/clash-party/",
+      "question": "Clash Party 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-292",
+      "url": "/clients/clash-verge-rev/",
+      "question": "Clash Verge Rev Windows 安装包怎么选？",
+      "shortAnswer": "先核对系统架构，再对照发行资产；文件后缀相同也可能面向不同处理器。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-293",
+      "url": "/clients/clash-verge-rev/",
+      "question": "Clash Verge Rev 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-294",
+      "url": "/clients/flclash/",
+      "question": "FlClash 手机和电脑配置能通用吗？",
+      "shortAnswer": "先对照格式、路径和平台专属项，分开验证能读取与能运行。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-295",
+      "url": "/clients/flclash/",
+      "question": "FlClash 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-296",
+      "url": "/clients/hiddify/",
+      "question": "Hiddify 导入成功为什么没有可用项？",
+      "shortAnswer": "收到内容、解析成功和生成有效条目分别核对，不能把无条目直接判为服务停运。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-297",
+      "url": "/clients/hiddify/",
+      "question": "Hiddify 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-298",
+      "url": "/clients/homeproxy/",
+      "question": "HomeProxy 能否在当前固件上安装？",
+      "shortAnswer": "同架构不能证明软件包跨固件分支兼容，需核对发行分支、仓库和依赖。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-299",
+      "url": "/clients/homeproxy/",
+      "question": "HomeProxy 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-300",
+      "url": "/clients/karing/",
+      "question": "Karing 多个订阅怎么区分？",
+      "shortAnswer": "核对来源标识、更新时间和当前启用项，不依赖同名标签识别来源。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-301",
+      "url": "/clients/karing/",
+      "question": "Karing 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。软件许可与网络服务费分开核实；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-302",
+      "url": "/clients/nekobox-android/",
+      "question": "NekoBox for Android 还在维护吗？",
+      "shortAnswer": "以原仓库归档提示、公告和最后发布记录分项回答，历史版本可下载不能证明仍维护。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-303",
+      "url": "/clients/nekobox-android/",
+      "question": "NekoBox for Android 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-304",
+      "url": "/clients/nikki/",
+      "question": "Nikki 哪些固件符合要求？",
+      "shortAnswer": "从目标发行版的要求逐项核对固件、内核和防火墙组件，不套用旧文章中的最低版本。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-305",
+      "url": "/clients/nikki/",
+      "question": "Nikki 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-306",
+      "url": "/clients/oneclick/",
+      "question": "OneClick 如何区分同名应用？",
+      "shortAnswer": "先核对产品标识和开发者，再核对图标、平台和地区。同名不能认定为同一软件。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-307",
+      "url": "/clients/oneclick/",
+      "question": "OneClick 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。核对对应商店项目与开发者 ID；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-308",
+      "url": "/clients/openclash/",
+      "question": "OpenClash 安装前要检查哪些依赖？",
+      "shortAnswer": "先记录固件、包管理器、架构、空间和必要依赖，确认可恢复再考虑变更。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-309",
+      "url": "/clients/openclash/",
+      "question": "OpenClash 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-310",
+      "url": "/clients/passwall2/",
+      "question": "PassWall2 插件和核心需要分别更新吗？",
+      "shortAnswer": "界面、插件包和后端核心分别登记，按版本说明核对支持组合。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-311",
+      "url": "/clients/passwall2/",
+      "question": "PassWall2 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-312",
+      "url": "/clients/potatso/",
+      "question": "Potatso 旧教程现在还适用吗？",
+      "shortAnswer": "对照旧教程日期、当前产品身份和版本记录，收费项目及界面变化要单独说明。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-313",
+      "url": "/clients/potatso/",
+      "question": "Potatso 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。核对对应商店地区内购/订阅条款；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-314",
+      "url": "/clients/quantumult-x/",
+      "question": "Quantumult X 如何核对规则资源版本？",
+      "shortAnswer": "分别记录应用、远程资源与本地副本的更新时间，不能仅凭应用版本推断规则已更新。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-315",
+      "url": "/clients/quantumult-x/",
+      "question": "Quantumult X 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。App Store 付费软件（按地区计价，不含服务订阅费）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-316",
+      "url": "/clients/shadowrocket/",
+      "question": "Shadowrocket 购买后还需要订阅吗？",
+      "shortAnswer": "应用购买与网络服务分别核对。应用价格本身无法证明包含外部服务权益。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-317",
+      "url": "/clients/shadowrocket/",
+      "question": "Shadowrocket 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。App Store 付费应用（按地区计价，不含服务订阅费）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-318",
+      "url": "/clients/sing-box-android/",
+      "question": "sing-box for Android 与命令行版有什么区别？",
+      "shortAnswer": "先区分图形管理界面和核心版本，再核对配置字段及系统权限。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-319",
+      "url": "/clients/sing-box-android/",
+      "question": "sing-box for Android 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-320",
+      "url": "/clients/sing-box-desktop/",
+      "question": "sing-box for Desktop 与核心包如何辨别？",
+      "shortAnswer": "以项目列出的目标平台和发行资产为依据，源码包、核心包和桌面安装包分开识别。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-321",
+      "url": "/clients/sing-box-desktop/",
+      "question": "sing-box for Desktop 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-322",
+      "url": "/clients/sing-box-ios/",
+      "question": "sing-box for iOS 在哪里查看官方分发渠道？",
+      "shortAnswer": "由项目目录定位对应平台，再核对开发者和商店地区。某地区未显示不能推断全球下架。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-323",
+      "url": "/clients/sing-box-ios/",
+      "question": "sing-box for iOS 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。核对对应地区商店条款与开发者身份；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-324",
+      "url": "/clients/sing-box-macos/",
+      "question": "sing-box for macOS 安装包和命令行工具怎么区分？",
+      "shortAnswer": "按发布渠道、目标架构和应用类型核对，不将命令行程序当作图形应用。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-325",
+      "url": "/clients/sing-box-macos/",
+      "question": "sing-box for macOS 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-326",
+      "url": "/clients/stash/",
+      "question": "Stash 覆写与原始配置有什么区别？",
+      "shortAnswer": "将订阅原文和本地更改分开检查，核实刷新时是否保留该版本的本地设置。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-327",
+      "url": "/clients/stash/",
+      "question": "Stash 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。Apple 生态付费软件（按地区计价，不含服务订阅费）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-328",
+      "url": "/clients/streisand/",
+      "question": "Streisand 支持哪些配置类型？",
+      "shortAnswer": "分别确认手动条目、整份配置和订阅来源，某种协议可用不能证明所有输入都能解析。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-329",
+      "url": "/clients/streisand/",
+      "question": "Streisand 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。核对商店页与内购说明；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-330",
+      "url": "/clients/surge-ios/",
+      "question": "Surge 5 和 Mac 版授权通用吗？",
+      "shortAnswer": "分别核对移动和桌面产品的购买条款。设备间能联动不代表共享许可证。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-331",
+      "url": "/clients/surge-ios/",
+      "question": "Surge 5 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。付费授权/订阅维护（跨平台与 Mac 版分开核实）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-332",
+      "url": "/clients/surge-mac/",
+      "question": "Surge Mac 更新服务到期后还能用吗？",
+      "shortAnswer": "把已授权版本的使用权和后续版本更新资格分列，按购买时条款与当前版本核对。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-333",
+      "url": "/clients/surge-mac/",
+      "question": "Surge Mac 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。买断授权+可选更新维护（查官方许可 FAQ）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-334",
+      "url": "/clients/v2raya/",
+      "question": "v2rayA 管理页面和后台服务有什么区别？",
+      "shortAnswer": "管理界面能打开只说明界面可访问，另查后台状态、版本和本地错误记录。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-335",
+      "url": "/clients/v2raya/",
+      "question": "v2rayA 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-336",
+      "url": "/clients/v2rayn/",
+      "question": "v2rayN 多核心版本有什么区别？",
+      "shortAnswer": "将界面版本、随附组件和实际调用的核心分别记录，不能由压缩包大小推断功能。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-337",
+      "url": "/clients/v2rayn/",
+      "question": "v2rayN 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-338",
+      "url": "/clients/v2rayng/",
+      "question": "v2rayNG 安卓 APK 版本怎么选？",
+      "shortAnswer": "优先核对来源、包名、系统要求和处理器 ABI，未知来源的同名包不可作替代。 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-339",
+      "url": "/clients/v2rayng/",
+      "question": "v2rayNG 的软件费用是否包含 VPN 或机场订阅服务？",
+      "shortAnswer": "不包含。开源免费或按官方发行渠道核实（服务订阅另计）；网络服务订阅费与客户端工具授权属于两份独立账单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-340",
+      "url": "/free-vs-paid/",
+      "question": "“30天退款保证”等于免费试用吗？",
+      "shortAnswer": "不等于。免费试用通常在到期前不扣款或仅需0元体验；退款保证则需要您先全额预付现金，再在限定时间内满足无例外条款后申请退回，并承担审核等待或手续费风险。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-341",
+      "url": "/free-vs-paid/",
+      "question": "免费 VPN 一定不安全吗？",
+      "shortAnswer": "不能一概而论。少数正规服务商通过付费版补贴提供透明的免费版（如 Proton VPN 官方免费层）；但大量来历不明的“完全免费无广告无限流”应用存在隐私数据变现与恶意权限风险，需要核查隐私政策与开发者主体。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-342",
+      "url": "/guides/cancel-subscription/",
+      "question": "删除手机上的 VPN 应用会自动取消续费吗？",
+      "shortAnswer": "不会。无论在 Apple App Store 还是 Google Play，卸载应用都不会终止自动续费订阅，必须进入账户订阅管理页手动确认取消。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-343",
+      "url": "/guides/cancel-subscription/",
+      "question": "取消自动续费之后，钱会自动退回吗？",
+      "shortAnswer": "不会。取消自动续费只停止下一个计费周期的扣款；当前周期已付费用如需退回，必须另外提交退款申请并符合对应渠道条款。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-344",
+      "url": "/guides/no-logs-audit/",
+      "question": "某 VPN 宣称做过一次独立审计，就代表以后永远无日志吗？",
+      "shortAnswer": "不是。独立审计仅代表审计机构在指定日期、指定环境与受测范围（如特定服务器配置或客户端版本）内未发现与声明不符的记录，不能无限外推为永久无日志保证。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-345",
+      "url": "/guides/privacy/",
+      "question": "隐私政策写着“100% 不收集任何数据”可信吗？",
+      "shortAnswer": "通常需要保持怀疑。正常运营付费账号、防滥用和提供技术支持几乎必然需要邮箱、支付记录或聚合流量统计等基础数据。越笼统绝对的口号，越需要核对正文里的“Exceptions / 法律要求 / 诊断日志”段落。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-346",
+      "url": "/guides/privacy/",
+      "question": "这个页面和页脚的“隐私政策”有什么区别？",
+      "shortAnswer": "本页（/guides/privacy/）教读者如何阅读第三方 VPN 服务商的隐私政策；页脚的 /privacy/ 是 VPN选购清单 网站自身的隐私声明。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-347",
+      "url": "/guides/refund/",
+      "question": "为什么不能把官网的“30天退款保证”用到 Apple 订阅订单上？",
+      "shortAnswer": "因为 Apple App Store 交易的收款方、账单结算与退款裁定均由 Apple 平台统一负责，服务商客服通常无权直接给 App Store 内购订单发起退款。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-348",
+      "url": "/guides/refund/",
+      "question": "本站能保证我的退款申请一定通过吗？",
+      "shortAnswer": "不能。退款审批取决于商家或应用商店当时的有效条款、购买时间、首次/续订属性及例外限制。本站仅提供核对清单与官方入口。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-349",
+      "url": "/methodology/",
+      "question": "为什么评测方法把“项目方资料”和“本站实测”严格分开？",
+      "shortAnswer": "项目方确认只能证明原始套餐数据与报价记录来自授权快照，不能代表节点速度、晚高峰稳定度或售后退款成功案例；混写会把商业资料误导为客观评测。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-350",
+      "url": "/methodology/",
+      "question": "当测试样本出现 0 次有效执行时，成功率应该写 0% 还是未知？",
+      "shortAnswer": "严格写为“未知（null）”。有效执行数为 0 时 0÷0 无数学意义，写 0% 会误导为全部失败，写 100% 会误导为零失误。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-351",
+      "url": "/methodology/",
+      "question": "资料透明度 43.46% 可以用来给品牌排推荐名次吗？",
+      "shortAnswer": "不能。该数字仅统计 79 家 × 9 项消费字段（711 格）中现有导入资料的可核查占比，不衡量网速、稳定性、安全性或商家信誉。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-352",
+      "url": "/monthly/",
+      "question": "为什么“96元/年，折合8元/月”不能进入月付方案列表？",
+      "shortAnswer": "因为用户实际需要一次性支付96元，商家并未提供8元单月购买资格。将其列入月付榜会误导首次试用预算并掩盖预付风险。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-353",
+      "url": "/monthly/",
+      "question": "月付一定是手动续费吗？",
+      "shortAnswer": "不一定。部分独立VPN应用和应用商店的“月付”默认开启自动续费，而多数机场订阅为手动续购或按到期停止。付款前必须核对续费设置与取消入口。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-354",
+      "url": "/pricing/",
+      "question": "为什么年付折算月均看起来很便宜，却不能放进月付表比较？",
+      "shortAnswer": "折算月均只是把整年一次性预付现金除以 12 得到的参考数字，并不赋予你按单月付款试错的权利。若中途停用或遇到商家规则调整，剩余预付款往往无法退回。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-355",
+      "url": "/pricing/",
+      "question": "美元报价为什么单独成组、不和人民币一起排最低价？",
+      "shortAnswer": "跨境外币结算涉及实时汇率、发卡行货币转换费与可能产生的税费。在缺乏统一结算日汇率凭证前，将不同币种混排会制造虚假低价排序。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-356",
+      "url": "/pricing/",
+      "question": "本页的“折算参考 ¥/GB”能直接代表真实网速或性价比吗？",
+      "shortAnswer": "不能。该数值仅用标称首付除以标称月度配额估算，既未扣除节点倍率消耗，也未考虑未用额度月底清零或晚高峰实际拥堵状况，仅供参考筛选。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-357",
+      "url": "/research/",
+      "question": "为什么研究三（多设备实测）目前标记为 BLOCKED？",
+      "shortAnswer": "因为当前执行环境缺少获授权的多设备真实测试网络。本站拒绝造假 28/90/365 天历史监控曲线，仅提前交付标准实验协议、字段规范与复算脚本。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-358",
+      "url": "/research/",
+      "question": "本站三项原创研究的数据可以自行复算吗？",
+      "shortAnswer": "可以。消费条件透明度研究（309/711）与成功率公式均直接基于仓内公开数据切片和本地单元测试/脚本复算，结果可逐位核验。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-359",
+      "url": "/research/multi-device-study/",
+      "question": "研究三处于 BLOCKED 状态时，普通用户如何自行测验？",
+      "shortAnswer": "可直接借用本页公开的四终端字段协议，搭配本站纯本地个人试用笔记与检查清单，在自有手机与电脑上连续记录 3 至 7 天实际任务表现。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-360",
+      "url": "/research/multi-device-study/",
+      "question": "为什么不把读者本地填写的个人笔记汇总成公开评测榜？",
+      "shortAnswer": "一来个人笔记严格隔离在用户浏览器本地、绝不上传；二来缺乏统一网络与时间控制的主观记录无法进行公平横向比较。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-361",
+      "url": "/research/transparency-study/",
+      "question": "为什么 79 家档案中续费、退款、取消和隐私链接均为 0/79？",
+      "shortAnswer": "因为当前项目方确认导入资料未收录这四项书面条款链接，并不等同商家现实中没有相关政策。用户付款前务必前往商家当日结算页自行核实并留存截图。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-362",
+      "url": "/research/transparency-study/",
+      "question": "本研究检出的 14 行双值冲突是怎么处理的？",
+      "shortAnswer": "凡卡片与详情在价格、周期或额度上存在矛盾的套餐行均被并列冻结并排除出低价排序，占 560 条原始行的 2.50%，不代表行业平均错误率。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-363",
+      "url": "/research/trial-and-refund-study/",
+      "question": "为什么不能把官网“30 天退款保证”与免费试用合并统计？",
+      "shortAnswer": "两者现金流方向相反：退款保证需先全额预付现金再受例外条款审核，而真正免费试用无需立即付款（但须警惕预绑连续订阅到期自动扣费）。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-364",
+      "url": "/research/trial-and-refund-study/",
+      "question": "在 Apple App Store 购买的 VPN 能否直接找官网客服申请退款？",
+      "shortAnswer": "通常不行。App Store 内购的收款与审核主体为 Apple，须经 reportaproblem.apple.com 递交，服务商客服一般无权直接原路退回。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-365",
+      "url": "/reviews/",
+      "question": "为什么评测中心目前把 79 家档案全部标为“未测试”？",
+      "shortAnswer": "因为当前环境未获授权接入统一的多设备真实测试网络，本站拒绝引用来源不明的第三方跑分截图，也严禁编造延迟、丢包或在线率历史曲线。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-366",
+      "url": "/reviews/",
+      "question": "“未测试”是否意味着这些服务不能买或质量很差？",
+      "shortAnswer": "不是。“未测试”仅诚实表述本站尚未对其完成受控实测，既不是差评也不是推荐背书。读者可在充分核对价格、条款与风险后先用短周期亲自验证。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-367",
+      "url": "/reviews/",
+      "question": "我想记录自己试用某家服务的真实表现，应该放在哪里？",
+      "shortAnswer": "请使用本站的个人试用笔记工具，所有记录默认只保存在您当前浏览器的本地存储中，不会自动上传服务器或混入本站公开评测库。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-368",
+      "url": "/tools/cost/",
+      "question": "为什么 96 元/年 + 续费 144 元/年的 24 个月总支出是 240 元而不是 192 元？",
+      "shortAnswer": "因为计算严格遵循 [起始日含, 结束日不含) 现金事件规则：第 0 月实付首年 96 元，第 12 月当天触发续费 144 元，两者相加为 240 元；不能把首年促销价外推到第二年。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-369",
+      "url": "/tools/cost/",
+      "question": "如果商家没写续费价格，试算器会默认沿用首期低价吗？",
+      "shortAnswer": "不会。续费金额留空即代表未知，系统会保留已知首期小计并将含续费的总支出标为“未知”，防止低估长期成本。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-370",
+      "url": "/tools/cost/",
+      "question": "跨币种（如人民币年付 vs 美元月付）可以直接算出保本月份吗？",
+      "shortAnswer": "不能。缺乏同日可靠汇率与货币转换费依据时，A/B 对比器会明确拦截跨币种加减与保本月份计算。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    },
+    {
+      "answerId": "ANS-371",
+      "url": "/tools/refund-check/",
+      "question": "显示“已取消自动续费”后，是否就不需要再提交退款申请了？",
+      "shortAnswer": "仍然需要。取消自动续费只阻止未来周期继续扣款；如想追回当前账期已经划走的费用，必须另外在原收款渠道提交退款申请。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-372",
+      "url": "/tools/refund-check/",
+      "question": "为什么不能用官网退款政策去核对 Apple App Store 或 Google Play 订单？",
+      "shortAnswer": "因为应用商店内购的收款与审核主体分别是苹果或谷歌，受各自商店独立规则管辖，服务商官网的“30 天无理由”承诺通常不适用于商店内购。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-373",
+      "url": "/tools/trial-checklist/",
+      "question": "为什么清单里有一项必要项不满足，总进度高也不能判定“可以继续考虑”？",
+      "shortAnswer": "因为必要项对应安全来源、隐私透明、取消退订路径等底线红线，绝不能被大量可选项打勾通过所抵消。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-374",
+      "url": "/tools/trial-checklist/",
+      "question": "清单里勾选的状态会上传到你们服务器或受推广链接影响吗？",
+      "shortAnswer": "不会。所有状态仅存在您当前浏览器本地 IndexedDB 中，且关闭全部商业推广配置后判定逻辑完全保持一致。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-375",
+      "url": "/vpn-recommend/",
+      "question": "为什么这里没有直接给出“VPN排行榜前五名”？",
+      "shortAnswer": "因为本站未获授权导入国际商业VPN推广或完成可比环境下的独立实测。提供无证据支撑的排行榜会误导预算与安全判断；本站改为提供可执行的购买筛选清单。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 1
+    },
+    {
+      "answerId": "ANS-376",
+      "url": "/vpn-recommend/",
+      "question": "第一次购买 VPN 前最容易忽略哪一项条件？",
+      "shortAnswer": "多数用户只看首期促销月均价，却忽略了“是否支持单月购买”“到期续费原价是多少”以及“退款条款是看官网还是看 Apple/Google Play”。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 2
+    },
+    {
+      "answerId": "ANS-377",
+      "url": "/vpn-recommend/",
+      "question": "独立 VPN 应用和机场订阅可以混为一谈吗？",
+      "shortAnswer": "不可以。两者在客户端来源、隐私审计惯例、计费单位（不限时或流量包）与退款机制上存在本质差异，应分开筛选和核对。",
+      "sourceType": "dom_verified_faq_jsonld",
+      "updatedAt": "2026-12-30",
+      "status": "NEEDS_HUMAN_REVIEW",
+      "index": 3
+    }
+  ]
+}

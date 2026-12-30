@@ -1,0 +1,7 @@
+{
+  "url": "/research/vpn-buying-checklist/",
+  "requiredMinHan": 10000,
+  "actualDeduplicatedHan": 15189,
+  "status": "PASS",
+  "countingRule": "Unicode Han only, excluding templates/nav/header/footer/aside/TOC/table/code/pre/FAQ/duplicate paragraphs"
+}

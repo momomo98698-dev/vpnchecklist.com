@@ -1,0 +1,240 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import offersData from '@/data/public/offers.json';
+import plansData from '@/data/public/plans.json';
+import brandsData from '@/data/public/brands.json';
+import comparableData from '@/data/public/comparable-groups.json';
+import summaryData from '@/data/public/data-summary.json';
+
+const brandMap = new Map(brandsData.map((b) => [b.brandId, b]));
+const planMap = new Map(plansData.map((p) => [p.planRowId, p]));
+
+const cnyMonthly = offersData
+  .filter((o) => o.currency === 'CNY' && o.paymentPeriod === 'month' && !o.isCustomDisplay && o.listedAmount !== null)
+  .sort((a, b) => (a.listedAmount ?? 0) - (b.listedAmount ?? 0));
+
+const cnyAnnual = offersData
+  .filter((o) => o.currency === 'CNY' && o.paymentPeriod === 'year' && !o.isCustomDisplay && o.listedAmount !== null)
+  .sort((a, b) => (a.listedAmount ?? 0) - (b.listedAmount ?? 0));
+
+const usdOffers = offersData
+  .filter((o) => o.currency === 'USD' && o.listedAmount !== null);
+
+const oneTimeCny = offersData
+  .filter((o) => o.currency === 'CNY' && o.paymentPeriod === 'one_time' && o.listedAmount !== null)
+  .sort((a, b) => (a.listedAmount ?? 0) - (b.listedAmount ?? 0));
+const pricingFaqs = [
+  { q: '为什么年付折算月均看起来很便宜，却不能放进月付表比较？', a: '折算月均只是把整年一次性预付现金除以 12 得到的参考数字，并不赋予你按单月付款试错的权利。若中途停用或遇到商家规则调整，剩余预付款往往无法退回。' },
+  { q: '美元报价为什么单独成组、不和人民币一起排最低价？', a: '跨境外币结算涉及实时汇率、发卡行货币转换费与可能产生的税费。在缺乏统一结算日汇率凭证前，将不同币种混排会制造虚假低价排序。' },
+  { q: '本页的“折算参考 ¥/GB”能直接代表真实网速或性价比吗？', a: '不能。该数值仅用标称首付除以标称月度配额估算，既未扣除节点倍率消耗，也未考虑未用额度月底清零或晚高峰实际拥堵状况，仅供参考筛选。' },
+];
+
+const pricingJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pricingFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="套餐价格 - 首付、折算月均、币种与周期分离总表 | VPN选购清单"
+  description="按人民币月付、人民币年付、一次性流量包及美元报价严格分组展示716个报价分支，绝不混排跨币种或将年付折算冒充月付。"
+  canonicalPath="/pricing/"
+  ogImage="/og/topic-pricing.jpg"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '套餐价格', href: '/pricing/' }]}
+  jsonLd={pricingJsonLd}
+  lastModified={SITE_CONFIG.dataConfirmedOn}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">套餐价格</span>
+      </nav>
+      <h1>套餐价格与周期总表</h1>
+      <p class="page-lead">
+        严格遵守“首付现金 ≠ 折算月均”“不同币种不混排”“一次性总量 ≠ 周期刷新”三项原则。全部数据来自 <code>{summaryData.confirmedOn}</code> 项目方核实快照。
+      </p>
+      <div class="meta-badges">
+        <span class="badge badge-cyan">CNY 真实月付：{cnyMonthly.length} 分支</span>
+        <span class="badge">CNY 年付：{cnyAnnual.length} 分支</span>
+        <span class="badge">CNY 一次性：{oneTimeCny.length} 分支</span>
+        <span class="badge badge-warn">USD 独立分组：{usdOffers.length} 分支</span>
+        <span class="badge badge-fail">双值冲突冻结：{summaryData.dualValueConflictCount} 行</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <div class="grid-4">
+        <a href="/monthly/" class="kpi-box" style="text-decoration:none; color:#fff;">
+          <div class="kpi-label">真实单月可购</div>
+          <div class="kpi-val">{cnyMonthly.length}</div>
+          <div class="kpi-note">排除年付折算伪月付 →</div>
+        </a>
+        <a href="/annual/" class="kpi-box" style="text-decoration:none; color:#fff;">
+          <div class="kpi-label">年付报价分支</div>
+          <div class="kpi-val">{cnyAnnual.length}</div>
+          <div class="kpi-note">核对续费与预付风险 →</div>
+        </a>
+        <a href="/tools/cost/" class="kpi-box" style="text-decoration:none; color:#fff;">
+          <div class="kpi-label">费用试算器</div>
+          <div class="kpi-val" style="font-size:1.25rem;">12 / 24 月</div>
+          <div class="kpi-note">处理未知续费与闰年 →</div>
+        </a>
+        <a href="/research/transparency-study/" class="kpi-box" style="text-decoration:none; color:#fff;">
+          <div class="kpi-label">同周期线索组</div>
+          <div class="kpi-val">{comparableData.length}</div>
+          <div class="kpi-note">未等同服务质量 →</div>
+        </a>
+      </div>
+
+      <!-- Representative CNY Monthly -->
+      <div class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.25rem;">人民币月付报价（真实单月资格 · 前 30 条低首付）</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="人民币月付报价表">
+          <table class="data-table">
+            <caption>CNY 真实月付报价样本（资料确认日期：{summaryData.confirmedOn}；本页前 30 条低首付样本均标按月刷新、未注明起算日锚点，下单前请确认是每 30 天滚动还是自然月 1 日；折算单 GB 仅作参考，不含定制展示价与冲突冻结行）</caption>
+            <thead>
+              <tr>
+                <th scope="col">报价ID</th>
+                <th scope="col">品牌</th>
+                <th scope="col">套餐名</th>
+                <th scope="col">首付实价</th>
+                <th scope="col">额度原文</th>
+                <th scope="col">折算参考</th>
+                <th scope="col">测算</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cnyMonthly.slice(0, 30).map((o) => {
+                const b = brandMap.get(o.brandId);
+                const p = planMap.get(o.planRowId);
+                const gb = p?.quota?.normalizedGbDecimal;
+                const unitPrice = gb && gb > 0 && o.listedAmount !== null
+                  ? `≈ ¥${(o.listedAmount / gb).toFixed(2)} / GB`
+                  : (b?.isPromotionalGroup ? '推广组·待核' : '非推广组·待核');
+                return (
+                  <tr>
+                    <th scope="row" class="tabular-nums">{o.offerId}</th>
+                    <td>{b ? <a href={b.canonicalPath}>{b.name}</a> : o.brandId}</td>
+                    <td>{p?.planName}</td>
+                    <td class="tabular-nums">¥{o.listedAmount} / 月</td>
+                    <td>{p?.rawQuota}</td>
+                    <td class="tabular-nums">{unitPrice}</td>
+                    <td><a href={`/tools/cost/?amt=${o.listedAmount}&months=1&currency=CNY&monthly=1`}>算 ¥{o.listedAmount}</a></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.85rem; margin-bottom:0;">完整单月筛选请查看 <a href="/monthly/">月付方案专题</a>。</p>
+      </div>
+
+      <!-- Representative CNY Annual -->
+      <div class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.25rem;">人民币年付报价（不可直接排入月付榜 · 前 25 条）</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="人民币年付报价表">
+          <table class="data-table">
+            <caption>CNY 年付首付现金与折算月均对照表（不含单月购买资格）</caption>
+            <thead>
+              <tr>
+                <th scope="col">报价ID</th>
+                <th scope="col">品牌</th>
+                <th scope="col">套餐名</th>
+                <th scope="col">首次年付现金</th>
+                <th scope="col">折算月均（非月付）</th>
+                <th scope="col">额度原文</th>
+                <th scope="col">测算</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cnyAnnual.slice(0, 25).map((o) => {
+                const b = brandMap.get(o.brandId);
+                const p = planMap.get(o.planRowId);
+                return (
+                  <tr>
+                    <th scope="row" class="tabular-nums">{o.offerId}</th>
+                    <td>{b ? <a href={b.canonicalPath}>{b.name}</a> : o.brandId}</td>
+                    <td>{p?.planName}</td>
+                    <td class="tabular-nums">¥{o.listedAmount} / 年</td>
+                    <td class="tabular-nums">{o.normalizedMonthly !== null ? `≈ ¥${o.normalizedMonthly}` : '待核'}</td>
+                    <td>{p?.rawQuota}</td>
+                    <td><a href={`/tools/cost/?amt=${o.listedAmount}&months=12&currency=CNY&monthly=0`}>算 ¥{o.listedAmount}</a></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USD Separate Group -->
+      <div class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.25rem;">美元（USD）独立报价组（{usdOffers.length} 分支）</h2>
+        <p style="margin-top:0; font-size:0.88rem; color:#2B4566;">
+          未取得同日可靠汇率前，美元报价（涉及 JC-043、JC-060）严格与人民币分开列示，不跨币种排序。
+        </p>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="美元报价独立表">
+          <table class="data-table">
+            <caption>USD 计价独立清单</caption>
+            <thead>
+              <tr>
+                <th scope="col">报价ID</th>
+                <th scope="col">品牌</th>
+                <th scope="col">套餐名</th>
+                <th scope="col">美元标价</th>
+                <th scope="col">周期</th>
+                <th scope="col">额度原文</th>
+              </tr>
+            </thead>
+            <tbody>
+              {usdOffers.slice(0, 20).map((o) => {
+                const b = brandMap.get(o.brandId);
+                const p = planMap.get(o.planRowId);
+                return (
+                  <tr>
+                    <th scope="row" class="tabular-nums">{o.offerId}</th>
+                    <td>{b ? <a href={b.canonicalPath}>{b.name}</a> : o.brandId}</td>
+                    <td>{p?.planName}</td>
+                    <td class="tabular-nums">${o.listedAmount}</td>
+                    <td>{o.rawPaymentPeriod}</td>
+                    <td>{p?.rawQuota}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="light-article-card">
+        <h2 style="margin-top:0;">读懂套餐价格总表：避开“首期低价”与“跨口径错排”</h2>
+        <p>
+          大多数比价页面习惯把所有方案压缩进同一张“最低每月几元”排行榜，却把三个截然不同的财务事实混在一起：<strong>今天必须一次掏出的现金总额</strong>、<strong>是否支持真实单月退出</strong>、以及<strong>到期后按什么常规价续费</strong>。因此本站价格总表强制把 716 个报价分支拆分为人民币真实月付、人民币年付、一次性总量包与美元独立组四条轨道，任何带有双值冲突的原始套餐行均被并列冻结、不进入低首付预览。
+        </p>
+        <p>
+          看表时请按“三问法”快速筛选：第一问<strong>流量配额会不会清零</strong>——月付或年付周期包大多按月刷新且不结转，如果你的月度消耗忽高忽低，直接转看 <a href="/articles/airport-plan-real-cost/">机场套餐真实费用核算</a> 或一次性永久包可能更省钱；第二问<strong>有没有写清节点倍率与起算锚点</strong>——前 30 条低首付月付样本在资料原文里多未注明重置日究竟是购买日起每 30 天还是自然月 1 日，月底下单前务必向当期页面确认；第三问<strong>续费价与优惠码是否长期有效</strong>——首年促销与特定优惠码常常只在首购生效，点击每行右侧的试算链接可一键进入 <a href="/tools/cost/">费用与续费试算器</a>，按左闭右开日历区间测算 12 个月与 24 个月的实际累计现金支出。
+        </p>
+        <p>
+          还要提醒一处常见盲区：超低价月付往往伴随着更严格的流量配额、有限节点或更高的并发风控敏感度，切忌只盯着表头第一行数字就仓促付款。建议挑出 2 至 3 个候选档位后，先用 <a href="/articles/airport-trial-checklist/">机场试用检查清单</a> 验证晚高峰表现与售后响应，再决定是否长期保留或升级周期。
+        </p>
+
+        <section aria-labelledby="pricing-faq-heading" style="margin-top:1.5rem;" data-exclude-wordcount="true">
+          <h2 id="pricing-faq-heading">套餐价格常见问题</h2>
+          <div class="faq-list">
+            {pricingFaqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

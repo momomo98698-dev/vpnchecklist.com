@@ -1,0 +1,67 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="视频会议 - 延迟、抖动、丢包与上行体验记录方法 | VPN选购清单"
+  description="视频会议卡顿不能只看下载峰值速度。学会分别记录 RTT 延迟、抖动、丢包率与上行带宽，定位真实瓶颈。"
+  h1="视频会议场景：多指标体验记录"
+  canonicalPath="/scenes/meeting/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B06 · A P1 场景专题"
+  directAnswer="网页测速显示“下载 200 Mbps”仍可能在视频会议里画面冻结或声音断续。实时音视频通话更依赖低抖动（Jitter）、低丢包率（Packet Loss）与稳定的上行带宽，而非单一最大下载值。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '延迟抖动丢包详解', href: '/articles/latency-jitter-packet-loss/', desc: '理解指标单位与常见误解' },
+    { label: '连接测试记录方法', href: '/guides/connection-test/', desc: '规范记录时间、网络与工具' },
+    { label: '个人试用笔记', href: '/tools/trial-notes/', desc: '记录会议体验观察' },
+  ]}
+>
+  <h2>影响会议体验的四项核心指标</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="视频会议核心网络指标">
+    <table class="data-table">
+      <caption>不要只盯下载测速数值</caption>
+      <thead>
+        <tr>
+          <th scope="col">指标</th>
+          <th scope="col">单位</th>
+          <th scope="col">常见不佳表现</th>
+          <th scope="col">记录建议</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">往返延迟（RTT）</th>
+          <td>ms</td>
+          <td>说话响应明显慢半拍、容易互相打断</td>
+          <td>注明测试方式（HTTP vs ICMP），不混算</td>
+        </tr>
+        <tr>
+          <th scope="row">抖动（Jitter）</th>
+          <td>ms</td>
+          <td>声音忽快忽慢、机械音、画面间歇卡顿</td>
+          <td>记录同一时段连续多次波动范围</td>
+        </tr>
+        <tr>
+          <th scope="row">丢包率（Packet Loss）</th>
+          <td>%</td>
+          <td>屏幕共享马赛克、直接掉线重连</td>
+          <td>以实际发收记录计算，绝不能因连通就写 0%</td>
+        </tr>
+        <tr>
+          <th scope="row">上行吞吐</th>
+          <td>Mbps</td>
+          <td>别人看你模糊、共享 PPT 延迟高</td>
+          <td>区分 1 MB/s = 8 Mbps，注意与标称峰值分开</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>本地环境对照法</h2>
+  <p>
+    试用期内如果会议出现卡顿，务必先在相同 Wi-Fi 环境下对比“关闭 VPN”与“开启 VPN”的差异，排查是家用路由器 Wi-Fi 信号干扰、宽带上行拥塞还是服务节点抖动导致。
+  </p>
+  <DeepTopicSection fileKey="scene-meeting" />
+</TopicPageLayout>

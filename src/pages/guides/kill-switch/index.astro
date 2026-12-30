@@ -1,0 +1,57 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="断线保护 - Kill Switch原理、适用系统与常见盲区 | VPN选购清单"
+  description="解释 VPN 断线保护（Kill Switch）的应用级与系统级实现差异、休眠唤醒盲区及缺少实测验证时的保守核对方法。"
+  h1="断线保护（Kill Switch）：原理与局限"
+  canonicalPath="/guides/kill-switch/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C05 · S P1 知识专题"
+  directAnswer="断线保护（Kill Switch）的目标是在 VPN 隧道意外断开时阻断设备回退到未加密直连网络，降低真实 IP 或未加密请求意外暴露的风险。但它存在应用级与系统级差异，且常有开机启动与系统休眠窗口盲区。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '隐私政策核对清单', href: '/guides/privacy/', desc: 'Kill Switch 不能替代隐私条款审查' },
+    { label: '电脑使用场景核查', href: '/scenes/desktop/', desc: '区分系统代理与 TUN 模式' },
+    { label: 'VPN试用检查清单', href: '/tools/trial-checklist/', desc: '记录断线保护是否经验证' },
+  ]}
+>
+  <h2>两种主要实现方式对比</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="断线保护类型对比">
+    <table class="data-table">
+      <caption>购买前确认是哪一类实现、是否默认开启</caption>
+      <thead>
+        <tr>
+          <th scope="col">实现类型</th>
+          <th scope="col">作用原理</th>
+          <th scope="col">优点</th>
+          <th scope="col">常见局限</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">应用级断线保护</th>
+          <td>仅在 VPN 客户端发现隧道中断时结束或阻断指定应用</td>
+          <td>配置简单，对日常软件影响小</td>
+          <td>若客户端本身崩溃退出，保护可能随之失效</td>
+        </tr>
+        <tr>
+          <th scope="row">系统级 / 防火墙断线保护</th>
+          <td>通过操作系统防火墙规则仅允许流量经由虚拟网卡出口</td>
+          <td>即使客户端异常崩溃仍维持阻断</td>
+          <td>配置不当可能导致重启后无法连上局域网或误断网</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>常见局限与未验证说明</h2>
+  <ul>
+    <li><strong>开机与休眠唤醒瞬时窗口</strong>：系统刚恢复网络但客户端尚未完成接管前，后台应用可能短暂直连。</li>
+    <li><strong>第三方代理客户端口径差异</strong>：普通代理“系统代理”模式本身通常不具备严格防火墙级断线保护，需对照具体客户端文档确认。</li>
+    <li><strong>未实测不得假定有效</strong>：除非在自有隔离环境中实际模拟过断网与进程中断，否则应在<a href="/tools/trial-checklist/">试用检查清单</a>中保持“未验证”状态，不要凭宣传文案打勾通过。</li>
+  </ul>
+  <DeepTopicSection fileKey="guides-kill-switch" />
+</TopicPageLayout>

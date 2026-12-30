@@ -1,0 +1,81 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import offersData from '@/data/public/offers.json';
+import plansData from '@/data/public/plans.json';
+import brandsData from '@/data/public/brands.json';
+
+const brandMap = new Map(brandsData.map((b) => [b.brandId, b]));
+const planMap = new Map(plansData.map((p) => [p.planRowId, p]));
+
+const annualList = offersData
+  .filter((o) => o.currency === 'CNY' && o.paymentPeriod === 'year' && !o.isCustomDisplay && o.listedAmount !== null)
+  .sort((a, b) => (a.listedAmount ?? 0) - (b.listedAmount ?? 0));
+
+const faqs = [
+  { q: '首次支付96元覆盖12个月、续费144元，24个月总成本怎么算？', a: '按统一边界规则 [起始日, 结束日) 累计现金事件：前12个月实际支出96元，第13个月续费144元，故24个月总计240元，而非按首期优惠外推的192元。' },
+  { q: '如果商家的年付续费价未公开怎么办？', a: '应将续费金额留作“未知”，只展示已知的首期现金支出，切忌假设首期折扣会永久延续。' },
+];
+---
+<TopicPageLayout
+  title="年付方案 - 长期支出、续费涨价与提前付款风险核对 | VPN选购清单"
+  description="研究年付VPN与机场的真实长期成本、首购折扣失效、续费涨幅、退款期限限制以及提前付款风险。"
+  h1="年付方案：长期支出与预付风险"
+  canonicalPath="/annual/"
+  ogImage="/og/topic-annual.jpg"
+  breadcrumbGroup={{ label: '套餐价格', href: '/pricing/' }}
+  badgeLabel="A06 · 专题"
+  directAnswer="年付方案通过锁定12个月预付款换取较低折算月均价，但会放大服务变动、体验不符、折扣失效与续费涨价风险。建议仅在完成至少一个真实月付周期或明确核实退款窗口后再考虑年付。"
+  lastModified={SITE_CONFIG.dataConfirmedOn}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '月付方案', href: '/monthly/', desc: '先通过低成本单月验证体验' },
+    { label: '费用试算器', href: '/tools/cost/', desc: '模拟首付96与续费144的24个月账单' },
+    { label: '识别续费价格陷阱', href: '/articles/vpn-renewal-price-trap/', desc: '读懂首购价与常规价差额' },
+  ]}
+>
+  <h2>年付必须核对的五项风险清单</h2>
+  <ol>
+    <li><strong>首次优惠与续费原价差额</strong>：许多独立VPN将首年或首两年大幅折扣作为获客手段，第二期自动按原价扣款。续费价未知时，绝不能假设低价延续。</li>
+    <li><strong>重置周期与自然月差异</strong>：不少年付机场套餐标注“购买日起每30天刷新”，与自然月1日重置不同，一年12个30天共360天，需核对尾端5–6天的归属。</li>
+    <li><strong>单期未用额度是否结转</strong>：绝大多数“年付每月60GB”套餐不支持未用流量结转到下月。如果全年仅集中2个月出差，购买年付的真实单 GB 成本可能远高于一次性总量包。</li>
+    <li><strong>退款窗口远短于合同期</strong>：即使有30天退款保证，第31天后遇到线路变动或设备兼容问题通常也无法再按比例退款。</li>
+    <li><strong>优惠码排除条款</strong>：部分特价年付包明确不参加通用优惠码（例如光速云 JC-001 的轻量B版 99元/年 明确排除 AMM 优惠码）。</li>
+  </ol>
+
+  <h2>人民币年付资料样本（共 {annualList.length} 条，展示前 25 条）</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="人民币年付资料表">
+    <table class="data-table">
+      <caption>以下均需一次支付全年金额，不可作为单月购买价格</caption>
+      <thead>
+        <tr>
+          <th scope="col">报价ID</th>
+          <th scope="col">品牌</th>
+          <th scope="col">套餐名</th>
+          <th scope="col">首年实付</th>
+          <th scope="col">折算月均</th>
+          <th scope="col">额度原文</th>
+        </tr>
+      </thead>
+      <tbody>
+        {annualList.slice(0, 25).map((o) => {
+          const b = brandMap.get(o.brandId);
+          const p = planMap.get(o.planRowId);
+          return (
+            <tr>
+              <th scope="row" class="tabular-nums">{o.offerId}</th>
+              <td>{b ? <a href={b.canonicalPath}>{b.name}</a> : o.brandId}</td>
+              <td>{p?.planName}</td>
+              <td class="tabular-nums">¥{o.listedAmount} / 年</td>
+              <td class="tabular-nums">{o.normalizedMonthly !== null ? `≈ ¥${o.normalizedMonthly}` : '待核'}</td>
+              <td>{p?.rawQuota}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p>进一步了解年付和月付的数学对比，请阅读<a href="/articles/monthly-vs-annual-math/">月付还是年付更适合自己</a>或直接打开<a href="/tools/cost/">费用试算器</a>输入您看到的报价核对。</p>
+  <DeepTopicSection fileKey="annual" />
+</TopicPageLayout>

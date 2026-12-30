@@ -1,0 +1,62 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="电脑使用 - Windows、macOS与Linux试用VPN检查指南 | VPN选购清单"
+  description="核对桌面端芯片架构（x64/ARM64）、系统代理与TUN模式区别、权限范围以及退出客户端后的网络恢复能力。"
+  h1="电脑使用场景：Windows、macOS 与 Linux"
+  canonicalPath="/scenes/desktop/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B02 · S P0 场景专题"
+  directAnswer="电脑端试用应重点核对三件事：安装包是否匹配当前操作系统与芯片架构（x64 vs ARM64）、分清“系统代理”和“TUN 虚拟网卡”的作用范围，以及测试正常退出/异常崩溃后能否自动恢复原有上网设置。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '客户端官方来源核对', href: '/clients/', desc: 'Clash Verge Rev、v2rayN、Surge Mac 等' },
+    { label: '断线保护原理与局限', href: '/guides/kill-switch/', desc: 'Kill Switch 适用范围核查' },
+    { label: '连接测试记录方法', href: '/guides/connection-test/', desc: '多时段与异常记录模板' },
+  ]}
+>
+  <h2>桌面系统安装前核对要点</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="三大桌面系统检查对比">
+    <table class="data-table">
+      <caption>Windows / macOS / Linux 安装与兼容检查</caption>
+      <thead>
+        <tr>
+          <th scope="col">平台</th>
+          <th scope="col">关键架构区分</th>
+          <th scope="col">常见试用风险</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Windows</th>
+          <td>x64 / ARM64；安装版 vs 便携版</td>
+          <td>更新后内核缺失；杀毒误报需先核对官方哈希；异常退出残留系统代理</td>
+        </tr>
+        <tr>
+          <th scope="row">macOS</th>
+          <td>Apple Silicon (arm64) vs Intel (x86_64)</td>
+          <td>权限弹窗与网络扩展授权；Surge Mac 需区分使用权与版本更新维护期</td>
+        </tr>
+        <tr>
+          <th scope="row">Linux</th>
+          <td>发行版包管理器、桌面 GUI vs Web 管理（如 v2rayA）</td>
+          <td>后台守护进程未启动但 Web 页面可开；需确认系统 DNS 接管与恢复</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>系统代理 vs TUN 模式的作用范围</h2>
+  <p>
+    许多新手反馈“浏览器正常但命令行/桌面游戏/会议软件没走代理”，往往是因为仅开启了<strong>系统代理</strong>（只影响遵循系统 HTTP/SOCKS 设置的部分应用），而非<strong>TUN 虚拟网卡模式</strong>。启用 TUN 通常需要管理员/系统扩展权限，试用时应明确记录开启前后是否影响公司内网、局域网打印或本地开发环境。
+  </p>
+
+  <h2>必做的“退出恢复测试”</h2>
+  <p>
+    在试用期务必执行一次完整的“连接 → 断开 → 完全退出客户端”测试，验证浏览器与常用软件是否立即恢复正常直连。如果曾遭遇断电或强杀进程后全机断网，应把该风险记入<a href="/tools/trial-checklist/">试用检查清单</a>阶段三并提前备份原系统代理设置。
+  </p>
+  <DeepTopicSection fileKey="scene-desktop" />
+</TopicPageLayout>

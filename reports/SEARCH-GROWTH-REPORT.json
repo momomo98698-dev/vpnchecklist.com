@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-30",
+  "mode": "manual_offline_only",
+  "networkCallsMade": 0,
+  "cronScheduled": false,
+  "checks": {
+    "dataValidate": "PASS",
+    "keywordAudit": "PASS",
+    "researchRecalc": "PASS"
+  },
+  "nextManualActions": [
+    "按季度复核 Apple、Google Play、Proton VPN 与 EFF 官方条款页是否变更。",
+    "获授权接入 GSC / Bing Webmaster 导出 CSV 后再更新真实曝光与点击指标。",
+    "在获得授权多设备测试环境前保持研究三（multi-device-study）为 BLOCKED。"
+  ]
+}

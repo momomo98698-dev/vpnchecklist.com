@@ -1,0 +1,511 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const costFaqs = [
+  { q: '为什么 96 元/年 + 续费 144 元/年的 24 个月总支出是 240 元而不是 192 元？', a: '因为计算严格遵循 [起始日含, 结束日不含) 现金事件规则：第 0 月实付首年 96 元，第 12 月当天触发续费 144 元，两者相加为 240 元；不能把首年促销价外推到第二年。' },
+  { q: '如果商家没写续费价格，试算器会默认沿用首期低价吗？', a: '不会。续费金额留空即代表未知，系统会保留已知首期小计并将含续费的总支出标为“未知”，防止低估长期成本。' },
+  { q: '跨币种（如人民币年付 vs 美元月付）可以直接算出保本月份吗？', a: '不能。缺乏同日可靠汇率与货币转换费依据时，A/B 对比器会明确拦截跨币种加减与保本月份计算。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'VPN与机场费用试算器',
+    url: `${SITE_CONFIG.siteUrl}/tools/cost/`,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+    description: '基于付款事件的累计现金支出测算工具，严格区分首购与未知续费、币种与单月购买资格，并含流量倍率计算器。',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: costFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="费用试算与续费计算器 - 首付、月均、12/24个月总支出 | VPN选购清单"
+  description="计算VPN或机场真实12/24个月现金支出，按日历月份处理月末与闰年，续费未知绝不沿用首购优惠价，并内置流量倍率防重复计算工具。"
+  canonicalPath="/tools/cost/"
+  ogImage="/og/tool-cost.jpg"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '工具中心', href: '/tools/' },
+    { name: '费用试算', href: '/tools/cost/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span aria-current="page">费用试算</span>
+      </nav>
+      <h1>费用试算与流量倍率计算</h1>
+      <p class="page-lead">
+        统一采用 <code>[起始日含, 结束日不含)</code> 的现金事件累计模型。<strong>续费金额未知时绝不沿用首购优惠价；年付月均绝不冒充单月可购价。</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <!-- Main Cost Calculator -->
+      <div class="workflow-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);">
+        <form id="cost-form" class="tool-card-light">
+          <h2 style="margin-top:0; font-size:1.2rem; color:#071B36;">输入付款条件</h2>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="c-currency">币种（分开核算）</label>
+              <select id="c-currency">
+                <option value="CNY" selected>CNY（人民币元）</option>
+                <option value="USD">USD（美元）</option>
+                <option value="HKD">HKD（港币）</option>
+                <option value="TWD">TWD（新台币）</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="c-date">付款日期</label>
+              <input id="c-date" type="date" value="2026-12-30" required />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="c-first-amt">首次实际付款金额</label>
+              <input id="c-first-amt" type="number" step="0.01" min="0" value="96" required />
+            </div>
+            <div class="field-group">
+              <label for="c-first-months">首期包含月数</label>
+              <input id="c-first-months" type="number" step="1" min="1" max="60" value="12" required />
+            </div>
+          </div>
+
+          <div class="field-group" style="display:flex; align-items:center; gap:0.5rem; margin-block:0.4rem 0.7rem;">
+            <input id="c-monthly-ok" type="checkbox" style="width:auto;" />
+            <label for="c-monthly-ok" style="margin:0;">商家明确提供真实单月购买资格</label>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="c-renew-amt">续费总额（留空=未知）</label>
+              <input id="c-renew-amt" type="number" step="0.01" min="0" value="144" placeholder="未知请留空" />
+            </div>
+            <div class="field-group">
+              <label for="c-renew-months">续费周期（月，留空=未知）</label>
+              <input id="c-renew-months" type="number" step="1" min="1" max="60" value="12" placeholder="未知请留空" />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="c-bonus">赠送时长（月）</label>
+              <input id="c-bonus" type="number" step="1" min="0" max="24" value="0" />
+            </div>
+            <div class="field-group">
+              <label for="c-horizon">预计使用时长（月）</label>
+              <input id="c-horizon" type="number" step="1" min="1" max="60" value="24" />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="c-tax">税费/手续费（首期）</label>
+              <input id="c-tax" type="number" step="0.01" min="0" value="0" />
+            </div>
+            <div class="field-group">
+              <label for="c-discount">已确认优惠扣减（首期）</label>
+              <input id="c-discount" type="number" step="0.01" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="c-autorenew">自动续费状态</label>
+            <select id="c-autorenew">
+              <option value="unknown" selected>未知 / 待核实</option>
+              <option value="true">开启自动续费</option>
+              <option value="false">手动续购 / 不自动续费</option>
+            </select>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.8rem;">
+            <button type="submit" class="btn-dark-action">立即计算</button>
+            <button type="button" class="btn-light-outline" id="c-preset-unknown">示例：续费未知</button>
+            <button type="button" class="btn-light-outline" id="c-preset-leap">示例：闰年月末</button>
+            <button type="button" class="btn-light-outline no-print" id="c-print-btn">打印账单摘要</button>
+          </div>
+        </form>
+
+        <div class="tool-card-light">
+          <h2 style="margin-top:0; font-size:1.2rem; color:#071B36;">测算结果与付款事件</h2>
+
+          <div class="grid-2" style="margin-bottom:0.9rem;">
+            <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+              <div style="font-size:0.78rem; color:#3D526B;">首次实际支付</div>
+              <div id="r-first" class="tabular-nums" style="font-size:1.35rem; font-weight:850; color:#053A63;">—</div>
+              <div id="r-first-avg" style="font-size:0.8rem; color:#526982;">首期月均：—</div>
+            </div>
+            <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+              <div style="font-size:0.78rem; color:#3D526B;">续费折算月均 / 首次续费日</div>
+              <div id="r-renew-avg" class="tabular-nums" style="font-size:1.35rem; font-weight:850; color:#053A63;">—</div>
+              <div id="r-renew-date" style="font-size:0.8rem; color:#526982;">首次续费日：—</div>
+            </div>
+            <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+              <div style="font-size:0.78rem; color:#3D526B;">预计 12 个月收费</div>
+              <div id="r-12m" class="tabular-nums" style="font-size:1.35rem; font-weight:850; color:#053A63;">—</div>
+              <div id="r-12m-sub" style="font-size:0.78rem; color:#526982;"></div>
+            </div>
+            <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+              <div style="font-size:0.78rem; color:#3D526B;">预计 24 个月收费</div>
+              <div id="r-24m" class="tabular-nums" style="font-size:1.35rem; font-weight:850; color:#053A63;">—</div>
+              <div id="r-24m-sub" style="font-size:0.78rem; color:#526982;"></div>
+            </div>
+          </div>
+
+          <div id="r-eligibility" class="callout-info" style="font-size:0.86rem;"></div>
+          <div id="r-warnings" class="callout-warn" hidden style="font-size:0.84rem;"></div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-label="付款事件明细表">
+            <table class="data-table">
+              <caption>付款事件明细（按日历月份推算）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">期数</th>
+                  <th scope="col">扣款日期</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">覆盖月数</th>
+                  <th scope="col">金额</th>
+                </tr>
+              </thead>
+              <tbody id="r-events"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- A/B Side-by-Side Comparison Panel -->
+      <div class="tool-card-light" id="ab-compare-card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <h2 style="margin:0; font-size:1.2rem; color:#071B36;">方案 A vs 方案 B 并排对比（自动算保本使用月数）</h2>
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
+            <button type="button" class="btn-dark-action" id="ab-copy-link">复制对比链接</button>
+            <span id="ab-copy-msg" role="status" aria-live="polite" style="font-size:0.82rem; font-weight:700; color:#0E7A56;"></span>
+          </div>
+        </div>
+        <p style="margin-top:0; font-size:0.88rem; color:#2B4566;">
+          默认将上方测算输入作为 <strong>方案 A</strong>（例如月付或首年促销档），在下方填写备选 <strong>方案 B</strong>。跨币种或续费未知时严禁强行估算差额。
+        </p>
+
+        <div class="grid-4" style="margin-bottom:0.85rem;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="b-currency">方案 B 币种</label>
+            <select id="b-currency">
+              <option value="CNY" selected>CNY（人民币元）</option>
+              <option value="USD">USD（美元）</option>
+              <option value="HKD">HKD（港币）</option>
+              <option value="TWD">TWD（新台币）</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="b-first-amt">方案 B 首付实价</label>
+            <input id="b-first-amt" type="number" step="0.01" min="0" value="18" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="b-first-months">方案 B 首期月数</label>
+            <input id="b-first-months" type="number" step="1" min="1" max="60" value="1" />
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="b-renew-amt">方案 B 续费总额（空=未知）</label>
+            <input id="b-renew-amt" type="number" step="0.01" min="0" value="18" placeholder="未知留空" />
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:0.75rem;">
+          <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.78rem; color:#3D526B;">12 个月差额（B − A）</div>
+            <div id="ab-diff-12" class="tabular-nums" style="font-size:1.25rem; font-weight:850; color:#053A63;">—</div>
+          </div>
+          <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.78rem; color:#3D526B;">24 个月差额（B − A）</div>
+            <div id="ab-diff-24" class="tabular-nums" style="font-size:1.25rem; font-weight:850; color:#053A63;">—</div>
+          </div>
+          <div style="background:#fff; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid #B7D9F2;">
+            <div style="font-size:0.78rem; color:#3D526B;">跨周期保本门槛</div>
+            <div id="ab-breakeven" class="tabular-nums" style="font-size:1.25rem; font-weight:850; color:#086B9A;">—</div>
+          </div>
+        </div>
+
+        <div id="ab-note" class="callout-info" style="margin-bottom:0; font-size:0.88rem;"></div>
+      </div>
+
+      <!-- Traffic Multiplier & GiB Conversion Tool -->
+      <div class="tool-card-light">
+        <h2 style="margin-top:0; font-size:1.2rem; color:#071B36;">流量倍率计费与 GiB / GB 换算</h2>
+        <p style="margin-top:0; font-size:0.9rem; color:#2B4566;">
+          规则：实际传输量 × 节点倍率 = 计费量；<strong>已计费数据严禁再次乘以倍率</strong>。二进位制 1 GiB = 1.073741824 GB。
+        </p>
+
+        <div class="grid-3">
+          <div class="field-group">
+            <label for="m-gb">流量数值 (GB)</label>
+            <input id="m-gb" type="number" step="0.01" min="0" value="10" />
+          </div>
+          <div class="field-group">
+            <label for="m-mult">节点倍率（留空=未知）</label>
+            <input id="m-mult" type="number" step="0.1" min="0" value="2" />
+          </div>
+          <div class="field-group">
+            <label for="m-state">数据口径</label>
+            <select id="m-state">
+              <option value="actual" selected>实际传输量（需乘倍率）</option>
+              <option value="billed">已计费数据（不再乘倍率）</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="m-result" class="callout-info" style="margin-bottom:0.8rem; font-variant-numeric:tabular-nums;"></div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="g-gib">GiB 转十进制 GB</label>
+            <input id="g-gib" type="number" step="1" min="0" value="100" />
+          </div>
+          <div class="field-group" style="display:flex; align-items:flex-end;">
+            <div id="g-result" style="padding:0.55rem 0.75rem; background:#fff; border:1px solid #B7D9F2; border-radius:10px; width:100%; font-weight:700;" class="tabular-nums"></div>
+          </div>
+        </div>
+      </div>
+
+      <article class="tool-card-light" data-exclude-wordcount="true">
+        <h2 style="margin-top:0; font-size:1.18rem; color:#071B36;">典型算例与费用试算常见问题</h2>
+        <ul style="margin:0 0 1rem; padding-left:1.2rem; font-size:0.9rem; color:#1B3552;">
+          <li><strong>首年促销涨价型</strong>：首年 96 元 + 次年 144 元 → 首 12 月 96 元、24 月累计 240 元，真实两年均价 10 元/月。</li>
+          <li><strong>月末与闰年对齐</strong>：2024-01-31 按自然月加 1 个月落在 2024-02-29，平年（2025）则落在 02-28。</li>
+          <li><strong>防重复乘倍率</strong>：10 GB 实际传输 × 2 倍率 = 20 GB 计费；已标“已计费 20 GB”不可再乘 2。</li>
+        </ul>
+        <div class="faq-list">
+          {costFaqs.map((f) => (
+            <div class="faq-item">
+              <h3 data-faq-question="true">{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    import { calculateCostScenario, compareCostPlans, type CostScenarioInput } from '@/lib/cost-calculator';
+    import { calculateBilledTraffic, gibToDecimalGb } from '@/lib/metering';
+
+    const numOrNull = (id: string): number | null => {
+      const raw = (document.getElementById(id) as HTMLInputElement | null)?.value.trim() ?? '';
+      if (raw === '') return null;
+      const n = Number(raw);
+      return Number.isFinite(n) ? n : null;
+    };
+
+    function runCost() {
+      const currency = (document.getElementById('c-currency') as HTMLSelectElement).value;
+      const paymentDate = (document.getElementById('c-date') as HTMLInputElement).value || '2026-12-30';
+      const firstPaymentAmount = Number((document.getElementById('c-first-amt') as HTMLInputElement).value || 0);
+      const firstPeriodMonths = Math.max(1, Math.round(Number((document.getElementById('c-first-months') as HTMLInputElement).value || 1)));
+      const singleMonthPurchasable = (document.getElementById('c-monthly-ok') as HTMLInputElement).checked;
+      const renewalTotalAmount = numOrNull('c-renew-amt');
+      const renewalPeriodMonths = numOrNull('c-renew-months');
+      const bonusMonths = Math.max(0, Math.round(Number((document.getElementById('c-bonus') as HTMLInputElement).value || 0)));
+      const horizonMonths = Math.max(1, Math.round(Number((document.getElementById('c-horizon') as HTMLInputElement).value || 24)));
+      const taxAmount = Math.max(0, Number((document.getElementById('c-tax') as HTMLInputElement).value || 0));
+      const confirmedDiscount = Math.max(0, Number((document.getElementById('c-discount') as HTMLInputElement).value || 0));
+      const arRaw = (document.getElementById('c-autorenew') as HTMLSelectElement).value;
+      const autoRenew = arRaw === 'true' ? true : arRaw === 'false' ? false : null;
+
+      const planA: CostScenarioInput = {
+        currency,
+        paymentDate,
+        firstPaymentAmount,
+        firstPeriodMonths,
+        singleMonthPurchasable,
+        renewalTotalAmount,
+        renewalPeriodMonths,
+        autoRenew,
+        bonusMonths,
+        taxAmount,
+        confirmedDiscount,
+        horizonMonths,
+      };
+
+      try {
+        const res = calculateCostScenario(planA);
+
+        document.getElementById('r-first')!.textContent = `${res.firstActualPayment.toFixed(2)} ${res.currency}`;
+        document.getElementById('r-first-avg')!.textContent = `首期折算月均：${res.firstMonthlyAverage.toFixed(2)} ${res.currency}/月`;
+        document.getElementById('r-renew-avg')!.textContent = res.renewalMonthlyAverage === null ? '未知' : `${res.renewalMonthlyAverage.toFixed(2)} ${res.currency}/月`;
+        document.getElementById('r-renew-date')!.textContent = `首次续费日：${res.firstRenewalDate}`;
+        document.getElementById('r-12m')!.textContent = res.total12Months === null ? `未知（已知 ${res.known12MonthsSubtotal.toFixed(2)}）` : `${res.total12Months.toFixed(2)} ${res.currency}`;
+        document.getElementById('r-12m-sub')!.textContent = res.missing12MonthsRenewals > 0 ? `缺 ${res.missing12MonthsRenewals} 期续费金额` : '边界内金额完整';
+        document.getElementById('r-24m')!.textContent = res.total24Months === null ? `未知（已知 ${res.known24MonthsSubtotal.toFixed(2)}）` : `${res.total24Months.toFixed(2)} ${res.currency}`;
+        document.getElementById('r-24m-sub')!.textContent = res.missing24MonthsRenewals > 0 ? `缺 ${res.missing24MonthsRenewals} 期续费金额` : '边界内金额完整';
+        document.getElementById('r-eligibility')!.textContent = res.monthlyEligibilityNotice;
+
+        const warnBox = document.getElementById('r-warnings')!;
+        if (res.warnings.length > 0) {
+          warnBox.replaceChildren();
+          const ul = document.createElement('ul');
+          ul.style.margin = '0';
+          for (const w of res.warnings) {
+            const li = document.createElement('li');
+            li.textContent = w;
+            ul.appendChild(li);
+          }
+          warnBox.appendChild(ul);
+          warnBox.hidden = false;
+        } else {
+          warnBox.hidden = true;
+        }
+
+        const tbody = document.getElementById('r-events')!;
+        tbody.replaceChildren();
+        for (const ev of res.events) {
+          const tr = document.createElement('tr');
+          const cells = [
+            `#${ev.index}`,
+            ev.date,
+            ev.type === 'initial' ? '首次付款' : '续费',
+            `${ev.periodMonths} 个月`,
+            ev.amount === null ? '未知' : `${ev.amount.toFixed(2)} ${ev.currency}`,
+          ];
+          cells.forEach((val, idx) => {
+            const el = idx === 0 ? document.createElement('th') : document.createElement('td');
+            if (idx === 0) el.setAttribute('scope', 'row');
+            el.textContent = val;
+            tr.appendChild(el);
+          });
+          tbody.appendChild(tr);
+        }
+      } catch (err) {
+        document.getElementById('r-eligibility')!.textContent = err instanceof Error ? err.message : String(err);
+      }
+
+      runComparison(planA);
+    }
+
+    function runComparison(planA: CostScenarioInput) {
+      const bCurrency = (document.getElementById('b-currency') as HTMLSelectElement).value;
+      const bAmt = Number((document.getElementById('b-first-amt') as HTMLInputElement).value || 0);
+      const bMonths = Math.max(1, Math.round(Number((document.getElementById('b-first-months') as HTMLInputElement).value || 1)));
+      const bRenew = numOrNull('b-renew-amt');
+
+      const planB: CostScenarioInput = {
+        currency: bCurrency,
+        paymentDate: planA.paymentDate,
+        firstPaymentAmount: bAmt,
+        firstPeriodMonths: bMonths,
+        singleMonthPurchasable: bMonths === 1,
+        renewalTotalAmount: bRenew,
+        renewalPeriodMonths: bMonths,
+        autoRenew: null,
+        horizonMonths: planA.horizonMonths,
+      };
+
+      try {
+        const cmp = compareCostPlans(planA, planB);
+        document.getElementById('ab-diff-12')!.textContent = cmp.diff12BMinusA === null
+          ? '不可比 / 未知'
+          : `${cmp.diff12BMinusA >= 0 ? '+' : ''}${cmp.diff12BMinusA.toFixed(2)} ${cmp.currency}`;
+        document.getElementById('ab-diff-24')!.textContent = cmp.diff24BMinusA === null
+          ? '不可比 / 未知'
+          : `${cmp.diff24BMinusA >= 0 ? '+' : ''}${cmp.diff24BMinusA.toFixed(2)} ${cmp.currency}`;
+        document.getElementById('ab-breakeven')!.textContent = cmp.breakEvenMonths === null
+          ? '无 / 不适用'
+          : `约 ${cmp.breakEvenMonths} 个月`;
+        document.getElementById('ab-note')!.textContent = cmp.comparable ? cmp.breakEvenNote : `${cmp.reason} ${cmp.breakEvenNote}`;
+      } catch (err) {
+        document.getElementById('ab-note')!.textContent = err instanceof Error ? err.message : String(err);
+      }
+    }
+
+    function runMetering() {
+      const gb = Number((document.getElementById('m-gb') as HTMLInputElement).value || 0);
+      const mult = numOrNull('m-mult');
+      const alreadyBilled = (document.getElementById('m-state') as HTMLSelectElement).value === 'billed';
+      const multInput = document.getElementById('m-mult') as HTMLInputElement;
+      multInput.disabled = alreadyBilled;
+      const res = calculateBilledTraffic({ amountGb: gb, multiplier: mult, alreadyBilled });
+      document.getElementById('m-result')!.textContent = res.warning ? `${res.formula} — ${res.warning}` : `计算结果：${res.formula}`;
+
+      const gib = Number((document.getElementById('g-gib') as HTMLInputElement).value || 0);
+      document.getElementById('g-result')!.textContent = `${gib} GiB = ${gibToDecimalGb(gib)} GB（十进制）`;
+    }
+
+    document.getElementById('cost-form')?.addEventListener('submit', (e) => { e.preventDefault(); runCost(); });
+    document.getElementById('cost-form')?.addEventListener('input', runCost);
+    document.getElementById('c-preset-unknown')?.addEventListener('click', () => {
+      (document.getElementById('c-first-amt') as HTMLInputElement).value = '96';
+      (document.getElementById('c-first-months') as HTMLInputElement).value = '12';
+      (document.getElementById('c-renew-amt') as HTMLInputElement).value = '';
+      (document.getElementById('c-monthly-ok') as HTMLInputElement).checked = false;
+      runCost();
+    });
+    document.getElementById('c-preset-leap')?.addEventListener('click', () => {
+      (document.getElementById('c-date') as HTMLInputElement).value = '2024-01-31';
+      (document.getElementById('c-first-amt') as HTMLInputElement).value = '25';
+      (document.getElementById('c-first-months') as HTMLInputElement).value = '1';
+      (document.getElementById('c-renew-amt') as HTMLInputElement).value = '25';
+      (document.getElementById('c-renew-months') as HTMLInputElement).value = '1';
+      (document.getElementById('c-monthly-ok') as HTMLInputElement).checked = true;
+      (document.getElementById('c-horizon') as HTMLInputElement).value = '12';
+      runCost();
+    });
+    ['m-gb', 'm-mult', 'm-state', 'g-gib'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', runMetering);
+      document.getElementById(id)?.addEventListener('change', runMetering);
+    });
+
+    ['b-currency', 'b-first-amt', 'b-first-months', 'b-renew-amt'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', runCost);
+      document.getElementById(id)?.addEventListener('change', runCost);
+    });
+    document.getElementById('c-print-btn')?.addEventListener('click', () => window.print());
+    document.getElementById('ab-copy-link')?.addEventListener('click', async () => {
+      const sp = new URLSearchParams({
+        amt: (document.getElementById('c-first-amt') as HTMLInputElement).value,
+        months: (document.getElementById('c-first-months') as HTMLInputElement).value,
+        currency: (document.getElementById('c-currency') as HTMLSelectElement).value,
+        monthly: (document.getElementById('c-monthly-ok') as HTMLInputElement).checked ? '1' : '0',
+        renew: (document.getElementById('c-renew-amt') as HTMLInputElement).value,
+        bAmt: (document.getElementById('b-first-amt') as HTMLInputElement).value,
+        bMonths: (document.getElementById('b-first-months') as HTMLInputElement).value,
+        bCurrency: (document.getElementById('b-currency') as HTMLSelectElement).value,
+        bRenew: (document.getElementById('b-renew-amt') as HTMLInputElement).value,
+      });
+      const shareUrl = `${window.location.origin}${window.location.pathname}?${sp.toString()}`;
+      const msg = document.getElementById('ab-copy-msg');
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        if (msg) msg.textContent = '已复制对比链接';
+      } catch {
+        if (msg) msg.textContent = `已生成参数：?${sp.toString().slice(0, 48)}…`;
+      }
+    });
+
+    // Support deep link prefill via query string (?amt=99&months=12&monthly=0&currency=CNY&bAmt=18&bMonths=1)
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('amt')) (document.getElementById('c-first-amt') as HTMLInputElement).value = params.get('amt') || '';
+    if (params.has('months')) (document.getElementById('c-first-months') as HTMLInputElement).value = params.get('months') || '';
+    if (params.has('currency')) (document.getElementById('c-currency') as HTMLSelectElement).value = params.get('currency') || 'CNY';
+    if (params.has('monthly')) (document.getElementById('c-monthly-ok') as HTMLInputElement).checked = params.get('monthly') === '1';
+    if (params.has('renew')) (document.getElementById('c-renew-amt') as HTMLInputElement).value = params.get('renew') || '';
+    if (params.has('bAmt')) (document.getElementById('b-first-amt') as HTMLInputElement).value = params.get('bAmt') || '';
+    if (params.has('bMonths')) (document.getElementById('b-first-months') as HTMLInputElement).value = params.get('bMonths') || '';
+    if (params.has('bCurrency')) (document.getElementById('b-currency') as HTMLSelectElement).value = params.get('bCurrency') || 'CNY';
+    if (params.has('bRenew')) (document.getElementById('b-renew-amt') as HTMLInputElement).value = params.get('bRenew') || '';
+
+    runCost();
+    runMetering();
+  </script>
+</BaseLayout>

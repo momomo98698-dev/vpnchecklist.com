@@ -1,0 +1,30 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="关于本站 | VPN选购清单"
+  description="了解 VPN选购清单（vpnchecklist.com）的独立定位、工具开发原则、商业透明承诺与其他站点协作边界。"
+  h1="关于本站"
+  canonicalPath="/about/"
+  badgeLabel="站点信息"
+  directAnswer="VPN选购清单（vpnchecklist.com）是一套面向中文读者的独立消费决策工具与知识库，核心价值在于购买前试用检查清单、本地隐私试用笔记、现金流费用测算与订阅/退款规则核对。"
+>
+  <h2>本站为什么存在</h2>
+  <p>
+    市面上多数 VPN 或机场推荐页面依赖难以核实的“速度排行榜”或单一首购促销价吸引注册，却很少帮助普通用户解决真正容易产生资金损失的问题：试用结束到底值不值得留下？年付折算的“月均价”能否单月买？首购优惠到期后第二期续费多少钱？从 Apple App Store 买的订阅怎么退？
+  </p>
+  <p>
+    本站围绕上述八项核心消费任务设计，并保证<strong>用户在不购买任何服务的情况下，即可完整免费使用全部五项核心工具</strong>。
+  </p>
+
+  <h2>与其他站点定位边界</h2>
+  <p>
+    在多站点协同策划中，本站专注“试用检查、消费决策与订阅条件核对”；其他规划站点分别承担套餐数据研究、稳定性追踪、设备场景匹配、品牌横向比较、变化观察、客户端版本兼容与 IP 归属笔记等职责。当前工作区未包含其他站点正文，因此跨站查重统一标注为 <code>NOT_RUN</code>。
+  </p>
+
+  <h2>联系方式与纠错</h2>
+  <p>
+    如发现本站资料过期、价格冲突未标注或条款链接失效，请通过站长 Telegram <a href={SITE_CONFIG.contactTgUrl} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contactTg}</a> 反馈。该账号仅用于本站编辑联系与纠错，<strong>不代表任何 VPN 或机场品牌的官方客服</strong>。
+  </p>
+</TopicPageLayout>

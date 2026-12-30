@@ -1,0 +1,53 @@
+{
+  "updatedAt": "2026-12-30",
+  "sources": [
+    {
+      "evidenceId": "EV-DB-V4.1.1",
+      "type": "project_owner_material",
+      "confirmedOn": "2026-12-27",
+      "sha256": "550d10ab61a12f1f8a9b65ee9b41b5ad0f2a4b09c4ca7ae2c408814e49f52f12",
+      "liveTested": false
+    },
+    {
+      "evidenceId": "EV-CLIENTS-V4.1",
+      "type": "editorial_kb",
+      "count": 28,
+      "liveVerifiedBinaries": false
+    },
+    {
+      "evidenceId": "EV-OFF-CANCEL",
+      "type": "official_docs_public",
+      "checkedOn": "2026-12-30",
+      "urls": [
+        "https://support.apple.com/zh-cn/billing",
+        "https://play.google.com/store/account/subscriptions",
+        "https://protonvpn.com/support/cancel-vpn-subscription"
+      ]
+    },
+    {
+      "evidenceId": "EV-OFF-REFUND",
+      "type": "official_docs_public",
+      "checkedOn": "2026-12-30",
+      "urls": [
+        "https://reportaproblem.apple.com/",
+        "https://support.google.com/googleplay/answer/15574908?hl=zh-Hans"
+      ]
+    },
+    {
+      "evidenceId": "EV-EFF-VPN",
+      "type": "nonprofit_guide",
+      "checkedOn": "2026-12-30",
+      "urls": [
+        "https://ssd.eff.org/module/choosing-vpn-thats-right-you"
+      ]
+    },
+    {
+      "evidenceId": "EV-RES-002",
+      "type": "official_docs_public",
+      "checkedOn": "2026-12-30",
+      "urls": [
+        "https://protonvpn.com/zh/free-vpn"
+      ]
+    }
+  ]
+}

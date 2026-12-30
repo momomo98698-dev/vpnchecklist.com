@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "5.0.0",
+  "siteId": "vpnchecklist",
+  "clusterCount": 17,
+  "clusters": [
+    {
+      "clusterId": "CL-CORE-VPN",
+      "primaryUrl": "/vpn-recommend/",
+      "userTask": "VPN选购核心",
+      "count": 4413,
+      "sampleKeywords": [
+        "VPN",
+        "VPN推荐",
+        "VPN购买",
+        "购买VPN推荐",
+        "好用的VPN",
+        "稳定VPN",
+        "付费VPN推荐",
+        "VPN评测"
+      ]
+    },
+    {
+      "clusterId": "CL-COMPARE",
+      "primaryUrl": "/compare/",
+      "userTask": "服务横向比较",
+      "count": 614,
+      "sampleKeywords": [
+        "VPN哪个好",
+        "VPN对比",
+        "机场对比",
+        "机场和VPN哪个好",
+        "机场和VPN区别",
+        "代理和VPN区别",
+        "光速云 设备数量和在线IP区别",
+        "光速云 · 轻量B版 折算月均与实际付款区别"
+      ]
+    },
+    {
+      "clusterId": "CL-FREE-PAID",
+      "primaryUrl": "/free-vs-paid/",
+      "userTask": "免费与付费机制",
+      "count": 4,
+      "sampleKeywords": [
+        "免费VPN",
+        "VPN免费与付费区别",
+        "免费VPN有哪些使用限制",
+        "YkkCloud 零元展示能否证明可免费使用"
+      ]
+    },
+    {
+      "clusterId": "CL-TRIAL-TEST",
+      "primaryUrl": "/tools/trial-checklist/",
+      "userTask": "试用检查与连接测试",
+      "count": 46,
+      "sampleKeywords": [
+        "VPN试用",
+        "VPN免费试用",
+        "VPN试用期",
+        "VPN试用清单",
+        "VPN试用评测",
+        "VPN购买前测试",
+        "VPN怎么测试",
+        "VPN连接测试"
+      ]
+    },
+    {
+      "clusterId": "CL-PRICING",
+      "primaryUrl": "/pricing/",
+      "userTask": "套餐价格与费用",
+      "count": 1012,
+      "sampleKeywords": [
+        "VPN价格",
+        "VPN多少钱一个月",
+        "VPN套餐对比",
+        "机场价格",
+        "机场套餐",
+        "光速云套餐",
+        "光速云套餐价格",
+        "光速云 套餐流量计算"
+      ]
+    },
+    {
+      "clusterId": "CL-MONTHLY",
+      "primaryUrl": "/monthly/",
+      "userTask": "真实月付方案",
+      "count": 176,
+      "sampleKeywords": [
+        "VPN月付",
+        "月付机场",
+        "快狸 月付50GB档 价格与周期",
+        "快狸 月付50GB档 流量额度",
+        "快狸 月付50GB档 月价对应多少流量",
+        "快狸 月付50GB档 有效期",
+        "快狸 月付50GB档 重置条件",
+        "快狸 月付50GB档 设备限制"
+      ]
+    },
+    {
+      "clusterId": "CL-ANNUAL",
+      "primaryUrl": "/annual/",
+      "userTask": "年付成本与风险",
+      "count": 300,
+      "sampleKeywords": [
+        "VPN年付",
+        "VPN年费",
+        "光速云 年付轻量与永久总量",
+        "暮光加速 暮光·年付轻量版 价格与周期",
+        "暮光加速 暮光·年付轻量版 流量额度",
+        "暮光加速 暮光·年付轻量版 折算月均与实际付款区别",
+        "暮光加速 暮光·年付轻量版 有效期",
+        "暮光加速 暮光·年付轻量版 重置条件"
+      ]
+    },
+    {
+      "clusterId": "CL-SUB-REFUND",
+      "primaryUrl": "/guides/refund/",
+      "userTask": "续费取消与退款",
+      "count": 49,
+      "sampleKeywords": [
+        "VPN续费",
+        "VPN续费价格",
+        "VPN自动续费",
+        "VPN取消订阅",
+        "VPN退款",
+        "VPN退款条件",
+        "VPN退款保证",
+        "机场退款"
+      ]
+    },
+    {
+      "clusterId": "CL-PRIVACY-SEC",
+      "primaryUrl": "/guides/privacy/",
+      "userTask": "隐私安全与审计",
+      "count": 6,
+      "sampleKeywords": [
+        "VPN隐私政策",
+        "VPN无日志",
+        "VPN日志审计",
+        "VPN安全吗",
+        "VPN断线保护",
+        "VPN Kill Switch"
+      ]
+    },
+    {
+      "clusterId": "CL-CLIENTS",
+      "primaryUrl": "/clients/",
+      "userTask": "客户端来源核对",
+      "count": 248,
+      "sampleKeywords": [
+        "VPN客户端",
+        "光速云客户端",
+        "光速云 Clash订阅",
+        "光速云 Shadowrocket兼容",
+        "光速云 客户端版本要求",
+        "暮光加速客户端",
+        "暮光加速 客户端版本要求",
+        "飞猫云客户端"
+      ]
+    },
+    {
+      "clusterId": "CL-SCENE-MULTI",
+      "primaryUrl": "/scenes/multi-device/",
+      "userTask": "多设备并发",
+      "count": 2,
+      "sampleKeywords": [
+        "VPN多设备",
+        "一个VPN可以连接几台设备"
+      ]
+    },
+    {
+      "clusterId": "CL-SCENE-MOBILE",
+      "primaryUrl": "/scenes/mobile/",
+      "userTask": "手机使用场景",
+      "count": 3,
+      "sampleKeywords": [
+        "手机VPN",
+        "飞猫云 新手机场",
+        "FlClash 手机和电脑配置能通用吗？"
+      ]
+    },
+    {
+      "clusterId": "CL-SCENE-DESKTOP",
+      "primaryUrl": "/scenes/desktop/",
+      "userTask": "电脑使用场景",
+      "count": 1,
+      "sampleKeywords": [
+        "电脑VPN"
+      ]
+    },
+    {
+      "clusterId": "CL-SCENE-ROUTER",
+      "primaryUrl": "/scenes/router/",
+      "userTask": "路由器场景",
+      "count": 3,
+      "sampleKeywords": [
+        "路由器VPN",
+        "Roxi 设备名额与路由器",
+        "Roxi 路由器是否计入设备数量"
+      ]
+    },
+    {
+      "clusterId": "CL-SCENE-WORK",
+      "primaryUrl": "/scenes/remote-work/",
+      "userTask": "远程办公",
+      "count": 1,
+      "sampleKeywords": [
+        "远程办公VPN"
+      ]
+    },
+    {
+      "clusterId": "CL-SCENE-MEET",
+      "primaryUrl": "/scenes/meeting/",
+      "userTask": "视频会议",
+      "count": 1,
+      "sampleKeywords": [
+        "视频会议网络"
+      ]
+    },
+    {
+      "clusterId": "CL-AIRPORT",
+      "primaryUrl": "/airport-recommend/",
+      "userTask": "机场推荐与选购",
+      "count": 208,
+      "sampleKeywords": [
+        "机场",
+        "机场推荐",
+        "机场评测",
+        "机场购买",
+        "备用机场",
+        "机场订阅",
+        "光速云机场",
+        "暮光加速机场"
+      ]
+    }
+  ]
+}

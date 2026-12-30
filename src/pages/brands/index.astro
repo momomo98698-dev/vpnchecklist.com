@@ -1,0 +1,194 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import brandsData from '@/data/public/brands.json';
+import summaryData from '@/data/public/data-summary.json';
+
+const brandFaqs = [
+  { q: '为什么品牌档案按 JC-001 至 JC-079 编号排列，而不是按速度排名？', a: '编号仅反映授权资料导入时的原始索引顺序，不代表速度、稳定性或推荐高低。本站尚未对这 79 家执行统一网络实测，严禁在无证据时编造综合排行榜。' },
+  { q: '“推广资料组”和“仅收录不推广”对数据展示有什么影响？', a: 'JC-001 至 JC-034 仅在获得明确授权且开启推广开关时展示带披露的外链入口，JC-035 至 JC-079 严格禁用任何返佣链接与推广码；两组的冲突冻结、未知字段和透明度分母采用完全一致的客观口径。' },
+  { q: '列表中出现的“双值待确认”徽章是什么意思？', a: '表示同一品牌原始资料在金额、周期或设备并发数上存在两处不一致描述。本站会将其并列冻结并排除出低价排序，待人工核清最新结算页后再解除。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '79家授权机场品牌事实档案目录',
+    url: `${SITE_CONFIG.siteUrl}/brands/`,
+    numberOfItems: brandsData.length,
+    itemListElement: brandsData.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${b.name} (${b.brandId})`,
+      url: `${SITE_CONFIG.siteUrl}${b.canonicalPath}`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: brandFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="品牌档案目录 - 79家授权机场事实档案与条款核对 | VPN选购清单"
+  description="收录项目方于2026-12-27确认导入的79家机场品牌事实档案（560条套餐行、716个报价分支）。按原编号顺序展示，非推荐排行榜。"
+  canonicalPath="/brands/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '品牌档案', href: '/brands/' }]}
+  jsonLd={jsonLd}
+  lastModified={SITE_CONFIG.dataConfirmedOn}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">品牌档案</span>
+      </nav>
+      <h1>品牌事实档案目录（{summaryData.brandCount} 家）</h1>
+      <p class="page-lead">
+        全部档案均按 <code>JC-001</code> 至 <code>JC-079</code> 原编号顺序展示，<strong>编号仅用于定位，不代表速度、稳定性或推荐名次</strong>。前 34 家属授权推广资料组，后 45 家强制为仅收录不推广档案。
+      </p>
+      <div class="meta-badges">
+        <span class="badge badge-cyan">项目方确认日期：{summaryData.confirmedOn}</span>
+        <span class="badge">套餐原始行：{summaryData.planRowCount}</span>
+        <span class="badge">报价分支：{summaryData.offerBranchCount}</span>
+        <span class="badge">双值冲突冻结：{summaryData.dualValueConflictCount} 行</span>
+        <span class="badge">本站实测：未执行</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="tool-card-light" style="margin-bottom:1.25rem;">
+        <div class="field-row-2" style="align-items:end;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="brand-filter-q">按品牌名、ID 或研究方向筛选</label>
+            <input id="brand-filter-q" type="search" placeholder="例：光速云、JC-001、美元、GiB、不限时..." />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <select id="brand-filter-group" aria-label="按资料分组筛选" style="width:auto;">
+              <option value="all">全部档案（79）</option>
+              <option value="promo">推广资料组（JC-001..034）</option>
+              <option value="nonpromo">仅收录不推广（JC-035..079）</option>
+              <option value="conflict">含双值冲突行</option>
+              <option value="usd">含美元报价</option>
+              <option value="gib">含 GiB 单位</option>
+            </select>
+            <span id="brand-filter-count" class="badge badge-unknown tabular-nums">79 / 79</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-info" style="margin-bottom:1rem;">
+        <strong>全局核验说明：</strong>全部 79 家档案当前均为<strong>未执行本站独立测速</strong>状态，编号仅反映导入顺序而非推荐排名；下方列表以“条款完整度（9 项适用消费字段可核查数）”区分资料透明程度。
+      </div>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="79家品牌档案索引表">
+        <table class="data-table" id="brand-table">
+          <caption>授权机场品牌事实总表（按原始 JC 编号排序，非排行榜）</caption>
+          <thead>
+            <tr>
+              <th scope="col">编号</th>
+              <th scope="col">品牌名称</th>
+              <th scope="col">资料分组</th>
+              <th scope="col">套餐行 / 分支</th>
+              <th scope="col">最低月付（CNY）</th>
+              <th scope="col">最低年付（CNY）</th>
+              <th scope="col">研究定位 / 限制提示</th>
+              <th scope="col">条款完整度</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brandsData.map((b) => (
+              <tr
+                data-search={`${b.brandId} ${b.name} ${b.researchFocus} ${b.hasCurrencyUsd ? '美元 USD' : ''} ${b.hasBinaryUnit ? 'GiB' : ''} ${b.hasDualValueConflict ? '冲突 双值' : ''}`.toLowerCase()}
+                data-promo={b.isPromotionalGroup ? '1' : '0'}
+                data-conflict={b.hasDualValueConflict ? '1' : '0'}
+                data-usd={b.hasCurrencyUsd ? '1' : '0'}
+                data-gib={b.hasBinaryUnit ? '1' : '0'}
+              >
+                <th scope="row" class="tabular-nums">{b.brandId}</th>
+                <td><a href={b.canonicalPath}>{b.name}</a></td>
+                <td>
+                  <span class={b.isPromotionalGroup ? 'badge badge-warn' : 'badge badge-unknown'}>
+                    {b.isPromotionalGroup ? '推广资料组' : '仅收录不推广'}
+                  </span>
+                </td>
+                <td class="tabular-nums">{b.planCount} / {b.offerCount}</td>
+                <td class="tabular-nums">{b.minListedMonthlyCny !== null ? `¥${b.minListedMonthlyCny}` : '—'}</td>
+                <td class="tabular-nums">{b.minListedAnnualCny !== null ? `¥${b.minListedAnnualCny}` : '—'}</td>
+                <td>
+                  {b.researchFocus}
+                  {b.hasDualValueConflict && <span class="badge badge-fail" style="margin-left:0.35rem;">双值待确认</span>}
+                  {b.hasCurrencyUsd && <span class="badge badge-unknown" style="margin-left:0.35rem;">含USD</span>}
+                  {b.hasBinaryUnit && <span class="badge badge-unknown" style="margin-left:0.35rem;">含GiB</span>}
+                </td>
+                <td class="tabular-nums">
+                  <span class={b.evidenceCoverage.verifiableCount >= 4 ? 'badge badge-ok' : 'badge badge-unknown'}>
+                    {b.evidenceCoverage.verifiableCount} / {b.evidenceCoverage.denominator}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <article class="light-article-card" style="margin-top:1.5rem;">
+        <h2 style="margin-top:0;">如何正确检索和使用这 79 家机场品牌事实档案</h2>
+        <p>
+          这份目录并非传统的“年度十大推荐榜”，而是一份带日期冻结的可追溯事实台账。在筛选前请先明确两项边界：其一，<strong>机场订阅与独立 VPN 软件属于不同服务架构</strong>，如果你更看重官方开源客户端、公开独立审计报告和明确的应用商店订阅保障，建议先返回 <a href="/vpn-recommend/">购买 VPN 推荐专题</a> 与 <a href="/compare/">服务横向比较器</a> 对照两类产品的本质差异；其二，当前导入的 560 条原始套餐行和 716 个报价分支全部来自项目方确认资料快照，不含商家实时页面抓取与长期延迟测速结果。
+        </p>
+        <p>
+          实际挑选项时推荐善用上方五个过滤维度：若你想先控制试错风险，点击进入单品牌档案查看是否存在<strong>真实单月手动购买资格</strong>以及通用优惠码排除条款；若你看到 <code>含USD</code> 标记（如部分以美元标价的档案），请牢记汇率与货币转换费须单独核算，不要与人民币套餐直接按数字排高低；若看到 <code>含GiB</code> 标记，则在比较每单位流量单价前须把二进制容量换算回十进制 GB，详见 <a href="/articles/traffic-multiplier-and-billing/">流量倍率与单位换算指南</a>。
+        </p>
+        <p>
+          右侧列示的<strong>“条款完整度（X / 9）”</strong>仅衡量现有资料里能查到多少消费决定性字段（涵盖首次付款、续费规则、最低周期、试用资格、书面退款条件、取消入口、设备限制、隐私链接与更新日期）。完整度得分高仅说明信息相对齐全，绝不自动等于节点速度更快或商家永远可靠；相反，得分偏低提示你在付款前务必多花三分钟去核对商家当期的公开条款与售后联系方式。
+        </p>
+
+        <section aria-labelledby="brands-faq-heading" style="margin-top:1.5rem;" data-exclude-wordcount="true">
+          <h2 id="brands-faq-heading">品牌档案目录常见问题</h2>
+          <div class="faq-list">
+            {brandFaqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+
+  <script>
+    const qInput = document.getElementById('brand-filter-q') as HTMLInputElement | null;
+    const gSelect = document.getElementById('brand-filter-group') as HTMLSelectElement | null;
+    const countBadge = document.getElementById('brand-filter-count');
+    const trs = Array.from(document.querySelectorAll<HTMLTableRowElement>('#brand-table tbody tr'));
+
+    function applyFilter() {
+      const q = (qInput?.value || '').trim().toLowerCase();
+      const g = gSelect?.value || 'all';
+      let vis = 0;
+      for (const tr of trs) {
+        const hay = tr.dataset.search || '';
+        const matchQ = !q || hay.includes(q);
+        let matchG = true;
+        if (g === 'promo') matchG = tr.dataset.promo === '1';
+        else if (g === 'nonpromo') matchG = tr.dataset.promo === '0';
+        else if (g === 'conflict') matchG = tr.dataset.conflict === '1';
+        else if (g === 'usd') matchG = tr.dataset.usd === '1';
+        else if (g === 'gib') matchG = tr.dataset.gib === '1';
+        const show = matchQ && matchG;
+        tr.hidden = !show;
+        if (show) vis += 1;
+      }
+      if (countBadge) countBadge.textContent = `${vis} / ${trs.length}`;
+    }
+
+    qInput?.addEventListener('input', applyFilter);
+    gSelect?.addEventListener('change', applyFilter);
+  </script>
+</BaseLayout>

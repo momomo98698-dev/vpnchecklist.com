@@ -1,0 +1,15 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { marked } from 'marked';
+
+interface Props {
+  fileKey: string;
+}
+
+const { fileKey } = Astro.props;
+const filePath = path.resolve(process.cwd(), 'src/content/topics-deep', `${fileKey}.md`);
+const rawMd = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : '';
+const rendered = rawMd ? await marked.parse(rawMd) : '';
+---
+{rendered && <Fragment set:html={rendered} />}

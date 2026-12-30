@@ -1,0 +1,127 @@
+---
+import { marked } from 'marked';
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { countDeduplicatedNarrativeHan } from '@/lib/content-counter';
+
+const part1Path = path.resolve(process.cwd(), 'src/content/pillar/part1.md');
+const part2Path = path.resolve(process.cwd(), 'src/content/pillar/part2.md');
+
+const part1Md = fs.existsSync(part1Path) ? fs.readFileSync(part1Path, 'utf-8') : '';
+const part2Md = fs.existsSync(part2Path) ? fs.readFileSync(part2Path, 'utf-8') : '';
+const fullMd = `${part1Md}\n\n${part2Md}`;
+
+// Render markdown safely to HTML and extract h2 headings for TOC
+const h2List: Array<{ id: string; text: string }> = [];
+const rawHtml = await marked.parse(fullMd);
+const htmlWithIds = rawHtml.replace(/<h2>([\s\S]*?)<\/h2>/g, (_m, inner: string) => {
+  const plain = inner.replace(/<[^>]+>/g, '').trim();
+  const idMatch = /^(\d{2})/.exec(plain);
+  const id = idMatch ? `ch-${idMatch[1]}` : `sec-${h2List.length + 1}`;
+  h2List.push({ id, text: plain });
+  return `<h2 id="${id}">${inner}</h2>`;
+});
+
+const stats = countDeduplicatedNarrativeHan(`<div data-narrative-body="true">${htmlWithIds}</div><!--/narrative-body-->`);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '研究中心', item: `${SITE_CONFIG.siteUrl}/research/` },
+      { '@type': 'ListItem', position: 3, name: 'VPN选购与试用完整清单', item: `${SITE_CONFIG.siteUrl}/research/vpn-buying-checklist/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'VPN选购与试用完整清单：从设备兼容、隐私政策到续费退款的全面检查指南',
+    inLanguage: 'zh-Hans',
+    datePublished: SITE_CONFIG.buildDate,
+    dateModified: SITE_CONFIG.buildDate,
+    author: { '@type': 'Organization', name: SITE_CONFIG.zhBrand },
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    mainEntityOfPage: `${SITE_CONFIG.siteUrl}/research/vpn-buying-checklist/`,
+    wordCount: stats.deduplicatedHan,
+  },
+];
+---
+<BaseLayout
+  title="VPN选购与试用完整清单：从设备兼容、隐私政策到续费退款的全面检查指南 | VPN选购清单"
+  description="独立S++万字旗舰研究支柱：17个完整章节拆解购买前需求、VPN/机场/代理区别、设备与客户端来源、隐私审计、续费账本、渠道退订与个人试用决策。"
+  canonicalPath="/research/vpn-buying-checklist/"
+  ogType="article"
+  ogImage="/og/pillar-buying-checklist.jpg"
+  jsonLd={jsonLd}
+  lastModified={SITE_CONFIG.buildDate}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/research/">研究中心</a><span>/</span><span aria-current="page">VPN选购与试用完整清单</span>
+      </nav>
+      <h1 style="text-wrap: pretty;">VPN选购与试用完整清单：<br />从设备兼容、隐私政策到续费退款的全面检查指南</h1>
+      <p class="page-lead">
+        独立 S++ 旗舰研究支柱 · 17 章完整检查体系。从明确自身需求出发，覆盖设备兼容、隐私与日志审计、首次优惠与续费账本、官网与商店退订路径，到试用结束的客观决策。
+      </p>
+      <div class="meta-badges">
+        <span class="badge badge-cyan">S++ 核心研究支柱</span>
+        <span class="badge tabular-nums">正文去重有效汉字：{stats.deduplicatedHan.toLocaleString('zh-CN')}</span>
+        <span class="badge">更新日期：{SITE_CONFIG.buildDate}</span>
+        <span class="badge">不含商业榜单偏置</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="answer-first" data-answer-first="true" style="margin-bottom:1.5rem;">
+        <strong>核心结论：</strong>在不确定服务是否值得长期付费前，先按“需求与类型 → 官方客户端与权限 → 多时段连接观察 → 隐私与审计证据 → 首付与续费总账本 → 渠道取消与退款窗口”六个阶段完成检查。任何必要条件不满足，都不能靠低价促销或可选项得分抵消。
+      </div>
+
+      <div class="pillar-layout">
+        <nav class="pillar-toc-sticky" aria-label="章节目录" data-exclude-wordcount="true">
+          <strong style="color:#13F2F4; display:block; margin-bottom:0.55rem;">17 章快速跳转目录</strong>
+          <ol>
+            {h2List.map((h) => (
+              <li><a href={`#${h.id}`}>{h.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+
+        <div style="min-width:0;">
+          <article class="light-article-card">
+            <div data-narrative-body="true" set:html={htmlWithIds} />
+            <!--/narrative-body-->
+          </article>
+
+          <aside class="dark-panel" style="margin-top:1.5rem;" aria-label="配套本地工具">
+            <h3>边读边用：配套纯本地工具</h3>
+            <div class="grid-4">
+              <a href="/tools/trial-checklist/" class="kpi-box" style="text-decoration:none; color:#fff;">
+                <strong style="color:#13F2F4;">试用检查清单</strong>
+                <span class="kpi-note" style="display:block;">6阶段39项逐一判断</span>
+              </a>
+              <a href="/tools/trial-notes/" class="kpi-box" style="text-decoration:none; color:#fff;">
+                <strong style="color:#13F2F4;">个人试用笔记</strong>
+                <span class="kpi-note" style="display:block;">IndexedDB本地导出</span>
+              </a>
+              <a href="/tools/cost/" class="kpi-box" style="text-decoration:none; color:#fff;">
+                <strong style="color:#13F2F4;">费用试算器</strong>
+                <span class="kpi-note" style="display:block;">12/24月现金事件账本</span>
+              </a>
+              <a href="/tools/refund-check/" class="kpi-box" style="text-decoration:none; color:#fff;">
+                <strong style="color:#13F2F4;">退款条件核对</strong>
+                <span class="kpi-note" style="display:block;">官网/Apple/Google分流</span>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="联系与纠错 | VPN选购清单"
+  description="通过站长 Telegram 反馈数据错误、条款更新、失效链接或提出工具改进建议。不提供任何品牌官方客服代办服务。"
+  h1="联系与纠错"
+  canonicalPath="/contact/"
+  badgeLabel="纠错通道"
+  directAnswer={`本站联系与纠错唯一公开入口为站长 Telegram：${SITE_CONFIG.contactTg}。请勿发送账户密码、银行卡号或完整订阅链接，我们也无法代您处理任何第三方的退款或封号工单。`}
+>
+  <h2>欢迎反馈的问题类型</h2>
+  <ul>
+    <li><strong>价格或条款过期</strong>：发现某品牌套餐已下架、改价、变更重置规则或与商家结算页不一致。</li>
+    <li><strong>官方入口变更</strong>：Apple、Google Play 或各服务商官方取消订阅/退款说明页面发生 URL 跳转或规则修订。</li>
+    <li><strong>工具计算缺陷</strong>：在费用试算、退款核对或试用清单中遇到日历、闰年或边界错误。</li>
+    <li><strong>隐私或合规举报</strong>：发现页面误含敏感信息或未经授权的内容。</li>
+  </ul>
+
+  <h2>反馈时请不要提交的内容</h2>
+  <p>
+    为保护您的隐私与资金安全，联系时请勿发送任何账户登录凭据、验证码、支付账单敏感字段、个人身份证件或完整代理订阅链接。如有需要展示界面异常，请先做打码脱敏处理。
+  </p>
+
+  <h2>联系入口</h2>
+  <p>
+    Telegram：<a href={SITE_CONFIG.contactTgUrl} target="_blank" rel="noopener noreferrer">{SITE_CONFIG.contactTg}</a>（仅用于本站联系与纠错，非任何品牌官方客服）。
+  </p>
+</TopicPageLayout>

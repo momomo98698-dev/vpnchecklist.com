@@ -1,0 +1,122 @@
+{
+  "executedAt": "2026-12-30",
+  "environment": "Local loopback HTTP laboratory (NOT real-user CrUX field data)",
+  "reducedMotionVerified": true,
+  "totalPagesChecked": 7,
+  "totalIssues": 0,
+  "status": "PASS",
+  "results": [
+    {
+      "route": "/",
+      "lcpMs": 552,
+      "cls": 0,
+      "jsKb": 9.4,
+      "totalKb": 99.8,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/research/vpn-buying-checklist/",
+      "lcpMs": 464,
+      "cls": 0,
+      "jsKb": 0,
+      "totalKb": 98.2,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/tools/cost/",
+      "lcpMs": 444,
+      "cls": 0.0003,
+      "jsKb": 13.6,
+      "totalKb": 64.6,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/tools/trial-checklist/",
+      "lcpMs": 436,
+      "cls": 0.003,
+      "jsKb": 20.7,
+      "totalKb": 105.5,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/tools/trial-notes/",
+      "lcpMs": 324,
+      "cls": 0.002,
+      "jsKb": 13.3,
+      "totalKb": 57.3,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/brands/guangsuyun/",
+      "lcpMs": 456,
+      "cls": 0,
+      "jsKb": 0,
+      "totalKb": 50.3,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    },
+    {
+      "route": "/clients/clash-verge-rev/",
+      "lcpMs": 492,
+      "cls": 0,
+      "jsKb": 0,
+      "totalKb": 48.1,
+      "a11y": {
+        "lang": "zh-Hans",
+        "h1Count": 1,
+        "imgsMissingAlt": 0,
+        "unlabeledInputs": 0,
+        "emptyButtons": 0,
+        "landmarksOk": true
+      },
+      "status": "PASS"
+    }
+  ]
+}

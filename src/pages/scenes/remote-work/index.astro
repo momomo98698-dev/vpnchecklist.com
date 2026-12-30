@@ -1,0 +1,28 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="远程办公 - 组织合规、内网冲突与连续连接检查 | VPN选购清单"
+  description="远程办公场景试用个人VPN或代理工具时，先核对公司IT安全合规要求，再检查企业内网分流、断线保护与工作日连续性。"
+  h1="远程办公场景：合规先于连接"
+  canonicalPath="/scenes/remote-work/"
+  breadcrumbGroup={{ label: '使用场景', href: '/#scenes-heading' }}
+  badgeLabel="B05 · A P1 场景专题"
+  directAnswer="远程办公中使用任何个人 VPN 或第三方代理前，第一原则是确认是否符合雇主/组织的 IT 与数据安全政策。受管公司电脑未经管理员书面批准切勿私自安装第三方代理客户端。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '视频会议指标评估', href: '/scenes/meeting/', desc: '关注延迟、抖动与丢包' },
+    { label: '断线保护局限', href: '/guides/kill-switch/', desc: '理解办公场景下的盲区' },
+    { label: '隐私政策核对', href: '/guides/privacy/', desc: '避免工作数据暴露给不明节点' },
+  ]}
+>
+  <h2>远程办公双层核验清单</h2>
+  <ul>
+    <li><strong>组织合规与数据边界</strong>：公司内网资源、客户隐私资料、代码仓库和邮件可能受企业零信任或审计策略约束。请勿将受管业务流量盲目转发至未经核实的第三方服务商节点。</li>
+    <li><strong>与企业官方 VPN 的冲突检查</strong>：若已安装企业专用 VPN，同时开启个人工具的 TUN 全局模式易造成路由抢占、内网域名无法解析或 SSO 登录频繁掉线。</li>
+    <li><strong>工作日连续性记录</strong>：办公场景最忌讳频繁弹出验证或静默断连。试用时在<a href="/tools/trial-notes/">个人试用笔记</a>记录上午、下午与跨时区会议时段的中断次数与自动重连耗时。</li>
+  </ul>
+  <DeepTopicSection fileKey="scene-remote-work" />
+</TopicPageLayout>

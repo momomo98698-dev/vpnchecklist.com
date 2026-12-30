@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-30",
+  "release": "V4.3-Strict Upgrade",
+  "modifiedTemplates": [
+    "src/pages/brands/index.astro",
+    "src/pages/brands/[slug].astro",
+    "src/pages/clients/[slug].astro",
+    "src/pages/pricing/index.astro",
+    "src/pages/monthly/index.astro",
+    "src/pages/research/index.astro",
+    "src/pages/research/transparency-study/index.astro",
+    "src/pages/research/trial-and-refund-study/index.astro",
+    "src/pages/research/multi-device-study/index.astro",
+    "src/pages/research/vpn-buying-checklist/index.astro",
+    "src/styles/global.css"
+  ],
+  "modifiedContentFiles": [
+    "src/content/topics-deep/monthly.md",
+    "src/content/topics-deep/annual.md",
+    "src/content/topics-deep/methodology.md",
+    "src/content/articles/personal-trial-record-template.md"
+  ],
+  "affectedUrlCount": 117,
+  "rollbackReference": "reports/ROLLBACK.md"
+}

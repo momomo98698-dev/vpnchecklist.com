@@ -1,0 +1,25 @@
+{
+  "runAt": "2026-12-30T06:24:56Z",
+  "inputSha256": "550d10ab61a12f1f8a9b65ee9b41b5ad0f2a4b09c4ca7ae2c408814e49f52f12",
+  "disposition": {
+    "brandInput": 79,
+    "planRowInput": 560,
+    "offerBranchOutput": 716,
+    "zeroBranchPreserved": 16,
+    "conflictsIsolated": 14,
+    "rejected": 0
+  },
+  "idempotent": true,
+  "stats": {
+    "mode": "committed",
+    "sqlitePath": "private/database/vpnchecklist.sqlite",
+    "brands": 79,
+    "plans": 560,
+    "offers": 716,
+    "commercialLinks": 34,
+    "conflicts": 14,
+    "comparableGroups": 64,
+    "brandKeywordsRaw": 6836,
+    "brandAeoDrafts": 876
+  }
+}

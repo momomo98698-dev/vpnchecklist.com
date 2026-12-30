@@ -1,0 +1,162 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  canonicalPath: string;
+  breadcrumbGroup?: { label: string; href: string };
+  badgeLabel?: string;
+  directAnswer: string;
+  lastModified?: string;
+  ogImage?: string;
+  faqs?: FaqItem[];
+  relatedLinks?: Array<{ label: string; href: string; desc?: string }>;
+  jsonLdExtra?: Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  h1,
+  canonicalPath,
+  breadcrumbGroup,
+  badgeLabel,
+  directAnswer,
+  lastModified = SITE_CONFIG.buildDate,
+  ogImage,
+  faqs = [],
+  relatedLinks = [],
+  jsonLdExtra = [],
+} = Astro.props;
+
+const breadcrumbItems = [
+  { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.siteUrl}/` },
+];
+if (breadcrumbGroup) {
+  breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: breadcrumbGroup.label, item: `${SITE_CONFIG.siteUrl}${breadcrumbGroup.href}` });
+}
+breadcrumbItems.push({
+  '@type': 'ListItem',
+  position: breadcrumbItems.length + 1,
+  name: h1,
+  item: `${SITE_CONFIG.siteUrl}${canonicalPath}`,
+});
+
+const jsonLd: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1,
+    description,
+    inLanguage: 'zh-Hans',
+    datePublished: lastModified,
+    dateModified: lastModified,
+    author: { '@type': 'Organization', name: SITE_CONFIG.zhBrand },
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+    mainEntityOfPage: `${SITE_CONFIG.siteUrl}${canonicalPath}`,
+  },
+  ...jsonLdExtra,
+];
+
+if (faqs.length > 0) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: f.a,
+      },
+    })),
+  });
+}
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={ogImage}
+  jsonLd={jsonLd}
+  lastModified={lastModified}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <span>/</span>
+        {breadcrumbGroup && (
+          <>
+            <a href={breadcrumbGroup.href}>{breadcrumbGroup.label}</a>
+            <span>/</span>
+          </>
+        )}
+        <span aria-current="page">{h1}</span>
+      </nav>
+      <h1>{h1}</h1>
+      <p class="page-lead">{description}</p>
+      <div class="meta-badges">
+        {badgeLabel && <span class="badge badge-cyan">{badgeLabel}</span>}
+        <span class="badge">核对日期：<span class="tabular-nums">{lastModified}</span></span>
+        <span class="badge">编辑立场：独立无榜单偏置</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="max-width: 1080px;">
+      <div class="answer-first" data-answer-first="true">
+        <strong>直接回答：</strong>{directAnswer}
+      </div>
+
+      <article class="light-article-card">
+        <div data-narrative-body="true">
+          <slot />
+        </div><!--/narrative-body-->
+
+        {faqs.length > 0 && (
+          <section aria-labelledby="faq-section-heading" style="margin-top:2rem;" data-exclude-wordcount="true">
+            <h2 id="faq-section-heading">常见问题</h2>
+            <div class="faq-list">
+              {faqs.map((f) => (
+                <div class="faq-item">
+                  <h3 data-faq-question="true">{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </article>
+
+      {relatedLinks.length > 0 && (
+        <aside class="dark-panel" style="margin-top:1.5rem;" aria-label="相关下一步入口">
+          <h3>下一步推荐入口</h3>
+          <div class="grid-3">
+            {relatedLinks.map((lk) => (
+              <a href={lk.href} style="display:block; padding:0.75rem 0.9rem; border-radius:10px; background:rgba(0,20,47,0.85); border:1px solid rgba(8,107,154,0.45); text-decoration:none; color:#fff;">
+                <strong style="color:#13F2F4;">{lk.label}</strong>
+                {lk.desc && <span style="display:block; font-size:0.82rem; color:#C2D7EE; margin-top:0.2rem;">{lk.desc}</span>}
+              </a>
+            ))}
+          </div>
+        </aside>
+      )}
+    </div>
+  </section>
+</BaseLayout>

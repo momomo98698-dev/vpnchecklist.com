@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { CLIENT_ENTITIES } from '@/lib/clients-data';
+
+const platforms = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Router'] as const;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '28款代理与VPN客户端官方来源核对清单',
+    url: `${SITE_CONFIG.siteUrl}/clients/`,
+    numberOfItems: CLIENT_ENTITIES.length,
+    itemListElement: CLIENT_ENTITIES.map((c, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: c.name,
+      url: `${SITE_CONFIG.siteUrl}/clients/${c.slug}/`,
+    })),
+  },
+];
+---
+<BaseLayout
+  title="客户端核对大全 - 28款代理与VPN客户端官方来源与兼容检查 | VPN选购清单"
+  description="覆盖 Windows、macOS、Linux、Android、iOS 与 OpenWrt 路由器共28款客户端核对卡。仅提供官方来源核验方法，绝不托管来历不明的安装包。"
+  canonicalPath="/clients/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '客户端', href: '/clients/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">客户端</span>
+      </nav>
+      <h1>客户端官方来源与兼容核对（28 款）</h1>
+      <p class="page-lead">
+        购买前先确认目标设备有<strong>维护中、来源可查、权限合理</strong>的官方客户端。本站<strong>不托管任何第三方安装包</strong>，并将“软件付费”与“网络服务订阅费”严格分离。
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.3rem;">
+      <div class="tool-card-light">
+        <div class="field-row-2" style="align-items:end;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="cli-q">按软件名称、内核或核对关键词筛选</label>
+            <input id="cli-q" type="search" placeholder="例如：Clash Verge、v2rayN、Shadowrocket、OpenWrt..." />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+            <button type="button" class="btn-dark-action" data-plat="ALL">全部 (28)</button>
+            {platforms.map((p) => (
+              <button type="button" class="btn-light-outline" data-plat={p}>{p}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-warn" style="margin:0;">
+        <strong>下载安全警示：</strong>搜索“某客户端官网”常遇到仿冒站或捆绑广告的安装包。请始终核对开发者签名、GitHub 官方仓库或 App Store 开发者 ID，不要下载论坛网盘转发的修改版二进制文件。
+      </div>
+
+      <div class="grid-2" id="cli-grid">
+        {CLIENT_ENTITIES.map((c) => (
+          <article
+            id={c.slug}
+            class="tool-card-light"
+            style="display:grid; gap:0.45rem;"
+            data-plats={c.platforms.join(',')}
+            data-search={`${c.name} ${c.slug} ${c.coreEcosystem} ${c.primaryQuestion} ${c.keyCheck}`.toLowerCase()}
+          >
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h2 style="margin:0; font-size:1.15rem; color:#071B36;"><a href={`/clients/${c.slug}/`} style="color:#071B36; text-decoration:none;">{c.clientId} · {c.name}</a></h2>
+              <span class={c.sourceStatus === '核对方法已就绪' ? 'badge badge-ok' : 'badge badge-unknown'}>{c.sourceStatus}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.3rem;">
+              {c.platforms.map((p) => <span class="badge" style="background:#D4EEFF; color:#053A63; border-color:#88B3D1;">{p}</span>)}
+              <span class="badge badge-unknown">{c.coreEcosystem}</span>
+            </div>
+            <p style="margin:0.2rem 0 0; font-size:0.9rem;"><strong>核心核对问法：</strong>{c.primaryQuestion}</p>
+            <p style="margin:0; font-size:0.86rem; color:#2B4566;"><strong>排查要点：</strong>{c.checkAnswer}</p>
+            <div style="font-size:0.8rem; color:#3D526B; border-top:1px solid #C8DFEF; padding-top:0.45rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem;">
+              <span>费用：{c.pricingNote}</span>
+              <a href={`/clients/${c.slug}/`} style="font-weight:700; color:#055A87;">查看核对档案 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="dark-panel">
+        <h3>下一步核对</h3>
+        <div class="grid-3">
+          <a href="/scenes/desktop/" class="quick-guide-links" style="color:#13F2F4;">电脑使用检查 →</a>
+          <a href="/scenes/mobile/" class="quick-guide-links" style="color:#13F2F4;">手机使用检查 →</a>
+          <a href="/tools/trial-checklist/" class="quick-guide-links" style="color:#13F2F4;">进入六步试用清单 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const qInput = document.getElementById('cli-q') as HTMLInputElement | null;
+    const platBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-plat]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('#cli-grid article'));
+    let activePlat = 'ALL';
+
+    function filterClients() {
+      const q = (qInput?.value || '').trim().toLowerCase();
+      for (const card of cards) {
+        const plats = (card.dataset.plats || '').split(',');
+        const hay = card.dataset.search || '';
+        const okP = activePlat === 'ALL' || plats.includes(activePlat);
+        const okQ = !q || hay.includes(q);
+        card.hidden = !(okP && okQ);
+      }
+    }
+
+    qInput?.addEventListener('input', filterClients);
+    for (const btn of platBtns) {
+      btn.addEventListener('click', () => {
+        activePlat = btn.dataset.plat || 'ALL';
+        for (const b of platBtns) {
+          b.className = b === btn ? 'btn-dark-action' : 'btn-light-outline';
+        }
+        filterClients();
+      });
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,61 @@
+{
+  "researchDate": "2026-12-30",
+  "note": "仅记录公开研究来源线索，未复制文案、界面、代码或推广链接；普通公开检索不代表地区排名。",
+  "prioritySources": [
+    {
+      "url": "https://vpnroster.com/guides/how-to-choose-vpn",
+      "category": "guide",
+      "status": "preliminary_clue"
+    },
+    {
+      "url": "https://protonvpn.com/zh/free-vpn",
+      "category": "official_free_tier",
+      "status": "rechecked_2026-12-30"
+    },
+    {
+      "url": "https://protonvpn.com/support/cancel-vpn-subscription",
+      "category": "official_cancel",
+      "status": "rechecked_2026-12-30"
+    },
+    {
+      "url": "https://support.apple.com/zh-cn/billing",
+      "category": "official_channel_apple",
+      "status": "rechecked_2026-12-30"
+    },
+    {
+      "url": "https://support.google.com/googleplay/answer/15574908?hl=zh-Hans",
+      "category": "official_channel_google",
+      "status": "rechecked_2026-12-30"
+    },
+    {
+      "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you",
+      "category": "nonprofit_guide",
+      "status": "rechecked_2026-12-30"
+    },
+    {
+      "url": "https://tiziha.com/xuan/clash/",
+      "category": "industry_reference",
+      "status": "preliminary_clue"
+    },
+    {
+      "url": "https://www.ipwo.net/static-residential-proxies",
+      "category": "proxy_reference",
+      "status": "preliminary_clue"
+    },
+    {
+      "url": "https://jichangtui.org/data/clients/",
+      "category": "clients_reference",
+      "status": "preliminary_clue"
+    },
+    {
+      "url": "https://jichangnote.com/reviews/guangsu-cloud/",
+      "category": "brand_reference",
+      "status": "preliminary_clue"
+    },
+    {
+      "url": "https://wireguard-vpn.com/",
+      "category": "trial_reference",
+      "status": "preliminary_clue"
+    }
+  ]
+}

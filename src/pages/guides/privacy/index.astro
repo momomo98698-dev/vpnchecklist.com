@@ -1,0 +1,42 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const faqs = [
+  { q: '隐私政策写着“100% 不收集任何数据”可信吗？', a: '通常需要保持怀疑。正常运营付费账号、防滥用和提供技术支持几乎必然需要邮箱、支付记录或聚合流量统计等基础数据。越笼统绝对的口号，越需要核对正文里的“Exceptions / 法律要求 / 诊断日志”段落。' },
+  { q: '这个页面和页脚的“隐私政策”有什么区别？', a: '本页（/guides/privacy/）教读者如何阅读第三方 VPN 服务商的隐私政策；页脚的 /privacy/ 是 VPN选购清单 网站自身的隐私声明。' },
+];
+---
+<TopicPageLayout
+  title="隐私政策 - 如何阅读第三方VPN隐私声明六步清单 | VPN选购清单"
+  description="教你快速读懂第三方VPN服务商的隐私政策：核对连接日志、使用日志、保存期限、第三方共享、账号信息与生效日期。"
+  h1="隐私政策解读：六项必查清单"
+  canonicalPath="/guides/privacy/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C01 · S+ P0 核心知识"
+  directAnswer="使用 VPN 并非消除信任，而是把对本地宽带运营商的信任转移给 VPN 服务商（参考 EFF 隐私自卫指南）。阅读隐私政策时不要只看首页“零日志”宣传语，必须查清收集字段、保存期限、共享对象、账号要求、司法管辖与条款生效日期六项细节。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '日志审计怎么看', href: '/guides/no-logs-audit/', desc: '区分宣传、政策与独立审计' },
+    { label: '本站自身隐私政策', href: '/privacy/', desc: 'vpnchecklist.com 不上传笔记承诺' },
+    { label: '断线保护原理', href: '/guides/kill-switch/', desc: '避免意外直连泄露' },
+  ]}
+>
+  <h2>六项必查核心条款</h2>
+  <ol>
+    <li><strong>区分“使用日志”与“连接日志”</strong>：使用日志涉及访问目标域名、内容和浏览记录；连接日志涉及源 IP、分配节点、连接时间戳与流量总量。很多商家声称“无浏览日志”，但仍会保存连接元数据。</li>
+    <li><strong>数据保存期限与删除机制</strong>：查清信息是在会话结束后立即清除、保留 30 天还是随账户注销才会删除；若写着“出于合法业务需要保留合理时间”，属于高度模糊表述。</li>
+    <li><strong>第三方 SDK、支付与统计共享</strong>：桌面或手机客户端是否集成广告 SDK、崩溃分析工具？支付环节是否仅把账单交给第三方网关？</li>
+    <li><strong>最小账号与设备权限</strong>：是否强制索要真实手机号、通讯录、精确地理位置或无关本地文件权限？</li>
+    <li><strong>主体身份与司法管辖区</strong>：谁是实际运营主体？是否有公开可查的注册地、透明报告或合规联络窗口？</li>
+    <li><strong>适用版本与生效日期</strong>：页面底部必须标注最近修订日期，并与当前客户端版本对应；旧版截图不能代表当前政策仍然有效。</li>
+  </ol>
+
+  <h2>权威参考入口</h2>
+  <p>
+    关于普通人如何理解威胁模型与服务商信任转移，建议结合阅读 <a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener noreferrer">EFF《选择适合自己的 VPN》指南</a>。在完成核对前，请勿把任何一款产品先验假定为“绝对安全”。
+  </p>
+  <DeepTopicSection fileKey="guides-privacy" />
+</TopicPageLayout>

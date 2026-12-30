@@ -1,0 +1,276 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import clientsData from '@/data/public/clients-enriched.json';
+import officialRefs from '@/data/public/official-refs.json';
+
+const SHORT_TITLE_OVERRIDES: Record<string, string> = {
+  'clash-meta-for-android': 'Clash Meta for Android 权限与后台核对指南',
+  'clash-verge-rev': 'Clash Verge Rev x64/ARM64 安装包核对指南',
+  'nekobox-android': 'NekoBox for Android 维护状态与替代核对',
+  'sing-box-android': 'sing-box Android (SFA) 配置格式核对指南',
+  'sing-box-desktop': 'sing-box Desktop 桌面版与核心辨别指南',
+  'sing-box-ios': 'sing-box iOS (SFI) 官方分发渠道核对',
+  'sing-box-macos': 'sing-box macOS 图形版与核心区分指南',
+};
+
+export function getStaticPaths() {
+  return clientsData.map((client) => ({
+    params: { slug: client.slug },
+    props: { client },
+  }));
+}
+
+const { client } = Astro.props;
+const relatedClients = clientsData.filter((c) => client.relatedSlugs.includes(c.slug));
+const officialLinks = (officialRefs.clients as Record<string, Array<{ label: string; url: string }>>)[client.slug] || [];
+const pageTitle = `${SHORT_TITLE_OVERRIDES[client.slug] || client.titleDraft} | VPN选购清单`;
+
+// Platform-specific real troubleshooting checklists (matched strictly to client's declared platforms)
+const PLATFORM_TROUBLESHOOT: Record<string, Array<{ symptom: string; check: string; rollback: string }>> = {
+  Windows: [
+    { symptom: '关闭软件后浏览器仍无法直连上网', check: '检查 Windows 设置 → 网络 → 代理，是否残留本地监听端口', rollback: '关闭“使用代理服务器”并重启浏览器复核' },
+    { symptom: '开启 TUN 虚拟网卡提示驱动/权限失败', check: '确认安装包架构（x64 / ARM64）及管理员权限或杀软拦截日志', rollback: '先切回普通系统代理验证订阅，再排查驱动签名' },
+  ],
+  macOS: [
+    { symptom: 'Apple Silicon 与 Intel 芯片打开闪退', check: '核对发行资产后缀（aarch64/arm64 vs x86_64）与系统最低版本', rollback: '删除未验证版本，回官方发布页重新核对 SHA-256' },
+    { symptom: '系统休眠唤醒后长时间无流量', check: '查看网络扩展权限是否被系统策略挂起或 DNS 缓存未刷新', rollback: '手动断开再重连一次，必要时切换直连排查本地网络' },
+  ],
+  Linux: [
+    { symptom: '普通用户启动虚拟网卡报权限不足', check: '核查内核 TUN 模块（/dev/net/tun）及可执行文件授权边界', rollback: '避免长期用最高权限盲跑来历不明脚本，改用官方服务单元' },
+    { symptom: '桌面环境与终端命令行不走同一代理', check: '分别检查系统代理设置与终端 HTTP_PROXY 环境变量', rollback: '清空残留环境变量后重测 curl 或包管理器直连' },
+  ],
+  Android: [
+    { symptom: '锁屏数分钟后后台连接自动断开', check: '检查系统电池优化/后台冻结白名单与 VpnService 保活设置', rollback: '仅在需要时开启常驻通知，观察耗电变化再决定留用' },
+    { symptom: 'Wi-Fi 切换 5G 蜂窝网络时超时', check: '观察 DNS 是否卡死在旧网关地址或客户端是否支持自动重连', rollback: '切换飞行模式 3 秒或手动重连复核恢复耗时' },
+  ],
+  iOS: [
+    { symptom: '商店搜索不到或提示地区不可用', check: '核对开发者账号 ID 与 Apple 商店所属国家/地区要求', rollback: '切勿在主用设备上登录来源不明的共享 Apple 账户' },
+    { symptom: '后台切换应用后连接频繁掉线', check: '核查 iOS 个人 VPN 配置冲突（同时存在多个客户端）与内存限制', rollback: '只保留一个活跃配置档案，关闭按需连接冲突规则' },
+  ],
+  Router: [
+    { symptom: '运行几小时后路由卡死或重启', check: '查看路由器 RAM 余量、闪存剩余空间与规则集体积（防 OOM）', rollback: '关闭冗余 GeoIP/广告过滤库，保留原厂配置镜像可一键恢复' },
+    { symptom: '开启后全家局域网设备断网', check: '排查主路由拨号、防火墙转发规则及 DNS 环路死锁', rollback: '立即停用插件切回直连，优先采用旁路由做隔离测试' },
+  ],
+};
+
+const clientTroubleshootRows = client.platforms.flatMap((plat: string) =>
+  (PLATFORM_TROUBLESHOOT[plat] || []).map((row) => ({ plat, ...row }))
+);
+
+const faqs = [
+  {
+    q: client.primaryQuestion,
+    a: `${client.aeoAnswer} 本页仅提供官方核查方法，未经逐版本实测不承诺兼容性或可用性。`,
+  },
+  {
+    q: `${client.name} 的软件费用是否包含 VPN 或机场订阅服务？`,
+    a: `不包含。${client.pricingNote}；网络服务订阅费与客户端工具授权属于两份独立账单。`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '客户端', item: `${SITE_CONFIG.siteUrl}/clients/` },
+      { '@type': 'ListItem', position: 3, name: client.name, item: `${SITE_CONFIG.siteUrl}${client.canonicalPath}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: `${client.name} 官方来源、安装核对与兼容排查指南`,
+    description: client.descriptionDraft || `${client.name}（${client.clientId}）适用平台、格式兼容、权限与费用核对档案。`,
+    inLanguage: 'zh-Hans',
+    datePublished: client.verifiedOn,
+    dateModified: client.verifiedOn,
+    author: { '@type': 'Organization', name: SITE_CONFIG.zhBrand },
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<BaseLayout
+  title={pageTitle}
+  description={client.descriptionDraft || `${client.name}官方来源核对、适用平台、配置兼容、授权费用与故障排查清单。`}
+  canonicalPath={client.canonicalPath}
+  ogType="article"
+  jsonLd={jsonLd}
+  lastModified={client.verifiedOn}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/clients/">客户端</a><span>/</span><span aria-current="page">{client.name}</span>
+      </nav>
+      <h1>{client.primaryQuestion}</h1>
+      <p class="page-lead">
+        {client.clientId} · {client.name} 官方来源、架构匹配、配置格式与费用边界核对档案。本站不托管任何来历不明的安装包。
+      </p>
+      <div class="meta-badges">
+        {client.platforms.map((p: string) => <span class="badge badge-cyan">{p}</span>)}
+        <span class={client.sourceStatus === '核对方法已就绪' ? 'badge badge-ok' : 'badge badge-unknown'}>{client.sourceStatus}</span>
+        <span class="badge">核对日期：<span class="tabular-nums">{client.verifiedOn}</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="max-width:1080px; display:grid; gap:1.3rem;">
+      <div class="answer-first">
+        <strong>直接回答：</strong>{client.aeoAnswer}
+      </div>
+
+      <div class="grid-3">
+        <div class="kpi-box">
+          <div class="kpi-label">支持平台范围（待逐版核实）</div>
+          <div class="kpi-val" style="font-size:1.25rem;">{client.platforms.join(' / ')}</div>
+          <div class="kpi-note">不同版本与架构以官方发布页为准</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">核心生态与概念</div>
+          <div class="kpi-val" style="font-size:1.05rem; color:#EAF4FF;">{client.entityChain || client.name}</div>
+          <div class="kpi-note">格式能读不等于全部功能可用</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">软件费用口径</div>
+          <div class="kpi-val" style="font-size:1rem; color:#E7B96B;">工具与服务分离</div>
+          <div class="kpi-note">{client.pricingNote}</div>
+        </div>
+      </div>
+
+      <article class="light-article-card">
+        <h2 id="compat">系统兼容与安装包核对</h2>
+        <p>
+          围绕“<strong>{client.relatedQuery || client.name}</strong>”这一高频检查项，安装前应逐项确认操作系统版本、处理器架构（如 x64 / ARM64 / Android ABI / OpenWrt 固件分支）与发布者签名。切勿从非官方网盘或搜索广告页下载同名修改版安装包。
+        </p>
+        <p><strong>建议留档产物：</strong>{client.deliverable || '安装前后版本与系统信息对照表'}</p>
+        <p><strong>取证定位：</strong>{client.evidenceNote || '对应版本官方文档、发行资产说明与开发者签名记录'}</p>
+
+        <h2 id="cost">{client.name} 软件授权与网络服务费拆分</h2>
+        <p>{client.name} 费用口径：{client.pricingNote}。</p>
+        <aside class="callout-info" data-exclude-wordcount="true">
+          <strong>通用账单边界提示：</strong>购买前请区分“客户端软件本身的价格（一次性买断/内购/免费开源）”与“第三方 VPN 或机场订阅套餐费用”。即使软件提供导入入口，也不代表开发者提供或背书任何网络服务；可使用<a href="/tools/cost/">费用试算器</a>分别登记两笔支出。
+        </aside>
+
+        <h2 id="troubleshooting">{client.name} 常见排查线索与停止条件</h2>
+        <p>
+          {client.troubleshootingCandidate || `针对 ${client.name} 遇到的安装、导入或连接异常，请优先核对变更时间、软件版本与输入格式。`}
+        </p>
+        {clientTroubleshootRows.length > 0 && (
+          <div class="table-wrapper" tabindex="0" role="region" aria-label={`${client.name}分平台排障清单`}>
+            <table class="data-table">
+              <caption>{client.name}（{client.entityChain || client.platforms.join(' / ')}）分平台常见故障与安全回滚</caption>
+              <thead>
+                <tr>
+                  <th scope="col">平台</th>
+                  <th scope="col">典型异常现象</th>
+                  <th scope="col">优先核查项</th>
+                  <th scope="col">安全回滚动作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {clientTroubleshootRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.plat}</th>
+                    <td>{row.symptom}</td>
+                    <td>{row.check}</td>
+                    <td>{row.rollback}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <aside class="callout-warn" data-exclude-wordcount="true">
+          <strong>隐私安全边界：</strong>排查时仅使用脱敏后的配置类型说明，切勿向公开论坛或他人发送完整订阅链接、账户密码、访问令牌或包含个人隐私的原始日志。如涉及公司受管设备且无备份回退方案，请立即停止操作并联系管理员。
+        </aside>
+
+        <h2 id="alternatives">同类候选与比较方向</h2>
+        <p>{client.comparisonCandidate || '按相同操作系统与使用任务对比其他已收录客户端，跨平台产品先核实是否能够互替。'}</p>
+        {client.comparisonPairs.length > 0 && (
+          <div class="table-wrapper" tabindex="0" role="region" aria-label={`${client.name}对比维度表`}>
+            <table class="data-table">
+              <caption>同任务比较候选（不凭热门度排名）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">对比编号</th>
+                  <th scope="col">对比对象</th>
+                  <th scope="col">核心核对维度</th>
+                </tr>
+              </thead>
+              <tbody>
+                {client.comparisonPairs.map((pair: { pairId: string; opponent: string; dimensions: string }) => (
+                  <tr>
+                    <th scope="row" class="tabular-nums">{pair.pairId}</th>
+                    <td>{pair.opponent}</td>
+                    <td>{pair.dimensions}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <h2 id="sources">{client.name} 官方来源核查线索</h2>
+        <p><strong>{client.name} 核查入口：</strong>{client.officialEntryNote}</p>
+        {officialLinks.length > 0 && (
+          <ul data-exclude-wordcount="true">
+            {officialLinks.map((lk) => (
+              <li>
+                <a href={lk.url} target="_blank" rel="noopener noreferrer">{lk.label}</a>
+                <span style="font-size:0.8rem; color:#526982;">（核验日期：{officialRefs.verifiedOn}，仅作来源核对参考，下载前请再次确认开发者签名与发布日期）</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <aside class="callout-info" data-exclude-wordcount="true">
+          所有链接及版本状态均需在实施或安装当日重新人工核对开发者身份与商店地区；发现仿冒站或项目归档请立即停止下载。
+        </aside>
+
+        <section aria-labelledby="client-faq-heading" style="margin-top:2rem;" data-exclude-wordcount="true">
+          <h2 id="client-faq-heading">常见问题</h2>
+          <div class="faq-list">
+            {faqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+
+      <aside class="dark-panel" aria-label="相关客户端与试用入口">
+        <h3>继续核对</h3>
+        <div class="grid-3">
+          {relatedClients.map((rc) => (
+            <a href={rc.canonicalPath} style="display:block; padding:0.75rem 0.9rem; border-radius:10px; background:rgba(0,20,47,0.85); border:1px solid rgba(8,107,154,0.45); text-decoration:none; color:#fff;">
+              <strong style="color:#13F2F4;">{rc.clientId} · {rc.name}</strong>
+              <span style="display:block; font-size:0.8rem; color:#C2D7EE; margin-top:0.2rem;">{rc.platforms.join(' / ')}</span>
+            </a>
+          ))}
+          <a href="/clients/" style="display:block; padding:0.75rem 0.9rem; border-radius:10px; background:rgba(0,20,47,0.85); border:1px solid rgba(8,107,154,0.45); text-decoration:none; color:#fff;">
+            <strong style="color:#13F2F4;">返回 28 款客户端大全</strong>
+            <span style="display:block; font-size:0.8rem; color:#C2D7EE; margin-top:0.2rem;">按平台筛选全部核对卡</span>
+          </a>
+          <a href="/tools/trial-checklist/" style="display:block; padding:0.75rem 0.9rem; border-radius:10px; background:rgba(0,20,47,0.85); border:1px solid rgba(8,107,154,0.45); text-decoration:none; color:#fff;">
+            <strong style="color:#13F2F4;">VPN试用检查清单</strong>
+            <span style="display:block; font-size:0.8rem; color:#C2D7EE; margin-top:0.2rem;">记录安装来源与连接表现</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

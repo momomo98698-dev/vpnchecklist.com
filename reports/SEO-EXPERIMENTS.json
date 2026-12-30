@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-30",
+  "status": "pre_launch_no_live_traffic",
+  "experiments": [
+    {
+      "expId": "EXP-001",
+      "hypothesis": "将28款客户端拆分为独立规范页 /clients/<slug>/ 可更好承接软件名+安装/兼容/授权搜索意图",
+      "targetPages": "/clients/ and /clients/<slug>/",
+      "control": "单页锚点列表",
+      "primaryMetric": "GSC/Bing 曝光与点击（待授权上线后观察）",
+      "stopCondition": "若出现重复标题/薄页或索引排除异常则合并回母页",
+      "status": "implemented_awaiting_launch"
+    }
+  ]
+}

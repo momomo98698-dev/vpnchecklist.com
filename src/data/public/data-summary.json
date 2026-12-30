@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "databaseVersion": "V4.1.1",
+  "confirmedOn": "2026-12-27",
+  "verificationSource": "project_owner",
+  "sourceDbSha256": "550d10ab61a12f1f8a9b65ee9b41b5ad0f2a4b09c4ca7ae2c408814e49f52f12",
+  "brandCount": 79,
+  "promoBrandCount": 34,
+  "nonPromoBrandCount": 45,
+  "planRowCount": 560,
+  "promoPlanRowCount": 267,
+  "nonPromoPlanRowCount": 293,
+  "offerBranchCount": 716,
+  "zeroBranchRowCount": 16,
+  "dualValueConflictCount": 14,
+  "comparableGroupCount": 64,
+  "authorizedPromoLinkCount": 34,
+  "rawBrandKeywordsCount": 6836,
+  "usdBrandIds": [
+    "JC-043",
+    "JC-060"
+  ],
+  "gibBrandIds": [
+    "JC-073",
+    "JC-076"
+  ],
+  "noClientChapterBrandIds": [
+    "JC-044",
+    "JC-047",
+    "JC-053",
+    "JC-058",
+    "JC-063",
+    "JC-065"
+  ],
+  "transparencySummary": {
+    "sampleSize": 79,
+    "fieldsPerBrand": 9,
+    "totalDenominator": 711,
+    "verifiableCount": 309,
+    "conflictCount": 7,
+    "unknownCount": 395,
+    "coverageRatio": 0.4346
+  }
+}

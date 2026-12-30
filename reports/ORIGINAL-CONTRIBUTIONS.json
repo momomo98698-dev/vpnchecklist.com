@@ -1,0 +1,37 @@
+{
+  "updatedAt": "2026-12-30",
+  "contributions": [
+    {
+      "url": "/tools/trial-checklist/",
+      "increment": "6阶段39项本地检查清单，必要项失败不可抵消，零推广偏置"
+    },
+    {
+      "url": "/tools/trial-notes/",
+      "increment": "IndexedDB跨页共享笔记、CSV公式防注入与防XSS纯文本展示"
+    },
+    {
+      "url": "/tools/cost/",
+      "increment": "现金事件[起始含,结束不含)日历月模型，未知续费不沿用首期优惠，流量倍率防重复计算"
+    },
+    {
+      "url": "/tools/refund-check/",
+      "increment": "官网/Apple/Google Play分流核对，明确取消自动续费≠退款成功"
+    },
+    {
+      "url": "/compare/",
+      "increment": "独立VPN/机场/代理IP横向比较，支持只看差异与未知显式标注"
+    },
+    {
+      "url": "/research/vpn-buying-checklist/",
+      "increment": "单页15,189纯去重汉字17章系统选购与试用指南"
+    },
+    {
+      "url": "/research/transparency-study/",
+      "increment": "79家×9字段=711格可复算透明度研究与零基线SVG图"
+    },
+    {
+      "url": "/clients/",
+      "increment": "28款客户端独立官方来源核对页（不托管第三方二进制包）"
+    }
+  ]
+}

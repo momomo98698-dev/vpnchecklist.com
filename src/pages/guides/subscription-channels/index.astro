@@ -1,0 +1,72 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="订阅渠道 - 官网直购、Apple、Google Play与第三方区别 | VPN选购清单"
+  description="比较直接官网购买、Apple App Store、Google Play 及第三方代购四类渠道的账单管理、币种税费、取消与退款归属差异。"
+  h1="订阅渠道：不同付款入口决定了谁管你的钱"
+  canonicalPath="/guides/subscription-channels/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C08 · A P0 知识专题"
+  directAnswer="同样的 VPN 产品，从官网直接刷卡买、从 Apple App Store 内购买、从 Google Play 买，适用的币种、税费、自动续费管理入口与退款审批主体完全不同，绝不能混用条款。"
+  lastModified={SITE_CONFIG.buildDate}
+  relatedLinks={[
+    { label: '取消续费官方入口', href: '/guides/cancel-subscription/', desc: '按渠道分流停止自动扣款' },
+    { label: '退款条件核对工具', href: '/tools/refund-check/', desc: '输入渠道查对官方支持链接' },
+    { label: 'Apple 订阅管理详解', href: '/articles/apple-subscription-management/', desc: 'iOS 与 macOS 管理细节' },
+  ]}
+>
+  <h2>四类订阅渠道权责对比矩阵</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="四类订阅渠道对比">
+    <table class="data-table">
+      <caption>付款前核对实际扣款主体</caption>
+      <thead>
+        <tr>
+          <th scope="col">渠道</th>
+          <th scope="col">收款与账单主体</th>
+          <th scope="col">管理/取消位置</th>
+          <th scope="col">退款裁定方</th>
+          <th scope="col">主要注意事项</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">官网直购</th>
+          <td>服务商及其支付网关</td>
+          <td>商家网页账户后台</td>
+          <td>服务商客服/条款</td>
+          <td>留意首购与续费差价、外币换汇及手续费</td>
+        </tr>
+        <tr>
+          <th scope="row">Apple App Store</th>
+          <td>Apple 对应商店区</td>
+          <td>Apple 账户 → 订阅</td>
+          <td>Apple 官方审核</td>
+          <td>价格含商店地区税费与抽成；不套用官网30天承诺</td>
+        </tr>
+        <tr>
+          <th scope="row">Google Play</th>
+          <td>Google Play 对应区</td>
+          <td>Play 商店 → 订阅</td>
+          <td>48h内常由Google审核，超期多转开发者</td>
+          <td>注意多 Google 账号混淆与卸载不等同取消</td>
+        </tr>
+        <tr>
+          <th scope="row">第三方代购/拼车</th>
+          <td>中间商/非官方卖家</td>
+          <td>原下单平台或私人联系</td>
+          <td>无统一保障</td>
+          <td>高风险：易遇账号回收、隐私泄露与失联</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>常见混用反例</h2>
+  <p>
+    不少读者曾在 App Store 购买后向 VPN 官网发邮件要求履行“30天退款保证”，最终被告知“需自行联系 Apple”；也有读者以为在官网取消了某账号就能停掉手机上的内购扣款。记住一个铁律：<strong>账单抬头写谁，就找谁取消和核对退款</strong>。
+  </p>
+  <DeepTopicSection fileKey="guides-subscription-channels" />
+</TopicPageLayout>

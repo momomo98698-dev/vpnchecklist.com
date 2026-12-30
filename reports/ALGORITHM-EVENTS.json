@@ -1,0 +1,11 @@
+{
+  "updatedAt": "2026-12-30",
+  "note": "无官方确认前不推断搜索算法权重；用于记录未来上线后的索引波动与替代解释。",
+  "events": [],
+  "referenceGuidelines": [
+    "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+    "https://developers.google.com/search/docs/essentials/spam-policies",
+    "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+    "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba02a"
+  ]
+}

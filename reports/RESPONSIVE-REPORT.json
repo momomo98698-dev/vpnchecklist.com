@@ -1,0 +1,124 @@
+{
+  "executedAt": "2026-12-30",
+  "browser": "system-chrome",
+  "responsiveResults": [
+    {
+      "width": 360,
+      "overflow": false,
+      "brokenImgs": 0,
+      "navLinks": 9,
+      "sceneCards": 8,
+      "timelineSteps": 6
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "brokenImgs": 0,
+      "navLinks": 9,
+      "sceneCards": 8,
+      "timelineSteps": 6
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "brokenImgs": 0,
+      "navLinks": 9,
+      "sceneCards": 8,
+      "timelineSteps": 6
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "brokenImgs": 0,
+      "navLinks": 9,
+      "sceneCards": 8,
+      "timelineSteps": 6
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "brokenImgs": 0,
+      "navLinks": 9,
+      "sceneCards": 8,
+      "timelineSteps": 6
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "brokenImgs": 0,
+      "navLinks": 9,
+      "sceneCards": 8,
+      "timelineSteps": 6
+    }
+  ],
+  "featureChecks": {
+    "homeNotePersistedAfterReload": true,
+    "notesSharedAcrossPages": true,
+    "xssBlockedAsPlainText": true,
+    "notesDecisionFilterAndIcs": true,
+    "brandPrefillNeutral": true,
+    "checklistAllNaUnknown": true,
+    "checklistRequiredFailBlocks": true,
+    "costCalcDefault240": true,
+    "costAbBreakEven533": true,
+    "costCalcUnknownRenewal": true,
+    "refundCancelDistinct": true,
+    "compareClearShowsEmpty": true,
+    "pagefindWorks": true,
+    "mobileSubpagesNoOverflow": true,
+    "keyboardTabAndEscOk": true,
+    "wcagContrastOk": true,
+    "noJsReadable": true
+  },
+  "contrastReport": [
+    {
+      "sel": "#hero-heading",
+      "ratio": 17.1,
+      "ok": true
+    },
+    {
+      "sel": ".btn-primary",
+      "ratio": 12.33,
+      "ok": true
+    },
+    {
+      "sel": ".notes-panel h2",
+      "ratio": null,
+      "ok": true
+    },
+    {
+      "sel": ".promo-card-white .btn-dark-action",
+      "ratio": 17.1,
+      "ok": true
+    }
+  ],
+  "searchResults": {
+    "VPN": "共找到 82 条相关公开页面（展示前 20 条）。",
+    "Clash Verge Rev": "共找到 9 条相关公开页面（展示前 9 条）。",
+    "流量倍率": "共找到 17 条相关公开页面（展示前 17 条）。",
+    "VPN试用": "共找到 80 条相关公开页面（展示前 20 条）。",
+    "退款": "共找到 117 条相关公开页面（展示前 20 条）。",
+    "光速云": "共找到 12 条相关公开页面（展示前 12 条）。",
+    "Kill Switch": "共找到 3 条相关公开页面（展示前 3 条）。",
+    "(empty)": "请输入关键词开始检索（支持中英文混合）。",
+    "不存在的词XYZ999": "未找到与“不存在的词XYZ999”匹配的公开页面，请尝试更短的词或切换中英文别名。",
+    "@!#$": "未找到与“@!#$”匹配的公开页面，请尝试更短的词或切换中英文别名。"
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshots": [
+    "article-traffic-multiplier-1280.png",
+    "brand-guangsuyun-1280.png",
+    "brands-directory-1280.png",
+    "client-clash-1280.png",
+    "home-desktop-1440.png",
+    "home-desktop-1920.png",
+    "home-mobile-390.png",
+    "home-tablet-768.png",
+    "pillar-1280.png",
+    "pricing-1280.png",
+    "tool-checklist-1280.png",
+    "tool-cost-1280.png",
+    "tool-trial-notes-1280.png"
+  ]
+}

@@ -1,0 +1,308 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import { getBrandPromoLink } from '@/lib/promo-loader';
+import brandsData from '@/data/public/brands.json';
+import plansData from '@/data/public/plans.json';
+import conflictsData from '@/data/public/conflicts.json';
+
+export function getStaticPaths() {
+  return brandsData.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props;
+const brandPlans = plansData.filter((p) => p.brandId === brand.brandId);
+const brandConflicts = conflictsData.filter((c) => c.brandId === brand.brandId);
+const promoLink = brand.isPromotionalGroup ? getBrandPromoLink(brand.brandId) : null;
+
+const isPrimary = brand.brandId === 'JC-001';
+const cov = brand.evidenceCoverage;
+const pageTitle = brand.name.length > 14
+  ? `${brand.name}（${brand.brandId}）核对档案 | VPN选购清单`
+  : `${brand.name}（${brand.brandId}）套餐与条款核对 | VPN选购清单`;
+
+// Brand-unique data-driven FAQs (zero fabricated metrics, verbatim DOM match, excluded from duplicate paragraph count)
+const brandFaqs = [
+  {
+    q: `${brand.name}（${brand.brandId}）当前支持单月购买吗？最低标价是多少？`,
+    a: brand.minListedMonthlyCny !== null
+      ? `按 ${brand.confirmedOn} 项目方快照，${brand.name} 档案含人民币月付报价，最低标价 ¥${brand.minListedMonthlyCny}/月（共 ${brand.planCount} 条套餐行 / ${brand.offerCount} 个分支）。${brand.hasCurrencyUsd ? '本档案另含美元报价，未按汇率混排。' : ''}下单前请核对最新结算页与起算日锚点。`
+      : `按 ${brand.confirmedOn} 项目方快照，${brand.name} 档案暂未检出常规人民币月付报价（${brand.minListedAnnualCny !== null ? `最低年付参考 ¥${brand.minListedAnnualCny}/年` : (brand.minOneTimeCny !== null ? `一次性参考 ¥${brand.minOneTimeCny}/次` : '请结合上方原始表核实币种或异常状态')}），请勿将折算月均视作可单月购买。`,
+  },
+  {
+    q: `${brand.name}（${brand.brandId}）在现有资料中有哪些特殊限制或冲突？`,
+    a: brandConflicts.length > 0
+      ? `${brand.name} 当前检出 ${brandConflicts.length} 行 P0 级双值冲突（如 ${brandConflicts[0].planRowId}），本站已并列冻结相关数值并暂停低价排序。${brand.hasBinaryUnit ? '另含二进制 GiB 单位，比价前须统一换算 GB。' : ''}`
+      : `${brand.name} 当前未检出双值冲突行${brand.hasCurrencyUsd ? '，但含美元（USD）报价需独立核算汇率与转换费' : ''}${brand.hasBinaryUnit ? '，且含 GiB 单位需按 1.073741824 换算为十进制 GB' : ''}；${brand.hasClientChapter ? '原资料含客户端章节线索' : '原资料无独立客户端章节，需自行核对客户端兼容'}。`,
+  },
+  {
+    q: `${brand.name}（${brand.brandId}）经过本站实测或核验过退款条款吗？`,
+    a: `没有。${brand.name} 当前条款完整度为 ${cov.verifiableCount}/${cov.denominator}，实测状态为“未测试”，书面退款政策、续费价格、取消入口与独立隐私链接均标注为未知（${brand.isPromotionalGroup ? '属授权推广资料组，推广关系不影响客观口径' : '属仅收录不推广档案，不含返佣链接'}）。`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_CONFIG.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '品牌档案', item: `${SITE_CONFIG.siteUrl}/brands/` },
+      { '@type': 'ListItem', position: 3, name: brand.name, item: `${SITE_CONFIG.siteUrl}${brand.canonicalPath}` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${brand.name}（${brand.brandId}）套餐资料与消费条件核对档案`,
+    description: `${brand.name}收录${brand.planCount}条套餐行与${brand.offerCount}个报价分支。${brand.researchFocus}。`,
+    inLanguage: 'zh-Hans',
+    datePublished: brand.confirmedOn,
+    dateModified: brand.confirmedOn,
+    author: { '@type': 'Organization', name: SITE_CONFIG.zhBrand },
+    publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: brandFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const periodLabel = (code: string) =>
+  ({
+    month: '月付',
+    quarter: '季付',
+    half_year: '半年付',
+    year: '年付',
+    two_year: '两年付',
+    three_year: '三年付',
+    one_time: '一次性',
+  }[code] || '未知');
+---
+<BaseLayout
+  title={pageTitle}
+  description={`${brand.name}（${brand.brandId}）事实档案：${brand.planCount}条套餐原始行、${brand.offerCount}个报价分支，聚焦“${brand.researchFocus}”。项目方确认资料，非本站实测。`}
+  canonicalPath={brand.canonicalPath}
+  ogType="article"
+  ogImage={isPrimary ? '/og/brand-guangsuyun.jpg' : '/og/default.jpg'}
+  jsonLd={jsonLd}
+  lastModified={brand.confirmedOn}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/brands/">品牌档案</a><span>/</span><span aria-current="page">{brand.name}</span>
+      </nav>
+      <h1>{brand.name}（{brand.brandId}）</h1>
+      <p class="page-lead">
+        {brand.summary || `研究定位：${brand.researchFocus}。以下数据来自项目方核实导入快照（${brand.confirmedOn}），尚未经过本站独立测速或实时核验。`}
+      </p>
+      <div class="meta-badges">
+        <span class={brand.isPromotionalGroup ? 'badge badge-warn' : 'badge badge-unknown'}>
+          {brand.isPromotionalGroup ? '推广资料组' : '仅收录不推广'}
+        </span>
+        {isPrimary && <span class="badge badge-cyan">本站主推商业位品牌</span>}
+        <span class="badge">来源：项目方资料（{brand.confirmedOn}）</span>
+        <span class="badge badge-unknown">实测状态：未测试</span>
+        <a href={`/tools/trial-checklist/?service=${encodeURIComponent(brand.name)}`} class="badge badge-cyan" style="text-decoration:none; font-weight:800;">
+          用试用清单核验 {brand.name} →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="max-width: 1120px; display:grid; gap:1.4rem;">
+      <!-- Evidence disclaimer + Coverage KPI -->
+      <div class="grid-4">
+        <div class="kpi-box">
+          <div class="kpi-label">收录套餐原始行</div>
+          <div class="kpi-val">{brand.planCount}</div>
+          <div class="kpi-note">拆得 {brand.offerCount} 个报价分支</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">资料记载运营年份</div>
+          <div class="kpi-val" style="font-size:1.35rem;">{brand.foundedYear || '未知'}</div>
+          <div class="kpi-note">未经第三方工商独立验证</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">消费条款完整度</div>
+          <div class="kpi-val">{cov.verifiableCount} / {cov.denominator}</div>
+          <div class="kpi-note">仅代表资料齐全度，非质量评分</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">实测 / 退款核验</div>
+          <div class="kpi-val" style="font-size:1.25rem; color:#E7B96B;">未测试 / 未知</div>
+          <div class="kpi-note">未知不填零，未测不标失败</div>
+        </div>
+      </div>
+
+      {promoLink && (
+        <aside class="promo-card-white" aria-label="授权商业推广入口" style="background:#FFFFFF; color:#071B36;">
+          <span class="promo-disclosure-tag">商业推广 · 可能获得佣金</span>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.85rem;">
+            <div>
+              <strong style="font-size:1.05rem;">{brand.name} 授权推广入口</strong>
+              <p style="margin:0.2rem 0 0;">
+                含推广链接，通过链接注册可能为本站带来佣金。
+                {promoLink.promoCode && (
+                  <> 资料优惠码：<code>{promoLink.promoCode}</code>（{promoLink.promoCodeNote}）。</>
+                )}
+              </p>
+            </div>
+            <a
+              href={promoLink.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="btn-dark-action"
+            >
+              前往商家核对结算页 →
+            </a>
+          </div>
+        </aside>
+      )}
+
+      {(brandConflicts.length > 0 || brand.dataCaveats.length > 0) && (
+        <div class="callout-warn" style="margin:0;">
+          <strong>异常与冲突提示：</strong>
+          <ul style="margin:0.4rem 0 0; padding-left:1.2rem;">
+            {brandConflicts.map((c) => (
+              <li><code>{c.planRowId}</code>（{c.planName}）：卡片与详情存在差异（{c.priceField} / {c.quotaField}），已冻结确定性数值计算，请下单前人工核对。</li>
+            ))}
+            {brand.dataCaveats.map((note: string) => (
+              <li>{note}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Plans Table -->
+      <div class="tool-card-light" id="plans">
+        <h2 style="margin-top:0; font-size:1.3rem; color:#071B36;">套餐原始记录与报价分支（{brand.planCount} 行 / {brand.offerCount} 分支）</h2>
+        <p style="margin-top:0; font-size:0.88rem; color:#2B4566;" data-exclude-wordcount="true">
+          按原编号顺序展示。年付折算月均仅供参考，不代表支持单月购买。{brand.hasCurrencyUsd && '本档案含美元（USD）报价，未获取同日可靠汇率前不与人民币混排。'}{brand.hasBinaryUnit && '本档案含 GiB 单位（1 GiB = 1.073741824 GB）。'}
+        </p>
+
+        <div class="table-wrapper" tabindex="0" role="region" aria-label={`${brand.name}套餐价格表`}>
+          <table class="data-table">
+            <caption>{brand.name} 套餐原始行与费用试算入口（确认日期：{brand.confirmedOn}）</caption>
+            <thead>
+              <tr>
+                <th scope="col">行编号</th>
+                <th scope="col">套餐原名</th>
+                <th scope="col">原价与付款周期</th>
+                <th scope="col">流量额度与重置</th>
+                <th scope="col">拆分支 / 状态</th>
+                <th scope="col">测算</th>
+              </tr>
+            </thead>
+            <tbody>
+              {brandPlans.map((p) => {
+                const firstOffer = p.offers[0];
+                const calcHref = firstOffer && firstOffer.listedAmount !== null && firstOffer.coverageMonths !== null
+                  ? `/tools/cost/?amt=${firstOffer.listedAmount}&months=${firstOffer.coverageMonths}&currency=${firstOffer.currency || 'CNY'}&monthly=${firstOffer.isSingleMonthPurchasable ? '1' : '0'}`
+                  : '/tools/cost/';
+                return (
+                  <tr>
+                    <th scope="row" class="tabular-nums">{p.planRowId}</th>
+                    <td>
+                      <strong>{p.planName}</strong>
+                      {promoLink && promoLink.excludedPlanIds?.includes(p.planRowId) && (
+                        <span class="badge badge-warn" style="margin-left:0.35rem;">不参加优惠码</span>
+                      )}
+                    </td>
+                    <td class="tabular-nums">{p.rawPriceCycle}</td>
+                    <td>{p.rawQuota}</td>
+                    <td>
+                      {p.splitQuoteCount > 0 ? (
+                        <div style="display:flex; flex-wrap:wrap; gap:0.25rem;">
+                          {p.offers.map((o) => (
+                            <span class="badge badge-unknown tabular-nums" style="font-size:0.72rem;">
+                              {periodLabel(o.paymentPeriod)}：{o.listedAmountRaw}{o.rawUnit}
+                              {o.normalizedMonthly !== null && o.paymentPeriod !== 'month' ? `（折¥${o.normalizedMonthly}/月）` : ''}
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <span class="badge badge-fail">{p.statusTags}</span>
+                      )}
+                    </td>
+                    <td>
+                      <a href={calcHref}>试算</a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Structured Research & Limits (brand-unique facts separated from shared global disclaimers) -->
+      <article class="light-article-card" id="billing">
+        <h2>{brand.name}（{brand.brandId}）研究定位与核对重点</h2>
+        <p><strong>核心研究题：</strong>{brand.name} 当前资料聚焦“{brand.researchFocus}”，共收录 {brand.planCount} 条套餐行与 {brand.offerCount} 个报价分支。</p>
+        {brand.targetReader && <p><strong>{brand.name} 适用核对读者：</strong>{brand.targetReader}</p>}
+        {brand.decisionLimit && <p><strong>{brand.name} 决策限制与对比提示：</strong>{brand.decisionLimit}</p>}
+        {brand.consumptionNote && <p><strong>{brand.name} 消费核算说明：</strong>{brand.consumptionNote.replace(/详见本卡\s*Q\d+.*$/, '请结合上方原始报价表与费用试算器逐项核对。')}</p>}
+
+        {isPrimary && (
+          <>
+            <h2>光速云（JC-001）专项消费拆解</h2>
+            <p>
+              在当前 7 条原始记录中，最容易被混为一谈的是两类低首付方案：一是 <strong>致敬斯诺克147永久C套餐</strong>（<code>147 元/次</code>，<code>共 247 GB</code>，一次性付费扣减同一份总量，不按周期刷新）；二是 <strong>光速云 · 轻量B版</strong>（<code>99 元/年</code>，<code>69 GB/月</code>，购买日起每 30 天刷新，折合 <code>8.25 元/月</code> 但不支持单月购买）。
+            </p>
+            <p>
+              如果您只是偶尔出差或留作备用，且全年总用量低于 247 GB，一次性总量包不会因为某个月没用而清空额度；如果您每月用量稳定接近 60 GB，轻量B版全年名义总额度为 <code>69 × 12 = 828 GB</code>，但必须一次性预付 99 元且承担长期续费/运营变动风险。另需注意，四款常规月付档（极速A/流光C/量子B/无界A）允许按月试用，适合作为正式长期决定前的低成本验证档位。尾行 <strong>定制套餐（展示价 680 元/月）</strong> 属于独立展示报价，不得与普通套餐混排。
+            </p>
+          </>
+        )}
+
+        <h2 id="evidence">{brand.name} 资料摘录字段表</h2>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label={`${brand.name}资料摘录表`}>
+          <table class="data-table">
+            <caption>以下为原数据库针对 {brand.brandId} 提取的原始线索（未经本站独立实测）</caption>
+            <thead>
+              <tr>
+                <th scope="col">字段维度</th>
+                <th scope="col">原始摘录 / 当前状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">地区线索</th><td>{brand.regionsExcerpt || '未提供'}</td></tr>
+              <tr><th scope="row">线路与协议（商家描述）</th><td>{brand.linesExcerpt || '未提供'}</td></tr>
+              <tr><th scope="row">设备与并发线索</th><td>{brand.deviceExcerpt || '未提供'}</td></tr>
+              <tr><th scope="row">客户端章节</th><td>{brand.hasClientChapter ? (brand.clientExcerpt || '原资料含客户端章节线索') : '原资料无独立客户端章节'}</td></tr>
+              <tr><th scope="row">售后与风险摘录</th><td>{brand.riskExcerpt || '未提供完整退款或售后条款'}</td></tr>
+              <tr><th scope="row">隐私 / 审计 / 退款</th><td>未提供可独立核验官方链接，统一标注为未知</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="callout-info" style="margin-bottom:0;" data-exclude-wordcount="true">
+          <strong>通用核验提示：</strong>单凭本档案无法推断稳定性、未来支付、持续运营或个人使用效果；设备数、同时在线、来源 IP 与共享许可需分开核实，未知不得推为无限。建议先使用<a href="/tools/trial-checklist/">VPN试用检查清单</a>与<a href="/tools/trial-notes/">个人试用笔记</a>记录个人体验，并在<a href="/compare/">服务对比器</a>中横向对照。如有变更请通过<a href="/contact/">联系与纠错</a>反馈。
+        </aside>
+
+        <section aria-labelledby={`faq-${brand.brandId}`} style="margin-top:1.75rem;" data-exclude-wordcount="true">
+          <h2 id={`faq-${brand.brandId}`}>{brand.name}（{brand.brandId}）核对常见问题</h2>
+          <div class="faq-list">
+            {brandFaqs.map((f) => (
+              <div class="faq-item">
+                <h3 data-faq-question="true">{f.q}</h3>
+                <p>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

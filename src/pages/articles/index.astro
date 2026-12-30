@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const articles = [
+  { slug: 'apple-subscription-management', title: 'Apple 订阅管理与取消续费说明', desc: 'iPhone/iPad/网页取消路径、红色到期标志识别与 reportaproblem 退款时限。', tag: '渠道与退订' },
+  { slug: 'google-play-refund-guide', title: 'Google Play 订阅和退款核对指南', desc: '卸载 App 不停扣原因、48 小时自助审核参考窗口与超期联系开发者步骤。', tag: '渠道与退订' },
+  { slug: 'vpn-renewal-price-trap', title: '如何识别 VPN 首购优惠与续费价格', desc: '为什么第二期扣款常显著高于首年标价，以及如何把未知续费隔离计算。', tag: '费用核算' },
+  { slug: 'vpn-vs-airport-vs-proxy', title: 'VPN、机场和代理 IP 有什么区别', desc: '从服务架构、客户端生态、计费模型与隐私信任四维度拆解三者边界。', tag: '基础概念' },
+  { slug: 'monthly-vs-annual-math', title: '月付还是年付更适合自己', desc: '用真实使用月数、机会成本、未用清零与续费差额建立你的决策账本。', tag: '费用核算' },
+  { slug: 'free-vpn-risks-and-limits', title: '免费 VPN 有哪些真实使用限制与风险', desc: '区分付费补贴型透明免费层与隐私变现型不明应用，列出五条避坑检查。', tag: '免费与付费' },
+  { slug: 'how-to-read-audit-reports', title: '独立审计报告应该核对哪些内容', desc: '审计委托范围、截止日期、公开完整度与为什么单次审计不等于永久保证。', tag: '隐私与安全' },
+  { slug: 'latency-jitter-packet-loss', title: '如何理解连接速度、延迟、抖动与丢包', desc: '拆解下载峰值误区，建立面向视频会议与日常办公的多指标观察记录。', tag: '连接测试' },
+  { slug: 'airport-plan-real-cost', title: '如何核对机场套餐真实费用', desc: '综合单月资格、倍率系数、重置周期、GiB/GB 换算与一次性流量包摊销。', tag: '机场核对' },
+  { slug: 'airport-refund-and-quota-rules', title: '机场退款与流量使用限制核查', desc: '剖析特惠排除、双值冲突、手动重置费与设备并发风控四大高频纠纷点。', tag: '机场核对' },
+  { slug: 'trial-decision-framework', title: 'VPN 试用结束后怎样做决定', desc: '把“继续考虑 / 仍需补充验证 / 必要项不满足 / 现有服务已够用”落到行动。', tag: '决策方法' },
+  { slug: 'personal-trial-record-template', title: '个人网络服务试用记录模板', desc: '可直接复制到本地笔记的 14 字段标准化试用记录单与隐私脱敏规则。', tag: '模板指南' },
+  { slug: 'airport-trial-checklist', title: '机场试用检查清单与避坑要点', desc: '低成本单月或按量包验证六步法、流量扣减排查与客户端权限核对。', tag: '试用实操' },
+  { slug: 'traffic-multiplier-and-billing', title: '流量倍率、GB 与 GiB 换算及按量计费防坑指南', desc: '拆解倍率乘算公式、二进制与十进制单位差及周期清零对真实单价的影响。', tag: '费用核算' },
+  { slug: 'vpn-free-trial-vs-money-back', title: '免费试用、0 元免费版与 30 天退款保证有什么区别', desc: '区分是否先付款、是否预绑连续订阅与退款例外，避免误把预付当免费。', tag: '免费与付费' },
+  { slug: 'credit-card-chargeback-vs-refund', title: '自动续费忘取消怎么办：退订、退款与拒付争议边界', desc: '按“先停扣 → 再留证申请 → 慎用拒付”顺序处理意外续费账单。', tag: '渠道与退订' },
+  { slug: 'family-and-multi-device-limits', title: '多设备同时在线、共享风控与家庭订阅核算指南', desc: '辨析绑定设备数与并发 IP 限制，给出个人多端与家庭拓扑的客观取舍。', tag: '使用场景' },
+  { slug: 'openwrt-router-vpn-compatibility', title: '路由器部署前硬件、固件与官方支持核对清单', desc: '查清处理器架构、内存闪存余量、固件来源校验与旁路回滚方案。', tag: '设备与兼容' },
+];
+
+const faqs = [
+  { q: '文章中心的指南与 24 个核心专题是什么关系？', a: '24 个专题承担系统性决策框架与筛选入口，文章中心则针对单一高频实操疑问（如流量倍率、拒付边界、路由器硬件门槛）提供独立且不重复的拆解步骤。' },
+  { q: '文章结论是否会受商业推广链接影响？', a: '不会。所有原创指南均与商业推广配置物理隔离，关闭推广开关后文章结论、公式与核查清单完全保持一致。' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '文章中心 — VPN选购清单',
+    url: `${SITE_CONFIG.siteUrl}/articles/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+<BaseLayout
+  title="文章中心 - 18篇VPN选购、费用、隐私与退订指南 | VPN选购清单"
+  description="18篇覆盖订阅管理、退款核对、续费账本、流量倍率、免费试用辨析、多设备并发、路由器兼容与试用决策的原创指南文章。"
+  canonicalPath="/articles/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '文章中心', href: '/articles/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">文章中心</span>
+      </nav>
+      <h1>文章中心（18 篇原创深度指南）</h1>
+      <p class="page-lead">
+        每篇文章均对应独立的读者问题与可验证核对步骤，并与 24 个核心专题及 5 项本地工具建立自然内链。
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.5rem;">
+      <div class="grid-3">
+        {articles.map((a) => (
+          <a href={`/articles/${a.slug}/`} class="dark-panel" style="text-decoration:none; color:#fff; display:grid; gap:0.45rem;">
+            <span class="badge badge-cyan" style="width:fit-content;">{a.tag}</span>
+            <h2 style="margin:0; font-size:1.12rem; color:#fff;">{a.title}</h2>
+            <p style="margin:0; font-size:0.86rem; color:#C2D7EE;">{a.desc}</p>
+            <span style="color:#13F2F4; font-weight:700; font-size:0.86rem;">阅读全文 →</span>
+          </a>
+        ))}
+      </div>
+
+      <article class="light-article-card" data-exclude-wordcount="true">
+        <h2 style="margin-top:0;">文章中心常见问题</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq-item">
+              <h3 data-faq-question="true">{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

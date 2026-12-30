@@ -1,0 +1,30 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+---
+<TopicPageLayout
+  title="隐私政策（本站自身） | VPN选购清单"
+  description="说明 VPN选购清单（vpnchecklist.com）网站自身如何处理浏览器本地存储、搜索查询与不上传用户试用笔记的承诺。"
+  h1="隐私政策（本站自身声明）"
+  canonicalPath="/privacy/"
+  badgeLabel="本站隐私"
+  directAnswer="VPN选购清单是纯静态网站：您的试用检查清单勾选状态与个人试用笔记仅保存在您当前设备的浏览器本地（IndexedDB），不会上传至任何服务器，也不会被写入站内搜索索引或发送给第三方统计工具。"
+>
+  <div class="callout-info">
+    <strong>阅读提示：</strong>本页面说明的是<strong>vpnchecklist.com 网站自身</strong>的数据处理规则。如果您想学习如何阅读<strong>第三方 VPN 服务商的隐私政策</strong>，请前往知识专题 <a href="/guides/privacy/">如何核对第三方 VPN 隐私政策</a>。
+  </div>
+
+  <h2>1. 本地浏览器存储（IndexedDB）</h2>
+  <p>
+    当您使用首页右侧“个人试用笔记”、<a href="/tools/trial-notes/">个人试用笔记管理页</a>或<a href="/tools/trial-checklist/">VPN试用检查清单</a>时，输入的内容仅保存在您的浏览器 <code>IndexedDB</code> 中。清除浏览器站点数据或使用无痕模式退出后，相关记录可能会丢失；建议定期自行导出 JSON 备份。
+  </p>
+
+  <h2>2. 站内搜索与零追踪原则</h2>
+  <p>
+    本站站内搜索使用静态构建生成的 <code>Pagefind</code> 离线分片索引，在浏览器本地完成匹配，不向外部搜索服务器发送您的查询词或个人笔记内容。本站默认不加载第三方广告追踪像素，也不采集完整账户、密码、支付信息或订阅凭据。
+  </p>
+
+  <h2>3. 外部链接</h2>
+  <p>
+    页面中指向 Apple、Google Play、EFF 或第三方服务商的外部链接均适用对应外部网站的独立隐私政策，本站无法控制外部站点的 Cookie 或数据采集行为。
+  </p>
+</TopicPageLayout>

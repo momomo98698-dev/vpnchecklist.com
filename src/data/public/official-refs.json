@@ -1,0 +1,153 @@
+{
+  "verifiedOn": "2026-12-30",
+  "clients": {
+    "clash-verge-rev": [
+      { "label": "Clash Verge Rev 官方 GitHub 仓库", "url": "https://github.com/clash-verge-rev/clash-verge-rev" },
+      { "label": "Clash Verge Rev 官方安装文档", "url": "https://www.clashverge.dev/install.html" }
+    ],
+    "v2rayn": [
+      { "label": "2dust/v2rayN 官方 GitHub 仓库", "url": "https://github.com/2dust/v2rayN" }
+    ],
+    "flclash": [
+      { "label": "concord-net/FlClash 官方 GitHub 仓库", "url": "https://github.com/concord-net/FlClash" }
+    ],
+    "clash-nyanpasu": [
+      { "label": "libnyanpasu/clash-nyanpasu 官方 GitHub 仓库", "url": "https://github.com/libnyanpasu/clash-nyanpasu" }
+    ],
+    "hiddify": [
+      { "label": "hiddify/hiddify-app 官方 GitHub 仓库", "url": "https://github.com/hiddify/hiddify-app" }
+    ],
+    "karing": [
+      { "label": "KaringX/karing 官方 GitHub 仓库", "url": "https://github.com/KaringX/karing" }
+    ],
+    "clash-mi": [
+      { "label": "KaringX/clashmi 官方 GitHub 仓库", "url": "https://github.com/KaringX/clashmi" }
+    ],
+    "clash-party": [
+      { "label": "mihomo-party-org/clash-party 官方 GitHub 仓库", "url": "https://github.com/mihomo-party-org/clash-party" }
+    ],
+    "v2rayng": [
+      { "label": "2dust/v2rayNG 官方 GitHub 仓库", "url": "https://github.com/2dust/v2rayNG" }
+    ],
+    "clash-meta-for-android": [
+      { "label": "MetaCubeX/ClashMetaForAndroid 官方 GitHub 仓库", "url": "https://github.com/MetaCubeX/ClashMetaForAndroid" }
+    ],
+    "nekobox-android": [
+      { "label": "MatsuriDayo/NekoBoxForAndroid 官方 GitHub 仓库", "url": "https://github.com/MatsuriDayo/NekoBoxForAndroid" }
+    ],
+    "sing-box-android": [
+      { "label": "SagerNet/sing-box-for-android 官方 GitHub 仓库", "url": "https://github.com/SagerNet/sing-box-for-android" }
+    ],
+    "shadowrocket": [
+      { "label": "Apple App Store（Shadowrocket · Shadow Launch）", "url": "https://apps.apple.com/us/app/shadowrocket/id932747118" }
+    ],
+    "stash": [
+      { "label": "Stash 官方网站", "url": "https://stash.ws/" }
+    ],
+    "quantumult-x": [
+      { "label": "Apple App Store（Quantumult X · Cross Utility）", "url": "https://apps.apple.com/us/app/quantumult-x/id1443988620" }
+    ],
+    "surge-ios": [
+      { "label": "Surge 官方网站（nssurge.com）", "url": "https://nssurge.com/" }
+    ],
+    "sing-box-ios": [
+      { "label": "sing-box 官方客户端分发目录", "url": "https://sing-box.sagernet.org/clients/" }
+    ],
+    "streisand": [
+      { "label": "Apple App Store（Streisand · ARCADIA ODYSSEY）", "url": "https://apps.apple.com/us/app/streisand/id6450534064" }
+    ],
+    "potatso": [
+      { "label": "Apple App Store（Potatso · Potatso Lab）", "url": "https://apps.apple.com/us/app/potatso/id1239860606" }
+    ],
+    "oneclick": [
+      { "label": "Apple App Store（OneClick · WE MUM PTY LTD）", "url": "https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197" }
+    ],
+    "surge-mac": [
+      { "label": "Surge 官方许可与售前知识库", "url": "https://kb.nssurge.com/surge-knowledge-base/license/pre-sale" }
+    ],
+    "sing-box-macos": [
+      { "label": "SagerNet/sing-box 官方 GitHub 仓库", "url": "https://github.com/SagerNet/sing-box" }
+    ],
+    "v2raya": [
+      { "label": "v2rayA/v2rayA 官方 GitHub 仓库", "url": "https://github.com/v2rayA/v2rayA" }
+    ],
+    "sing-box-desktop": [
+      { "label": "sing-box 官方客户端分发目录", "url": "https://sing-box.sagernet.org/clients/" }
+    ],
+    "openclash": [
+      { "label": "vernesong/OpenClash 官方 GitHub 仓库", "url": "https://github.com/vernesong/OpenClash" }
+    ],
+    "passwall2": [
+      { "label": "Openwrt-Passwall/openwrt-passwall2 官方仓库", "url": "https://github.com/Openwrt-Passwall/openwrt-passwall2" }
+    ],
+    "nikki": [
+      { "label": "nikkinikki-org/OpenWrt-nikki 官方 GitHub 仓库", "url": "https://github.com/nikkinikki-org/OpenWrt-nikki" }
+    ],
+    "homeproxy": [
+      { "label": "immortalwrt/homeproxy 官方 GitHub 仓库", "url": "https://github.com/immortalwrt/homeproxy" }
+    ]
+  },
+  "articles": {
+    "airport-plan-real-cost": [
+      { "label": "NIST 二进制与十进制单位前缀标准（GiB vs GB）", "url": "https://physics.nist.gov/cuu/Units/binary.html" },
+      { "label": "EFF：如何选择适合自己的 VPN 指南", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you" }
+    ],
+    "airport-refund-and-quota-rules": [
+      { "label": "Apple 账单与订阅官方支持中心", "url": "https://support.apple.com/zh-cn/billing" },
+      { "label": "Google Play 官方退款说明", "url": "https://support.google.com/googleplay/answer/15574908?hl=zh-Hans" }
+    ],
+    "airport-trial-checklist": [
+      { "label": "EFF：如何选择适合自己的 VPN 指南", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you" },
+      { "label": "WireGuard 协议官方站点", "url": "https://www.wireguard.com/" }
+    ],
+    "credit-card-chargeback-vs-refund": [
+      { "label": "Visa 消费者争议与规则官方页面", "url": "https://www.visa.com/en-us/support/visa-rules" },
+      { "label": "Apple 申请 App/订阅退款官方指引", "url": "https://support.apple.com/zh-cn/118223" }
+    ],
+    "family-and-multi-device-limits": [
+      { "label": "Apple 取消或管理订阅官方说明", "url": "https://support.apple.com/zh-cn/118428" },
+      { "label": "OpenWrt 官方 WireGuard 指南", "url": "https://openwrt.org/docs/guide-user/services/vpn/wireguard/start" }
+    ],
+    "how-to-read-audit-reports": [
+      { "label": "Proton VPN 公开无日志独立审计说明", "url": "https://protonvpn.com/blog/no-logs-audit" },
+      { "label": "EFF：如何选择适合自己的 VPN 指南", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you" }
+    ],
+    "latency-jitter-packet-loss": [
+      { "label": "Cloudflare 在线测速（含延迟与抖动观察）", "url": "https://speed.cloudflare.com/" },
+      { "label": "IETF RFC 3550（实时传输协议与抖动定义）", "url": "https://www.rfc-editor.org/info/rfc3550/" }
+    ],
+    "monthly-vs-annual-math": [
+      { "label": "Apple 取消或管理订阅官方说明", "url": "https://support.apple.com/zh-cn/118428" },
+      { "label": "Google Play 取消/管理订阅官方帮助", "url": "https://support.google.com/googleplay/answer/7018481?hl=zh-Hans" }
+    ],
+    "openwrt-router-vpn-compatibility": [
+      { "label": "OpenWrt 官方防火墙（fw3/fw4）总览文档", "url": "https://openwrt.org/docs/guide-user/firewall/overview" },
+      { "label": "OpenWrt 官方 WireGuard 指南", "url": "https://openwrt.org/docs/guide-user/services/vpn/wireguard/start" }
+    ],
+    "personal-trial-record-template": [
+      { "label": "IETF RFC 5545（iCalendar .ics 日历提醒标准）", "url": "https://www.rfc-editor.org/info/rfc5545/" },
+      { "label": "EFF：如何选择适合自己的 VPN 指南", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you" }
+    ],
+    "traffic-multiplier-and-billing": [
+      { "label": "NIST 二进制与十进制单位前缀标准（GiB vs GB）", "url": "https://physics.nist.gov/cuu/Units/binary.html" },
+      { "label": "IETF RFC 8446（TLS 1.3 协议规范）", "url": "https://www.rfc-editor.org/info/rfc8446/" }
+    ],
+    "trial-decision-framework": [
+      { "label": "EFF：如何选择适合自己的 VPN 指南", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you" },
+      { "label": "WireGuard 协议官方站点", "url": "https://www.wireguard.com/" }
+    ],
+    "vpn-free-trial-vs-money-back": [
+      { "label": "Proton VPN 官方免费版说明", "url": "https://protonvpn.com/zh/free-vpn" },
+      { "label": "Apple 申请退款官方指引", "url": "https://support.apple.com/zh-cn/118223" }
+    ],
+    "vpn-renewal-price-trap": [
+      { "label": "Apple 取消或管理订阅官方说明", "url": "https://support.apple.com/zh-cn/118428" },
+      { "label": "Google Play 取消/管理订阅官方帮助", "url": "https://support.google.com/googleplay/answer/7018481?hl=zh-Hans" }
+    ],
+    "vpn-vs-airport-vs-proxy": [
+      { "label": "WireGuard 协议官方站点", "url": "https://www.wireguard.com/" },
+      { "label": "IETF RFC 8446（TLS 1.3 协议规范）", "url": "https://www.rfc-editor.org/info/rfc8446/" },
+      { "label": "EFF：如何选择适合自己的 VPN 指南", "url": "https://ssd.eff.org/module/choosing-vpn-thats-right-you" }
+    ]
+  }
+}

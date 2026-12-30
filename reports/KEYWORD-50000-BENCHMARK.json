@@ -1,0 +1,84 @@
+{
+  "executedAt": "2026-12-30",
+  "runtime": "Node v24.11.1",
+  "platform": "darwin x64",
+  "cpus": 8,
+  "totalMemGb": 16,
+  "budget50kMs": 15000,
+  "status": "PASS",
+  "syntheticIsolation": "OS temp dir only (deleted immediately after benchmark; zero rows entered KEYWORD-MASTER.csv or dist/)",
+  "results": [
+    {
+      "rowsInput": 1000,
+      "uniqueIndexed": 1000,
+      "duplicateCount": 0,
+      "truncated": false,
+      "dataBytes": 71418,
+      "importMs": 5.31,
+      "normalizeDedupIndexMs": 6.07,
+      "query10LookupsMs": 0.26,
+      "queryHitsTotal": 1000,
+      "clusterOwnershipMs": 0.57,
+      "exportJsonlMs": 2.93,
+      "incrementalRerunMs": 3.08,
+      "incrementalAdded": 0,
+      "totalMs": 17.97,
+      "heapDeltaMb": 1.65,
+      "clusterCounts": {
+        "CL-CORE": 400,
+        "CL-REFUND": 200,
+        "CL-MONTHLY": 100,
+        "CL-ANNUAL": 100,
+        "CL-PRIVACY": 200
+      }
+    },
+    {
+      "rowsInput": 10000,
+      "uniqueIndexed": 10000,
+      "duplicateCount": 0,
+      "truncated": false,
+      "dataBytes": 723918,
+      "importMs": 8.06,
+      "normalizeDedupIndexMs": 40.45,
+      "query10LookupsMs": 0.01,
+      "queryHitsTotal": 10000,
+      "clusterOwnershipMs": 2.94,
+      "exportJsonlMs": 30.58,
+      "incrementalRerunMs": 25.36,
+      "incrementalAdded": 0,
+      "totalMs": 107.39,
+      "heapDeltaMb": 5.24,
+      "clusterCounts": {
+        "CL-CORE": 4000,
+        "CL-REFUND": 2000,
+        "CL-MONTHLY": 1000,
+        "CL-ANNUAL": 1000,
+        "CL-PRIVACY": 2000
+      }
+    },
+    {
+      "rowsInput": 50000,
+      "uniqueIndexed": 50000,
+      "duplicateCount": 0,
+      "truncated": false,
+      "dataBytes": 3663918,
+      "importMs": 35.2,
+      "normalizeDedupIndexMs": 204.6,
+      "query10LookupsMs": 0.01,
+      "queryHitsTotal": 50000,
+      "clusterOwnershipMs": 9.28,
+      "exportJsonlMs": 167.96,
+      "incrementalRerunMs": 113.18,
+      "incrementalAdded": 0,
+      "totalMs": 530.22,
+      "heapDeltaMb": 25.66,
+      "clusterCounts": {
+        "CL-CORE": 20000,
+        "CL-REFUND": 10000,
+        "CL-MONTHLY": 5000,
+        "CL-ANNUAL": 5000,
+        "CL-PRIVACY": 10000
+      }
+    }
+  ]
+}

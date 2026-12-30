@@ -1,0 +1,12 @@
+{
+  "updatedAt": "2026-12-30",
+  "storage": "IndexedDB (vpnchecklist-local-v1) with in-memory fallback",
+  "pagefindExcluded": true,
+  "sitemapExcluded": true,
+  "serverUpload": false,
+  "xssPlainTextBlocked": true,
+  "csvFormulaNeutralized": true,
+  "reloadPersisted": true,
+  "crossPageShared": true,
+  "status": "PASS"
+}

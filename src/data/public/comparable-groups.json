@@ -1,0 +1,798 @@
+[
+  {
+    "groupId": "CMP-01",
+    "unitPeriod": "元/年",
+    "quotaLabel": "70GB/月",
+    "offerIds": [
+      "JC-002-P01-O01",
+      "JC-032-P01-O01",
+      "JC-077-P01-O04"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-02",
+    "unitPeriod": "元/月",
+    "quotaLabel": "120GB/月",
+    "offerIds": [
+      "JC-002-P02-O01",
+      "JC-059-P02-O01",
+      "JC-061-P01-O01",
+      "JC-078-P02-O01"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-03",
+    "unitPeriod": "元/月",
+    "quotaLabel": "700GB/月",
+    "offerIds": [
+      "JC-002-P04-O01",
+      "JC-010-P05-O01",
+      "JC-019-P03-O01",
+      "JC-032-P04-O01",
+      "JC-061-P03-O01"
+    ],
+    "memberCount": 5
+  },
+  {
+    "groupId": "CMP-04",
+    "unitPeriod": "元/年",
+    "quotaLabel": "50GB/月",
+    "offerIds": [
+      "JC-003-P01-O01",
+      "JC-044-P01-O01",
+      "JC-048-P01-O01",
+      "JC-049-P01-O01",
+      "JC-070-P01-O01",
+      "JC-071-P01-O01",
+      "JC-075-P01-O03",
+      "JC-079-P01-O03"
+    ],
+    "memberCount": 8
+  },
+  {
+    "groupId": "CMP-05",
+    "unitPeriod": "元/月",
+    "quotaLabel": "150GB/月",
+    "offerIds": [
+      "JC-003-P02-O01",
+      "JC-005-P04-O01",
+      "JC-006-P02-O01",
+      "JC-010-P03-O01",
+      "JC-017-P02-O01",
+      "JC-020-P04-O01",
+      "JC-021-P03-O01",
+      "JC-024-P03-O01",
+      "JC-026-P04-O01",
+      "JC-029-P03-O01",
+      "JC-033-P02-O01",
+      "JC-037-P04-O01",
+      "JC-041-P02-O01",
+      "JC-044-P03-O01",
+      "JC-050-P01-O01",
+      "JC-063-P05-O01",
+      "JC-069-P02-O01",
+      "JC-075-P02-O01"
+    ],
+    "memberCount": 18
+  },
+  {
+    "groupId": "CMP-06",
+    "unitPeriod": "元/月",
+    "quotaLabel": "300GB/月",
+    "offerIds": [
+      "JC-003-P03-O01",
+      "JC-005-P05-O01",
+      "JC-006-P03-O01",
+      "JC-010-P04-O01",
+      "JC-015-P01-O01",
+      "JC-019-P02-O01",
+      "JC-020-P05-O01",
+      "JC-024-P04-O01",
+      "JC-029-P04-O01",
+      "JC-032-P03-O01",
+      "JC-038-P02-O01",
+      "JC-049-P04-O01",
+      "JC-050-P02-O01",
+      "JC-061-P02-O01",
+      "JC-063-P06-O01",
+      "JC-069-P03-O01",
+      "JC-071-P03-O01",
+      "JC-075-P03-O01",
+      "JC-078-P03-O01"
+    ],
+    "memberCount": 19
+  },
+  {
+    "groupId": "CMP-07",
+    "unitPeriod": "元/月",
+    "quotaLabel": "600GB/月",
+    "offerIds": [
+      "JC-003-P04-O01",
+      "JC-005-P06-O01",
+      "JC-016-P04-O01",
+      "JC-017-P04-O01",
+      "JC-021-P05-O01",
+      "JC-024-P05-O01",
+      "JC-069-P04-O01",
+      "JC-077-P04-O01",
+      "JC-079-P05-O01"
+    ],
+    "memberCount": 9
+  },
+  {
+    "groupId": "CMP-08",
+    "unitPeriod": "元/年",
+    "quotaLabel": "60GB/月",
+    "offerIds": [
+      "JC-004-P01-O01",
+      "JC-006-P01-O01",
+      "JC-010-P01-O01",
+      "JC-020-P01-O01",
+      "JC-021-P02-O01",
+      "JC-024-P01-O01",
+      "JC-031-P01-O01",
+      "JC-069-P01-O01",
+      "JC-078-P01-O01"
+    ],
+    "memberCount": 9
+  },
+  {
+    "groupId": "CMP-09",
+    "unitPeriod": "元/月",
+    "quotaLabel": "200GB/月",
+    "offerIds": [
+      "JC-004-P02-O01",
+      "JC-049-P03-O01",
+      "JC-070-P03-O01",
+      "JC-072-P02-O01",
+      "JC-079-P03-O01"
+    ],
+    "memberCount": 5
+  },
+  {
+    "groupId": "CMP-10",
+    "unitPeriod": "元/月",
+    "quotaLabel": "500GB/月",
+    "offerIds": [
+      "JC-004-P03-O01",
+      "JC-006-P04-O01",
+      "JC-012-P07-O01",
+      "JC-026-P06-O01",
+      "JC-036-P02-O01",
+      "JC-039-P01-O01",
+      "JC-049-P05-O01",
+      "JC-050-P03-O01",
+      "JC-067-P02-O01",
+      "JC-070-P04-O01",
+      "JC-072-P03-O01",
+      "JC-075-P04-O01"
+    ],
+    "memberCount": 12
+  },
+  {
+    "groupId": "CMP-11",
+    "unitPeriod": "元/月",
+    "quotaLabel": "1.2TB/月",
+    "offerIds": [
+      "JC-004-P04-O01",
+      "JC-021-P06-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-12",
+    "unitPeriod": "元/月",
+    "quotaLabel": "100GB/月",
+    "offerIds": [
+      "JC-005-P03-O01",
+      "JC-026-P03-O01",
+      "JC-029-P02-O01",
+      "JC-032-P02-O01",
+      "JC-036-P01-O01",
+      "JC-042-P01-O01",
+      "JC-051-P02-O01",
+      "JC-063-P04-O01",
+      "JC-070-P02-O01",
+      "JC-079-P02-O01"
+    ],
+    "memberCount": 10
+  },
+  {
+    "groupId": "CMP-13",
+    "unitPeriod": "元/月",
+    "quotaLabel": "1000GB/月",
+    "offerIds": [
+      "JC-006-P05-O01",
+      "JC-008-P05-O01",
+      "JC-017-P05-O01",
+      "JC-024-P06-O01",
+      "JC-036-P03-O01",
+      "JC-041-P04-O01",
+      "JC-042-P02-O01",
+      "JC-057-P01-O01",
+      "JC-070-P05-O01",
+      "JC-075-P05-O01"
+    ],
+    "memberCount": 10
+  },
+  {
+    "groupId": "CMP-14",
+    "unitPeriod": "元/月",
+    "quotaLabel": "50GB/月",
+    "offerIds": [
+      "JC-008-P01-O01",
+      "JC-079-P01-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-15",
+    "unitPeriod": "元/月",
+    "quotaLabel": "130GB/月",
+    "offerIds": [
+      "JC-008-P02-O01",
+      "JC-014-P01-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-16",
+    "unitPeriod": "元/月",
+    "quotaLabel": "750GB/月",
+    "offerIds": [
+      "JC-009-P03-O01",
+      "JC-031-P04-O01",
+      "JC-078-P04-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-17",
+    "unitPeriod": "元/月",
+    "quotaLabel": "1600GB/月",
+    "offerIds": [
+      "JC-009-P04-O01",
+      "JC-059-P07-O01",
+      "JC-061-P04-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-18",
+    "unitPeriod": "元/月",
+    "quotaLabel": "1500GB/月",
+    "offerIds": [
+      "JC-010-P06-O01",
+      "JC-016-P03-O01",
+      "JC-019-P04-O01",
+      "JC-032-P05-O01",
+      "JC-075-P06-O01",
+      "JC-078-P05-O01"
+    ],
+    "memberCount": 6
+  },
+  {
+    "groupId": "CMP-19",
+    "unitPeriod": "元/月",
+    "quotaLabel": "110GB/月",
+    "offerIds": [
+      "JC-012-P03-O01",
+      "JC-077-P02-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-20",
+    "unitPeriod": "元/季",
+    "quotaLabel": "300GB/月",
+    "offerIds": [
+      "JC-015-P02-O01",
+      "JC-020-P07-O01",
+      "JC-029-P04-O02",
+      "JC-038-P02-O02",
+      "JC-074-P02-O01",
+      "JC-075-P03-O02"
+    ],
+    "memberCount": 6
+  },
+  {
+    "groupId": "CMP-21",
+    "unitPeriod": "元/年",
+    "quotaLabel": "300GB/月",
+    "offerIds": [
+      "JC-015-P03-O01",
+      "JC-020-P09-O01",
+      "JC-029-P04-O04",
+      "JC-038-P02-O04",
+      "JC-051-P04-O01",
+      "JC-061-P02-O02",
+      "JC-074-P02-O02",
+      "JC-075-P03-O04"
+    ],
+    "memberCount": 8
+  },
+  {
+    "groupId": "CMP-22",
+    "unitPeriod": "元/月",
+    "quotaLabel": "800GB/月",
+    "offerIds": [
+      "JC-015-P04-O01",
+      "JC-028-P05-O01",
+      "JC-033-P04-O01",
+      "JC-059-P06-O01"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-23",
+    "unitPeriod": "元/季",
+    "quotaLabel": "800GB/月",
+    "offerIds": [
+      "JC-015-P05-O01",
+      "JC-028-P05-O02"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-24",
+    "unitPeriod": "元/年",
+    "quotaLabel": "800GB/月",
+    "offerIds": [
+      "JC-015-P06-O01",
+      "JC-028-P05-O04"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-25",
+    "unitPeriod": "元/月",
+    "quotaLabel": "160GB/月",
+    "offerIds": [
+      "JC-017-P01-O01",
+      "JC-019-P01-O01",
+      "JC-072-P01-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-26",
+    "unitPeriod": "元/月",
+    "quotaLabel": "350GB/月",
+    "offerIds": [
+      "JC-017-P03-O01",
+      "JC-021-P04-O01",
+      "JC-031-P03-O01",
+      "JC-064-P02-O01",
+      "JC-079-P04-O01"
+    ],
+    "memberCount": 5
+  },
+  {
+    "groupId": "CMP-27",
+    "unitPeriod": "元/季",
+    "quotaLabel": "150GB/月",
+    "offerIds": [
+      "JC-020-P06-O01",
+      "JC-021-P03-O02",
+      "JC-029-P03-O02",
+      "JC-069-P02-O02",
+      "JC-074-P01-O01",
+      "JC-075-P02-O02"
+    ],
+    "memberCount": 6
+  },
+  {
+    "groupId": "CMP-28",
+    "unitPeriod": "元/年",
+    "quotaLabel": "150GB/月",
+    "offerIds": [
+      "JC-020-P08-O01",
+      "JC-021-P03-O04",
+      "JC-029-P03-O04",
+      "JC-064-P01-O02",
+      "JC-069-P02-O03",
+      "JC-074-P01-O02",
+      "JC-075-P02-O04"
+    ],
+    "memberCount": 7
+  },
+  {
+    "groupId": "CMP-29",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "150GB/月",
+    "offerIds": [
+      "JC-021-P03-O03",
+      "JC-029-P03-O03",
+      "JC-064-P01-O01",
+      "JC-071-P02-O01",
+      "JC-075-P02-O03"
+    ],
+    "memberCount": 5
+  },
+  {
+    "groupId": "CMP-30",
+    "unitPeriod": "元/季",
+    "quotaLabel": "350GB/月",
+    "offerIds": [
+      "JC-021-P04-O02",
+      "JC-047-P02-O01",
+      "JC-064-P02-O02",
+      "JC-079-P04-O02"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-31",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "350GB/月",
+    "offerIds": [
+      "JC-021-P04-O03",
+      "JC-047-P02-O02"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-32",
+    "unitPeriod": "元/年",
+    "quotaLabel": "350GB/月",
+    "offerIds": [
+      "JC-021-P04-O04",
+      "JC-047-P02-O03",
+      "JC-064-P02-O03",
+      "JC-079-P04-O03"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-33",
+    "unitPeriod": "元/季",
+    "quotaLabel": "600GB/月",
+    "offerIds": [
+      "JC-021-P05-O02",
+      "JC-077-P04-O02",
+      "JC-079-P05-O02"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-34",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "600GB/月",
+    "offerIds": [
+      "JC-021-P05-O03",
+      "JC-077-P04-O03"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-35",
+    "unitPeriod": "元/年",
+    "quotaLabel": "600GB/月",
+    "offerIds": [
+      "JC-021-P05-O04",
+      "JC-077-P04-O04",
+      "JC-079-P05-O03"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-36",
+    "unitPeriod": "元/年",
+    "quotaLabel": "120GB/月",
+    "offerIds": [
+      "JC-024-P02-O01",
+      "JC-061-P01-O02"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-37",
+    "unitPeriod": "元/月",
+    "quotaLabel": "250GB/月",
+    "offerIds": [
+      "JC-026-P05-O01",
+      "JC-059-P03-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-38",
+    "unitPeriod": "元/季",
+    "quotaLabel": "100GB/月",
+    "offerIds": [
+      "JC-029-P02-O02",
+      "JC-049-P02-O01",
+      "JC-070-P02-O02",
+      "JC-079-P02-O02"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-39",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "100GB/月",
+    "offerIds": [
+      "JC-029-P02-O03",
+      "JC-070-P02-O03"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-40",
+    "unitPeriod": "元/年",
+    "quotaLabel": "100GB/月",
+    "offerIds": [
+      "JC-029-P02-O04",
+      "JC-047-P01-O01",
+      "JC-065-P01-O01",
+      "JC-070-P02-O04",
+      "JC-079-P02-O03"
+    ],
+    "memberCount": 5
+  },
+  {
+    "groupId": "CMP-41",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "300GB/月",
+    "offerIds": [
+      "JC-029-P04-O03",
+      "JC-038-P02-O03",
+      "JC-075-P03-O03"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-42",
+    "unitPeriod": "元/月",
+    "quotaLabel": "400GB/月",
+    "offerIds": [
+      "JC-033-P03-O01",
+      "JC-041-P03-O01",
+      "JC-059-P04-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-43",
+    "unitPeriod": "元/月",
+    "quotaLabel": "2000GB/月",
+    "offerIds": [
+      "JC-033-P05-O01",
+      "JC-039-P02-O01",
+      "JC-057-P02-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-44",
+    "unitPeriod": "元/月",
+    "quotaLabel": "5000GB/月",
+    "offerIds": [
+      "JC-036-P04-O01",
+      "JC-039-P03-O01",
+      "JC-042-P03-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-45",
+    "unitPeriod": "元/月",
+    "quotaLabel": "10000GB/月",
+    "offerIds": [
+      "JC-036-P05-O01",
+      "JC-042-P04-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-46",
+    "unitPeriod": "元/月",
+    "quotaLabel": "45GB/月",
+    "offerIds": [
+      "JC-037-P02-O01",
+      "JC-059-P01-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-47",
+    "unitPeriod": "元/月",
+    "quotaLabel": "210GB/月",
+    "offerIds": [
+      "JC-037-P05-O01",
+      "JC-077-P03-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-48",
+    "unitPeriod": "美元/月",
+    "quotaLabel": "100GB/月",
+    "offerIds": [
+      "JC-043-P01-O01",
+      "JC-060-P09-O01",
+      "JC-060-P12-O01",
+      "JC-060-P17-O01"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-49",
+    "unitPeriod": "美元/月",
+    "quotaLabel": "300GB/月",
+    "offerIds": [
+      "JC-043-P02-O01",
+      "JC-060-P15-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-50",
+    "unitPeriod": "美元/月",
+    "quotaLabel": "1000GB/月",
+    "offerIds": [
+      "JC-043-P03-O01",
+      "JC-060-P02-O01",
+      "JC-060-P06-O01",
+      "JC-060-P08-O01",
+      "JC-060-P11-O01",
+      "JC-060-P14-O01",
+      "JC-060-P16-O01",
+      "JC-060-P19-O01"
+    ],
+    "memberCount": 8
+  },
+  {
+    "groupId": "CMP-51",
+    "unitPeriod": "元/月",
+    "quotaLabel": "1024GB/月",
+    "offerIds": [
+      "JC-044-P06-O01",
+      "JC-049-P06-O01",
+      "JC-058-P05-O01"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-52",
+    "unitPeriod": "元/月",
+    "quotaLabel": "1200GB/月",
+    "offerIds": [
+      "JC-047-P03-O01",
+      "JC-079-P06-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-53",
+    "unitPeriod": "元/季",
+    "quotaLabel": "1200GB/月",
+    "offerIds": [
+      "JC-047-P03-O02",
+      "JC-079-P06-O02"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-54",
+    "unitPeriod": "元/年",
+    "quotaLabel": "1200GB/月",
+    "offerIds": [
+      "JC-047-P03-O04",
+      "JC-079-P06-O03"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-55",
+    "unitPeriod": "元/年",
+    "quotaLabel": "200GB/月",
+    "offerIds": [
+      "JC-048-P02-O01",
+      "JC-070-P03-O04",
+      "JC-079-P03-O03"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-56",
+    "unitPeriod": "元/年",
+    "quotaLabel": "1000GB/月",
+    "offerIds": [
+      "JC-048-P04-O01",
+      "JC-057-P01-O03",
+      "JC-070-P05-O04"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-57",
+    "unitPeriod": "元/季",
+    "quotaLabel": "200GB/月",
+    "offerIds": [
+      "JC-051-P03-O01",
+      "JC-070-P03-O02",
+      "JC-079-P03-O02"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-58",
+    "unitPeriod": "元/年",
+    "quotaLabel": "500GB/月",
+    "offerIds": [
+      "JC-051-P05-O01",
+      "JC-067-P02-O04",
+      "JC-070-P04-O04",
+      "JC-075-P04-O04"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-59",
+    "unitPeriod": "元/季",
+    "quotaLabel": "1000GB/月",
+    "offerIds": [
+      "JC-052-P03-O01",
+      "JC-070-P05-O02",
+      "JC-075-P05-O02"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-60",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "1000GB/月",
+    "offerIds": [
+      "JC-057-P01-O02",
+      "JC-070-P05-O03",
+      "JC-075-P05-O03"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-61",
+    "unitPeriod": "元/月",
+    "quotaLabel": "5120GB/月",
+    "offerIds": [
+      "JC-063-P09-O01",
+      "JC-072-P04-O01"
+    ],
+    "memberCount": 2
+  },
+  {
+    "groupId": "CMP-62",
+    "unitPeriod": "元/季",
+    "quotaLabel": "500GB/月",
+    "offerIds": [
+      "JC-067-P02-O02",
+      "JC-070-P04-O02",
+      "JC-075-P04-O02"
+    ],
+    "memberCount": 3
+  },
+  {
+    "groupId": "CMP-63",
+    "unitPeriod": "元/半年",
+    "quotaLabel": "500GB/月",
+    "offerIds": [
+      "JC-067-P02-O03",
+      "JC-070-P04-O03",
+      "JC-071-P04-O01",
+      "JC-075-P04-O03"
+    ],
+    "memberCount": 4
+  },
+  {
+    "groupId": "CMP-64",
+    "unitPeriod": "元/季",
+    "quotaLabel": "50GB/月",
+    "offerIds": [
+      "JC-075-P01-O01",
+      "JC-079-P01-O02"
+    ],
+    "memberCount": 2
+  }
+]

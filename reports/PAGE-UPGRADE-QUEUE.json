@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-30",
+  "queue": [
+    {
+      "priority": "P0",
+      "target": "/research/multi-device-study/",
+      "action": "待获得授权多设备测试环境后补齐真实测速数据"
+    },
+    {
+      "priority": "P1",
+      "target": "/brands/",
+      "action": "待商家实时页面核验后补充续费价、退款链接与隐私政策"
+    },
+    {
+      "priority": "P1",
+      "target": "/vpn-recommend/",
+      "action": "待取得国际VPN品牌授权资料后扩展独立产品档案"
+    },
+    {
+      "priority": "P2",
+      "target": "候选专题",
+      "action": "VPN历史价格序列、审计季度追踪与家庭订阅研究暂未纳入导航"
+    }
+  ]
+}

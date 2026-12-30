@@ -1,0 +1,28 @@
+{
+  "recalculatedAt": "2026-12-30",
+  "study1_transparency": {
+    "sampleSize": 79,
+    "denominator": 711,
+    "verifiable": 309,
+    "conflict": 7,
+    "unknown": 395,
+    "coverageRatio": 0.4346,
+    "dualValueRate": 0.025
+  },
+  "study2_trialAndRefund": {
+    "status": "completed_public_taxonomy",
+    "mechanisms": [
+      "free_tier",
+      "time_limited_trial",
+      "money_back_guarantee",
+      "intro_offer"
+    ],
+    "officialSourcesCheckedOn": "2026-12-30"
+  },
+  "study3_multiDevice": {
+    "status": "BLOCKED",
+    "reason": "缺少获授权的多设备真实测试网络环境，禁止使用个人笔记或合成数据冒充实测。",
+    "sampleCount": 0,
+    "successRate": null
+  }
+}

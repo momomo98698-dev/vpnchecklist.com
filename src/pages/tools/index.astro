@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const tools = [
+  {
+    name: 'VPN试用检查清单',
+    href: '/tools/trial-checklist/',
+    desc: '6大阶段、39项核对清单，区分必要项与可选项，四种状态（满足/不满足/未验证/不适用），本地自动保存。',
+    tag: '核心工具',
+  },
+  {
+    name: '个人试用笔记',
+    href: '/tools/trial-notes/',
+    desc: '纯本地 IndexedDB 记录管理，与首页笔记面板实时共享。支持搜索筛选、JSON/CSV导出（含公式防注入）、JSON导入与打印。',
+    tag: '隐私本地',
+  },
+  {
+    name: '费用试算与流量倍率计算器',
+    href: '/tools/cost/',
+    desc: '按真实日历月份与付款事件累计计算12/24个月支出，分离首期优惠与续费，附流量倍率防重复计算与GiB/GB换算。',
+    tag: '现金流模型',
+  },
+  {
+    name: '退款条件核对工具',
+    href: '/tools/refund-check/',
+    desc: '按官网、Apple App Store、Google Play、第三方渠道严格分流，提示“取消自动续费≠退款成功”。',
+    tag: '规则分流',
+  },
+  {
+    name: '服务横向对比器',
+    href: '/compare/',
+    desc: '对比独立VPN应用、机场订阅与代理IP，支持添加/移除、只看差异、清空及未知项显式留空。',
+    tag: '客观对比',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: '工具中心 — VPN选购清单',
+    url: `${SITE_CONFIG.siteUrl}/tools/`,
+    description: '全部核心决策工具均免费、纯本地运行，无需注册、无需购买任何服务。',
+  },
+];
+---
+<BaseLayout
+  title="工具中心 - VPN试用清单、笔记、费用试算与退款核对 | VPN选购清单"
+  description="不购买任何服务即可完整使用VPN试用检查清单、个人试用笔记、费用试算器、退款条件核对与服务横向对比工具。"
+  canonicalPath="/tools/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '工具中心', href: '/tools/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">工具中心</span>
+      </nav>
+      <h1>工具中心</h1>
+      <p class="page-lead">
+        全部 5 项核心工具均在浏览器本地运行，无需注册账号，不上传任何试用笔记，也不受任何商业推广影响。
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="grid-2">
+        {tools.map((t) => (
+          <a href={t.href} class="dark-panel" style="text-decoration:none; color:#fff; display:grid; gap:0.55rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <h2 style="margin:0; font-size:1.2rem; color:#fff;">{t.name}</h2>
+              <span class="badge badge-cyan">{t.tag}</span>
+            </div>
+            <p style="margin:0; color:#C2D7EE; font-size:0.94rem;">{t.desc}</p>
+            <span style="color:#13F2F4; font-weight:700; font-size:0.9rem;">打开工具 →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="callout-info" style="margin-top:1.5rem;">
+        <strong>独立性声明：</strong>即使在关闭所有推广配置（<code>PROMO_ENABLED=false</code>）的环境下，以上所有工具的计算规则、状态判定与对比输出保持完全一致。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

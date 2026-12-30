@@ -1,0 +1,82 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+const methodFaqs = [
+  { q: '为什么评测方法把“项目方资料”和“本站实测”严格分开？', a: '项目方确认只能证明原始套餐数据与报价记录来自授权快照，不能代表节点速度、晚高峰稳定度或售后退款成功案例；混写会把商业资料误导为客观评测。' },
+  { q: '当测试样本出现 0 次有效执行时，成功率应该写 0% 还是未知？', a: '严格写为“未知（null）”。有效执行数为 0 时 0÷0 无数学意义，写 0% 会误导为全部失败，写 100% 会误导为零失误。' },
+  { q: '资料透明度 43.46% 可以用来给品牌排推荐名次吗？', a: '不能。该数字仅统计 79 家 × 9 项消费字段（711 格）中现有导入资料的可核查占比，不衡量网速、稳定性、安全性或商家信誉。' },
+];
+---
+<TopicPageLayout
+  title="评测方法 - 证据等级、样本口径与商业独立性说明 | VPN选购清单"
+  description="公开 VPN选购清单 的四级证据体系、项目方确认与本站实测边界、缺失值处理规则及关闭推广一致性验收机制。"
+  h1="评测方法与证据标准"
+  canonicalPath="/methodology/"
+  ogImage="/og/topic-methodology.jpg"
+  badgeLabel="A08 · S P0 方法专题"
+  directAnswer="本站将一切结论绑定到可追溯的来源属性与适用条件：项目方确认资料、官方条款、第三方观察、独立审计、本站实测与个人试用严格分开。任何未知项统一保留为“未知/null”，绝不填零或伪造通过状态。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={methodFaqs}
+  relatedLinks={[
+    { label: '研究中心总览', href: '/research/', desc: '查看三项原创研究与复算口径' },
+    { label: '编辑规范', href: '/editorial-policy/', desc: '审核状态流与纠错制度' },
+    { label: '商业推广披露', href: '/disclosure/', desc: '推广隔离防火墙说明' },
+  ]}
+>
+  <h2>四级证据来源划分</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="四级证据来源体系">
+    <table class="data-table">
+      <caption>本站所有数字与研究均按下列级别严格标注</caption>
+      <thead>
+        <tr>
+          <th scope="col">级别</th>
+          <th scope="col">来源类别</th>
+          <th scope="col">典型用途</th>
+          <th scope="col">禁止滥用边界</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">A 级</th>
+          <td>自有站长数据（GSC / Bing Webmaster）</td>
+          <td>真实曝光、点击、查询表现分析</td>
+          <td>当前未接入，严禁虚构点击或排名</td>
+        </tr>
+        <tr>
+          <th scope="row">B 级</th>
+          <td>真实分市场 SERP 快照</td>
+          <td>同市场/语言/设备口径下的排名与更替率</td>
+          <td>无完整 10 项时不计算 Top10 退出率</td>
+        </tr>
+        <tr>
+          <th scope="row">C 级</th>
+          <td>普通公开检索与已读官方页面</td>
+          <td>核对 Apple/Google Play/EFF 等官方文档与需求线索</td>
+          <td>不得伪造成 Google 或 Bing 地区排名</td>
+        </tr>
+        <tr>
+          <th scope="row">D 级</th>
+          <td>人工假设、项目方资料与候选词库</td>
+          <td>套餐原始记录导入、选题与规划</td>
+          <td>不得替代真实实测或实际搜索需求量</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>核心计算与缺失处理准则</h2>
+  <ul>
+    <li><strong>成功率口径</strong>：成功率 = 成功数 ÷（成功数 + 失败数）。“未执行”单独列示不计入分母；有效执行为 0 时输出“未知”。</li>
+    <li><strong>进度口径</strong>：试用清单进度 =（满足项 + 不满足项）÷（全部项目 − 不适用项）。适用分母为 0 时返回“未知”，必要项失败不能被可选项通过抵消。</li>
+    <li><strong>资料覆盖率口径</strong>：透明度研究以 79 家 × 9 项适用消费字段（共 711 格）为分母，分开统计可核查、冲突与未知。覆盖率仅代表资料完整度，<strong>绝不代表产品安全性、速度或推荐等级</strong>。</li>
+    <li><strong>流量倍率防重算</strong>：实际传输量 × 倍率 = 计费量；已计费数据严禁再次乘倍率。</li>
+    <li><strong>商业关闭一致性测试</strong>：工程每次构建均支持 <code>PROMO_ENABLED=false</code> 回归验证，断言推广链接泄漏为 0，且所有工具与客观研究输出完全一致。</li>
+  </ul>
+
+  <h2>关于“当前实测状态”的诚实声明</h2>
+  <p>
+    由于当前工作环境未提供获授权的多设备实测网络环境，原创研究三（多设备及实际试用体验研究）按规范交付完整方法、记录模板与复算脚本，但<strong>真实实测结论标记为 <code>BLOCKED</code></strong>。本站绝不伪造 28 天、90 天或 365 天历史监控曲线。
+  </p>
+  <DeepTopicSection fileKey="methodology" />
+</TopicPageLayout>

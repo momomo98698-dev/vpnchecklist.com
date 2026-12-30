@@ -1,0 +1,85 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import offersData from '@/data/public/offers.json';
+import plansData from '@/data/public/plans.json';
+import brandsData from '@/data/public/brands.json';
+
+const brandMap = new Map(brandsData.map((b) => [b.brandId, b]));
+const planMap = new Map(plansData.map((p) => [p.planRowId, p]));
+
+// STRICT rule: ONLY single-month purchasable offers enter this table!
+const monthlyOnly = offersData
+  .filter((o) => o.isSingleMonthPurchasable && o.currency === 'CNY' && !o.isCustomDisplay && o.listedAmount !== null)
+  .sort((a, b) => (a.listedAmount ?? 0) - (b.listedAmount ?? 0));
+
+const faqs = [
+  { q: '为什么“96元/年，折合8元/月”不能进入月付方案列表？', a: '因为用户实际需要一次性支付96元，商家并未提供8元单月购买资格。将其列入月付榜会误导首次试用预算并掩盖预付风险。' },
+  { q: '月付一定是手动续费吗？', a: '不一定。部分独立VPN应用和应用商店的“月付”默认开启自动续费，而多数机场订阅为手动续购或按到期停止。付款前必须核对续费设置与取消入口。' },
+];
+---
+<TopicPageLayout
+  title="月付方案 - 真实单月购买资格筛选与风险核对 | VPN选购清单"
+  description="严格剔除年付折算伪月付，仅纳入真实支持单月付款的套餐分支，并区分自动续费与单月手动购买。"
+  h1="月付方案：真实单月购买资格"
+  canonicalPath="/monthly/"
+  ogImage="/og/topic-monthly.jpg"
+  breadcrumbGroup={{ label: '套餐价格', href: '/pricing/' }}
+  badgeLabel="A05 · 专题"
+  directAnswer="真正的月付方案必须允许用户仅支付一个月费用即开始试用。当前数据库中共有符合人民币真实单月资格、非定制且无冲突的报价分支，已自动排除全部年付、季付与半年付折算项。"
+  lastModified={SITE_CONFIG.dataConfirmedOn}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '年付方案风险核对', href: '/annual/', desc: '比较长期支出与续费涨价' },
+    { label: '费用试算器', href: '/tools/cost/', desc: '输入月付金额测算12/24个月支出' },
+    { label: 'VPN试用检查清单', href: '/tools/trial-checklist/', desc: '首月试用期核对六步流程' },
+  ]}
+>
+  <h2>为什么第一次试用优先看真实月付</h2>
+  <p>
+    对于尚未完成个人连接体验与条款验证的新服务，单月购买将最大资金风险锁定在一个账期之内。即使最终体验不符合预期、或者忘记在退款窗口内申请退款，损失也远低于一次性支付全年费用。需要特别警惕的是“以年付折算月均作为主标价”的展示方式：结算页最终扣除的仍是整年金额，一旦超出退订窗口便难以挽回。
+  </p>
+
+  <h2>连续订阅月付 vs 手动单月购买</h2>
+  <p>
+    两者在财务后果上完全不同：<strong>连续订阅月付</strong>会在每月同一日自动向绑定支付方式扣款，直到您主动前往官网后台、Apple App Store 或 Google Play 取消订阅；<strong>手动单月购买</strong>则在到期后自动停止服务，不会触发下期扣款。试用开始前建议立即在<a href="/tools/trial-notes/">个人试用笔记</a>中记录扣款渠道和续费日期。
+  </p>
+
+  <h2>当前数据库真实人民币月付样本（共 {monthlyOnly.length} 条，展示前 40 条）</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="真实人民币月付方案表">
+    <table class="data-table">
+      <caption>已排除全部年付/季付折算项与定制展示价</caption>
+      <thead>
+        <tr>
+          <th scope="col">报价ID</th>
+          <th scope="col">品牌</th>
+          <th scope="col">套餐名</th>
+          <th scope="col">真实单月实付</th>
+          <th scope="col">流量额度</th>
+          <th scope="col">试算</th>
+        </tr>
+      </thead>
+      <tbody>
+        {monthlyOnly.slice(0, 40).map((o) => {
+          const b = brandMap.get(o.brandId);
+          const p = planMap.get(o.planRowId);
+          return (
+            <tr>
+              <th scope="row" class="tabular-nums">{o.offerId}</th>
+              <td>{b ? <a href={b.canonicalPath}>{b.name}</a> : o.brandId}</td>
+              <td>{p?.planName}</td>
+              <td class="tabular-nums">¥{o.listedAmount} / 月</td>
+              <td>{p?.rawQuota}</td>
+              <td><a href={`/tools/cost/?amt=${o.listedAmount}&months=1&currency=CNY&monthly=1`}>算 ¥{o.listedAmount}</a></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    注意：以上仅反映 2026-12-27 导入资料标价，并未验证实时在售状态、续费是否涨价或节点稳定性。如需核对某品牌的冲突行与限制，请点入对应品牌档案查看完整说明。
+  </p>
+  <DeepTopicSection fileKey="monthly" />
+</TopicPageLayout>

@@ -1,0 +1,102 @@
+{
+  "executedAt": "2026-12-30",
+  "totalPages": 171,
+  "groupStats": {
+    "system": {
+      "count": 8,
+      "min": 60,
+      "minUrl": "/404.html",
+      "median": 273,
+      "max": 749
+    },
+    "hubs": {
+      "count": 12,
+      "min": 703,
+      "minUrl": "/brands/",
+      "median": 2245,
+      "max": 2704
+    },
+    "articles": {
+      "count": 18,
+      "min": 900,
+      "minUrl": "/articles/family-and-multi-device-limits/",
+      "median": 1091,
+      "max": 1334
+    },
+    "brands": {
+      "count": 79,
+      "min": 277,
+      "minUrl": "/brands/jc-067/",
+      "median": 323,
+      "max": 650
+    },
+    "clients": {
+      "count": 28,
+      "min": 434,
+      "minUrl": "/clients/v2rayng/",
+      "median": 453,
+      "max": 467
+    },
+    "guides": {
+      "count": 7,
+      "min": 1286,
+      "minUrl": "/guides/subscription-channels/",
+      "median": 1632,
+      "max": 2361
+    },
+    "home": {
+      "count": 1,
+      "min": 913,
+      "minUrl": "/",
+      "median": 913,
+      "max": 913
+    },
+    "research": {
+      "count": 4,
+      "min": 1156,
+      "minUrl": "/research/multi-device-study/",
+      "median": 1282,
+      "max": 1293
+    },
+    "pillar": {
+      "count": 1,
+      "min": 15189,
+      "minUrl": "/research/vpn-buying-checklist/",
+      "median": 15189,
+      "max": 15189
+    },
+    "scenes": {
+      "count": 8,
+      "min": 1103,
+      "minUrl": "/scenes/multi-device/",
+      "median": 1335,
+      "max": 1673
+    },
+    "tools": {
+      "count": 5,
+      "min": 87,
+      "minUrl": "/tools/refund-check/",
+      "median": 224,
+      "max": 346
+    }
+  },
+  "crossPageDuplicateParagraphGroups": 0,
+  "topCrossDupParas": [],
+  "highSim5GramPairsCount": 0,
+  "topHighSimPairs": [],
+  "titleOver65Count": 0,
+  "titleOver65": [],
+  "constantTableColsCount": 0,
+  "constantTableCols": [],
+  "maxClickDepthFromHome": 2,
+  "navMaxClickDepthFromHome": 2,
+  "intentionalFormTargets": [
+    "/search/"
+  ],
+  "unreachablePages": [],
+  "pagesBelowTarget": {
+    "pillarUnder10k": [],
+    "hubsUnder2200": [],
+    "contentUnder900": []
+  }
+}

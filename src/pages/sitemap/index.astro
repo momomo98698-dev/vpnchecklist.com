@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { TOPICS_REGISTRY } from '@/lib/topics-registry';
+import brandsData from '@/data/public/brands.json';
+import clientsData from '@/data/public/clients-enriched.json';
+
+const groupA = TOPICS_REGISTRY.filter((t) => t.group === 'A');
+const groupB = TOPICS_REGISTRY.filter((t) => t.group === 'B');
+const groupC = TOPICS_REGISTRY.filter((t) => t.group === 'C');
+
+const articleLinks = [
+  { label: 'Apple订阅管理与取消续费说明', href: '/articles/apple-subscription-management/' },
+  { label: 'Google Play订阅和退款核对指南', href: '/articles/google-play-refund-guide/' },
+  { label: '如何识别VPN首购优惠与续费价格', href: '/articles/vpn-renewal-price-trap/' },
+  { label: 'VPN、机场和代理IP的区别', href: '/articles/vpn-vs-airport-vs-proxy/' },
+  { label: '月付还是年付更适合自己', href: '/articles/monthly-vs-annual-math/' },
+  { label: '免费VPN有哪些真实使用限制与风险', href: '/articles/free-vpn-risks-and-limits/' },
+  { label: '独立审计报告应该核对哪些要素', href: '/articles/how-to-read-audit-reports/' },
+  { label: '如何理解延迟、抖动、丢包与吞吐', href: '/articles/latency-jitter-packet-loss/' },
+  { label: '如何核对机场套餐真实费用', href: '/articles/airport-plan-real-cost/' },
+  { label: '机场退款与流量使用限制核查', href: '/articles/airport-refund-and-quota-rules/' },
+  { label: 'VPN试用结束后怎样做留下或放弃决定', href: '/articles/trial-decision-framework/' },
+  { label: '个人网络服务试用记录模板', href: '/articles/personal-trial-record-template/' },
+  { label: '机场试用检查清单与避坑要点', href: '/articles/airport-trial-checklist/' },
+  { label: '流量倍率、GB与GiB换算及按量计费防坑指南', href: '/articles/traffic-multiplier-and-billing/' },
+  { label: '免费试用、0元免费版与30天退款保证区别', href: '/articles/vpn-free-trial-vs-money-back/' },
+  { label: '自动续费忘取消怎么办：退订、退款与拒付争议边界', href: '/articles/credit-card-chargeback-vs-refund/' },
+  { label: '多设备同时在线、共享风控与家庭订阅核算指南', href: '/articles/family-and-multi-device-limits/' },
+  { label: '路由器部署前硬件、固件与官方支持核对清单', href: '/articles/openwrt-router-vpn-compatibility/' },
+];
+---
+<BaseLayout
+  title="HTML网站地图 | VPN选购清单"
+  description="完整列出 VPN选购清单 全部24个专题、5项工具、研究中心、18篇深度指南、28款客户端核对页、79家品牌事实档案与站点治理页面。"
+  canonicalPath="/sitemap/"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: 'HTML网站地图', href: '/sitemap/' }]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">HTML网站地图</span>
+      </nav>
+      <h1>HTML 网站地图</h1>
+      <p class="page-lead">可无 JavaScript 浏览全部公开规范页面。XML 地图见 <a href="/sitemap.xml">/sitemap.xml</a>。</p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container" style="display:grid; gap:1.25rem;">
+      <div class="grid-3">
+        <div class="dark-panel">
+          <h3>第一组：顶部选购导航 (8)</h3>
+          <ul class="footer-links">
+            {groupA.map((t) => <li><a href={t.canonicalUrl}>{t.topicId} {t.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="dark-panel">
+          <h3>第二组：使用场景 (8)</h3>
+          <ul class="footer-links">
+            {groupB.map((t) => <li><a href={t.canonicalUrl}>{t.topicId} {t.label}</a></li>)}
+          </ul>
+        </div>
+        <div class="dark-panel">
+          <h3>第三组：试用与评测知识 (8)</h3>
+          <ul class="footer-links">
+            {groupC.map((t) => <li><a href={t.canonicalUrl}>{t.topicId} {t.label}</a></li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="dark-panel">
+          <h3>核心工具与评测</h3>
+          <ul class="footer-links">
+            <li><a href="/">首页（方案C）</a></li>
+            <li><a href="/tools/">工具中心</a></li>
+            <li><a href="/tools/trial-checklist/">VPN试用检查清单</a></li>
+            <li><a href="/tools/trial-notes/">个人试用笔记</a></li>
+            <li><a href="/tools/cost/">费用试算器</a></li>
+            <li><a href="/tools/refund-check/">退款条件核对工具</a></li>
+            <li><a href="/reviews/">评测中心</a></li>
+            <li><a href="/brands/">品牌档案目录 (79)</a></li>
+          </ul>
+        </div>
+        <div class="dark-panel">
+          <h3>研究中心</h3>
+          <ul class="footer-links">
+            <li><a href="/research/">研究中心总览</a></li>
+            <li><a href="/research/vpn-buying-checklist/">万字支柱：VPN选购与试用完整清单</a></li>
+            <li><a href="/research/transparency-study/">原创研究一：消费条件透明度研究</a></li>
+            <li><a href="/research/trial-and-refund-study/">原创研究二：免费/试用/退款分类研究</a></li>
+            <li><a href="/research/multi-device-study/">原创研究三：多设备试用研究（方法与阻塞声明）</a></li>
+          </ul>
+        </div>
+        <div class="dark-panel">
+          <h3>站点治理</h3>
+          <ul class="footer-links">
+            <li><a href="/about/">关于本站</a></li>
+            <li><a href="/privacy/">隐私政策（本站）</a></li>
+            <li><a href="/editorial-policy/">编辑规范</a></li>
+            <li><a href="/disclosure/">商业推广披露</a></li>
+            <li><a href="/contact/">联系与纠错</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="dark-panel">
+        <h3>原创指南文章（18 篇）</h3>
+        <ul class="footer-links" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+          <li><a href="/articles/">文章中心总览</a></li>
+          {articleLinks.map((a) => <li><a href={a.href}>{a.label}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="dark-panel">
+        <h3>28 款代理与 VPN 客户端核对页</h3>
+        <ul class="footer-links" style="grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); font-size:0.84rem;">
+          {clientsData.map((c) => <li><a href={c.canonicalPath}>{c.clientId} {c.name}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="dark-panel">
+        <h3>79 家授权品牌事实档案（按原编号）</h3>
+        <ul class="footer-links" style="grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); font-size:0.84rem;">
+          {brandsData.map((b) => <li><a href={b.canonicalPath}>{b.brandId} {b.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

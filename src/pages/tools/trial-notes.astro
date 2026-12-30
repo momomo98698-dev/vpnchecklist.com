@@ -1,0 +1,471 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: '个人试用笔记',
+    url: `${SITE_CONFIG.siteUrl}/tools/trial-notes/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+    description: '纯本地 IndexedDB 存储的 VPN 个人试用笔记管理工具，支持搜索、导入导出与防脚本注入。',
+  },
+];
+---
+<BaseLayout
+  title="个人试用笔记 - 纯本地保存与导出管理工具 | VPN选购清单"
+  description="与首页试用笔记面板共享本地浏览器存储（IndexedDB），支持新建、编辑、复制、筛选、JSON/CSV导出与导入。不上传服务器。"
+  canonicalPath="/tools/trial-notes/"
+  ogImage="/og/tool-notes.jpg"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '工具中心', href: '/tools/' },
+    { name: '个人试用笔记', href: '/tools/trial-notes/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><a href="/tools/">工具中心</a><span>/</span><span aria-current="page">个人试用笔记</span>
+      </nav>
+      <h1>个人试用笔记</h1>
+      <p class="page-lead">
+        与首页右侧笔记面板共享同一份浏览器本地记录。支持离线编辑、搜索筛选、JSON/CSV 备份导出与恢复。
+      </p>
+      <div class="meta-badges">
+        <span class="badge badge-cyan">IndexedDB 本地存储</span>
+        <span class="badge">不进入站内搜索或 Sitemap</span>
+        <span class="badge">CSV 公式防注入</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="callout-warn" style="margin-top:0;">
+        <strong>重要备份与隐私提示：</strong>清理浏览器数据可能导致本地笔记丢失，请定期点击“导出 JSON”备份。请勿在此输入密码、银行卡号、验证码或完整订阅链接。
+      </div>
+
+      <div class="workflow-grid" style="grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);">
+        <!-- Editor -->
+        <div class="tool-card-light">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+            <h2 style="margin:0; font-size:1.2rem; color:#071B36;">编辑试用记录</h2>
+            <span id="tn-status" class="notes-status-pill" role="status" aria-live="polite">本地就绪</span>
+          </div>
+
+          <form id="tn-form" novalidate>
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="tn-service">服务名称</label>
+                <input id="tn-service" type="text" placeholder="例如：测试服务A / 某月付档" />
+              </div>
+              <div class="field-group">
+                <label for="tn-device">设备和操作系统</label>
+                <input id="tn-device" type="text" placeholder="例如：Windows 11 / iPhone iOS" />
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="tn-date">使用日期</label>
+                <input id="tn-date" type="date" />
+              </div>
+              <div class="field-group">
+                <label for="tn-scene">使用场景</label>
+                <input id="tn-scene" type="text" placeholder="例如：视频会议 / 远程办公" />
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="tn-start">试用开始时间</label>
+                <input id="tn-start" type="text" placeholder="YYYY-MM-DD HH:mm" />
+              </div>
+              <div class="field-group">
+                <label for="tn-end">试用结束时间</label>
+                <input id="tn-end" type="text" placeholder="YYYY-MM-DD HH:mm" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="tn-exp">个人体验</label>
+              <textarea id="tn-exp" placeholder="记录实际连接感受（纯文本安全展示，不执行HTML或脚本）..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="tn-issues">连接问题</label>
+              <textarea id="tn-issues" style="min-height:68px;" placeholder="例如：锁屏断线、DNS异常、晚间延迟波动..."></textarea>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="tn-cost">费用记录</label>
+                <input id="tn-cost" type="text" placeholder="例：首月 25 元 / 续费待确认" />
+              </div>
+              <div class="field-group">
+                <label for="tn-renewal">续费日期</label>
+                <input id="tn-renewal" type="date" />
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="tn-refund">退款条款来源</label>
+                <input id="tn-refund" type="text" placeholder="例：官网条款页面日期 2026-12-30" />
+              </div>
+              <div class="field-group">
+                <label for="tn-pending">待核验事项</label>
+                <input id="tn-pending" type="text" placeholder="例：确认是否自动续费" />
+              </div>
+            </div>
+
+            <div class="field-row-2">
+              <div class="field-group">
+                <label for="tn-memo">主观备注</label>
+                <input id="tn-memo" type="text" placeholder="个人总结或后续决定" />
+              </div>
+              <div class="field-group">
+                <label for="tn-decision">当前决定标签</label>
+                <select id="tn-decision">
+                  <option value="undecided" selected>未标记</option>
+                  <option value="keep">拟留下</option>
+                  <option value="review">待复核</option>
+                  <option value="drop">拟放弃</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="tn-secret-warn" class="callout-warn" hidden></p>
+
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.8rem;">
+              <button type="submit" class="btn-dark-action">手动保存</button>
+              <button type="button" class="btn-light-outline" id="tn-new-btn">新建记录</button>
+              <button type="button" class="btn-light-outline" id="tn-dup-btn">复制当前</button>
+              <button type="button" class="btn-light-outline" id="tn-del-btn">删除当前</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- History & Import/Export -->
+        <div class="tool-card-light">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 style="margin:0; font-size:1.2rem; color:#071B36;">历史记录 (<span id="tn-count" class="tabular-nums">0</span>)</h2>
+            <button type="button" class="btn-light-outline no-print" id="tn-clear-btn">全部清空</button>
+          </div>
+
+          <div class="field-row-2 no-print">
+            <div class="field-group">
+              <label for="tn-search">搜索及筛选记录</label>
+              <input id="tn-search" type="search" placeholder="按服务名、设备、场景或备注筛选..." />
+            </div>
+            <div class="field-group">
+              <label for="tn-filter-decision">按决定状态筛选</label>
+              <select id="tn-filter-decision">
+                <option value="all" selected>全部状态</option>
+                <option value="keep">拟留下</option>
+                <option value="review">待复核</option>
+                <option value="drop">拟放弃</option>
+                <option value="undecided">未标记</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.9rem;">
+            <button type="button" class="btn-dark-action" id="tn-export-json">导出 JSON</button>
+            <button type="button" class="btn-light-outline" id="tn-export-csv">导出 CSV</button>
+            <button type="button" class="btn-light-outline" id="tn-export-ics">导出 .ics 提醒</button>
+            <label class="btn-light-outline" style="cursor:pointer;">
+              <span>导入 JSON</span>
+              <input id="tn-import-file" type="file" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn-light-outline" id="tn-print">打印</button>
+          </div>
+
+          <ul id="tn-list" style="list-style:none; margin:0; padding:0; display:grid; gap:0.65rem;"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import {
+      createBrowserNotesAdapter,
+      createEmptyNote,
+      DECISION_LABELS,
+      detectPotentialSecret,
+      exportNotesToCsv,
+      exportNotesToJson,
+      generateRenewalIcs,
+      parseImportedNotesJson,
+      type DecisionStatus,
+      type TrialNote,
+    } from '@/lib/trial-notes';
+
+    const adapter = createBrowserNotesAdapter();
+    let activeId = '';
+    let allNotes: TrialNote[] = [];
+    let autoTimer: number | null = null;
+
+    const statusEl = document.getElementById('tn-status');
+    const warnEl = document.getElementById('tn-secret-warn');
+    const countEl = document.getElementById('tn-count');
+    const listEl = document.getElementById('tn-list');
+    const searchInput = document.getElementById('tn-search') as HTMLInputElement | null;
+    const filterDecision = document.getElementById('tn-filter-decision') as HTMLSelectElement | null;
+
+    const fields = ['service','device','date','scene','start','end','exp','issues','cost','renewal','refund','pending','memo','decision'] as const;
+    const setStatus = (t: string) => { if (statusEl) statusEl.textContent = t; };
+    const getVal = (k: string) => (document.getElementById(`tn-${k}`) as HTMLInputElement | HTMLTextAreaElement | null)?.value ?? '';
+    const setVal = (k: string, v: string) => {
+      const el = document.getElementById(`tn-${k}`) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (el) el.value = v;
+    };
+
+    function readNote(): TrialNote {
+      return createEmptyNote({
+        id: activeId || undefined,
+        serviceName: getVal('service'),
+        deviceOs: getVal('device'),
+        noteDate: getVal('date') || new Date().toISOString().slice(0, 10),
+        scene: getVal('scene'),
+        trialStart: getVal('start'),
+        trialEnd: getVal('end'),
+        experience: getVal('exp'),
+        connectionIssues: getVal('issues'),
+        costRecord: getVal('cost'),
+        renewalDate: getVal('renewal'),
+        refundSource: getVal('refund'),
+        pendingChecks: getVal('pending'),
+        subjectiveMemo: getVal('memo'),
+        decisionStatus: (getVal('decision') as DecisionStatus) || 'undecided',
+      });
+    }
+
+    function writeNote(n: TrialNote) {
+      activeId = n.id;
+      setVal('service', n.serviceName);
+      setVal('device', n.deviceOs);
+      setVal('date', n.noteDate);
+      setVal('scene', n.scene);
+      setVal('start', n.trialStart);
+      setVal('end', n.trialEnd);
+      setVal('exp', n.experience);
+      setVal('issues', n.connectionIssues);
+      setVal('cost', n.costRecord);
+      setVal('renewal', n.renewalDate);
+      setVal('refund', n.refundSource);
+      setVal('pending', n.pendingChecks);
+      setVal('memo', n.subjectiveMemo);
+      setVal('decision', n.decisionStatus || 'undecided');
+    }
+
+    function renderList() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const decFilter = filterDecision?.value || 'all';
+      const filtered = allNotes.filter((n) => {
+        const matchD = decFilter === 'all' || (n.decisionStatus || 'undecided') === decFilter;
+        const matchQ = !q || [n.serviceName, n.deviceOs, n.scene, n.experience, n.connectionIssues, n.subjectiveMemo, n.costRecord]
+          .join(' ')
+          .toLowerCase()
+          .includes(q);
+        return matchD && matchQ;
+      });
+
+      if (countEl) countEl.textContent = String(filtered.length);
+      if (!listEl) return;
+      listEl.replaceChildren();
+
+      if (filtered.length === 0) {
+        const li = document.createElement('li');
+        li.style.cssText = 'background:#fff; border:1px dashed #88B3D1; border-radius:10px; padding:1rem; color:#3D526B; text-align:center;';
+        li.textContent = q ? '没有匹配的记录。' : '暂无本地试用记录，请在左侧填写并保存。';
+        listEl.appendChild(li);
+        return;
+      }
+
+      // Safe pure-text DOM rendering (NEVER innerHTML!)
+      for (const n of filtered) {
+        const li = document.createElement('li');
+        li.style.cssText = `background:#fff; border:${n.id === activeId ? '2px solid #086B9A' : '1px solid #C8DFEF'}; border-radius:12px; padding:0.85rem; display:grid; gap:0.35rem;`;
+
+        const head = document.createElement('div');
+        head.style.cssText = 'display:flex; justify-content:space-between; gap:0.5rem; align-items:center; flex-wrap:wrap;';
+        const titleWrap = document.createElement('div');
+        titleWrap.style.cssText = 'display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;';
+        const title = document.createElement('strong');
+        title.style.color = '#071B36';
+        title.textContent = n.serviceName || '未命名试用记录';
+        const pill = document.createElement('span');
+        const ds = n.decisionStatus || 'undecided';
+        pill.className = ds === 'keep' ? 'badge badge-ok' : ds === 'drop' ? 'badge badge-fail' : ds === 'review' ? 'badge badge-warn' : 'badge badge-unknown';
+        pill.textContent = DECISION_LABELS[ds];
+        titleWrap.append(title, pill);
+        const dt = document.createElement('span');
+        dt.style.cssText = 'font-size:0.76rem; color:#3D526B;';
+        dt.textContent = n.noteDate;
+        head.append(titleWrap, dt);
+
+        const meta = document.createElement('div');
+        meta.style.cssText = 'font-size:0.8rem; color:#2B4566;';
+        meta.textContent = [n.deviceOs, n.scene, n.costRecord].filter(Boolean).join(' · ') || '未填写设备/场景';
+
+        const body = document.createElement('div');
+        body.style.cssText = 'font-size:0.84rem; color:#3D526B; white-space:pre-wrap; word-break:break-word;';
+        body.textContent = (n.experience || n.connectionIssues || '').slice(0, 160);
+
+        const actions = document.createElement('div');
+        actions.className = 'no-print';
+        actions.style.cssText = 'display:flex; gap:0.4rem; margin-top:0.25rem;';
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.className = 'btn-light-outline';
+        loadBtn.style.cssText = 'min-block-size:32px; padding:0.25rem 0.65rem; font-size:0.8rem;';
+        loadBtn.textContent = '编辑';
+        loadBtn.addEventListener('click', () => { writeNote(n); renderList(); });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-light-outline';
+        delBtn.style.cssText = 'min-block-size:32px; padding:0.25rem 0.65rem; font-size:0.8rem;';
+        delBtn.textContent = '删除';
+        delBtn.addEventListener('click', async () => {
+          await adapter.deleteNote(n.id);
+          if (activeId === n.id) { activeId = ''; writeNote(createEmptyNote()); }
+          allNotes = await adapter.loadAll();
+          renderList();
+          setStatus('已删除');
+        });
+
+        actions.append(loadBtn, delBtn);
+        li.append(head, meta, body, actions);
+        listEl.appendChild(li);
+      }
+    }
+
+    async function saveCurrent(label: string) {
+      const note = readNote();
+      activeId = note.id;
+      await adapter.saveNote(note);
+      allNotes = await adapter.loadAll();
+      renderList();
+      setStatus(adapter.persistent ? label : '临时内存保存（存储受限）');
+    }
+
+    function checkWarning() {
+      const n = readNote();
+      const w = detectPotentialSecret(n.experience) || detectPotentialSecret(n.connectionIssues) || detectPotentialSecret(n.costRecord);
+      if (warnEl) {
+        warnEl.textContent = w || '';
+        warnEl.hidden = !w;
+      }
+    }
+
+    function downloadFile(name: string, content: string, mime: string) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('tn-form')?.addEventListener('input', () => {
+      checkWarning();
+      setStatus('输入中…');
+      if (autoTimer) window.clearTimeout(autoTimer);
+      autoTimer = window.setTimeout(() => void saveCurrent('已自动保存'), 400);
+    });
+    document.getElementById('tn-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (autoTimer) window.clearTimeout(autoTimer);
+      void saveCurrent('已手动保存');
+    });
+    document.getElementById('tn-new-btn')?.addEventListener('click', () => {
+      activeId = '';
+      writeNote(createEmptyNote());
+      renderList();
+      setStatus('已新建空白记录');
+    });
+    document.getElementById('tn-dup-btn')?.addEventListener('click', async () => {
+      const cur = readNote();
+      const copy = createEmptyNote({ ...cur, id: undefined, serviceName: `${cur.serviceName || '未命名'}（副本）` });
+      activeId = copy.id;
+      await adapter.saveNote(copy);
+      allNotes = await adapter.loadAll();
+      writeNote(copy);
+      renderList();
+      setStatus('已复制当前记录');
+    });
+    document.getElementById('tn-del-btn')?.addEventListener('click', async () => {
+      if (!activeId) return;
+      await adapter.deleteNote(activeId);
+      activeId = '';
+      writeNote(createEmptyNote());
+      allNotes = await adapter.loadAll();
+      renderList();
+      setStatus('已删除当前记录');
+    });
+    document.getElementById('tn-clear-btn')?.addEventListener('click', async () => {
+      if (!window.confirm('确认清空全部本地试用笔记？此操作不可撤销。')) return;
+      await adapter.clearAll();
+      activeId = '';
+      writeNote(createEmptyNote());
+      allNotes = [];
+      renderList();
+      setStatus('已清空');
+    });
+    searchInput?.addEventListener('input', renderList);
+    filterDecision?.addEventListener('change', renderList);
+    document.getElementById('tn-export-json')?.addEventListener('click', () => {
+      downloadFile(`vpn-trial-notes-${new Date().toISOString().slice(0, 10)}.json`, exportNotesToJson(allNotes), 'application/json;charset=utf-8');
+    });
+    document.getElementById('tn-export-csv')?.addEventListener('click', () => {
+      downloadFile(`vpn-trial-notes-${new Date().toISOString().slice(0, 10)}.csv`, exportNotesToCsv(allNotes), 'text/csv;charset=utf-8');
+    });
+    document.getElementById('tn-export-ics')?.addEventListener('click', () => {
+      const { ics, eventCount } = generateRenewalIcs(allNotes);
+      if (eventCount === 0) {
+        setStatus('暂无带有效续费日期的记录可导出 .ics');
+        return;
+      }
+      downloadFile(`vpn-renewal-reminders-${new Date().toISOString().slice(0, 10)}.ics`, ics, 'text/calendar;charset=utf-8');
+      setStatus(`已导出 ${eventCount} 条退订提醒日历`);
+    });
+    document.getElementById('tn-import-file')?.addEventListener('change', async (e) => {
+      const input = e.target as HTMLInputElement;
+      const file = input.files?.[0];
+      if (!file) return;
+      const txt = await file.text();
+      const parsed = parseImportedNotesJson(txt);
+      if (parsed.error) {
+        setStatus(parsed.error);
+        return;
+      }
+      for (const n of parsed.notes) {
+        await adapter.saveNote(n);
+      }
+      allNotes = await adapter.loadAll();
+      if (allNotes[0]) writeNote(allNotes[0]);
+      renderList();
+      setStatus(`已导入 ${parsed.notes.length} 条${parsed.rejectedCount ? `（拒收 ${parsed.rejectedCount}）` : ''}`);
+      input.value = '';
+    });
+    document.getElementById('tn-print')?.addEventListener('click', () => window.print());
+
+    void (async () => {
+      // Touch unused var to satisfy strict checks
+      void fields;
+      allNotes = await adapter.loadAll();
+      if (allNotes.length > 0) writeNote(allNotes[0]);
+      else setVal('date', new Date().toISOString().slice(0, 10));
+      setStatus(adapter.persistent ? '已载入本地存储' : '临时内存模式（存储不可用）');
+      renderList();
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+---
+<TopicPageLayout
+  title="商业推广披露 | VPN选购清单"
+  description="公开 VPN选购清单 的推广合作范围、非推广档案边界、链接标记规范与独立性承诺。"
+  h1="商业推广披露"
+  canonicalPath="/disclosure/"
+  badgeLabel="透明披露"
+  directAnswer="本站右下角与部分授权品牌档案（JC-001 至 JC-034，含主推品牌光速云）可能包含推广链接；通过链接注册可能为本站带来佣金。JC-035 至 JC-079 严格属于仅收录不推广档案。"
+>
+  <h2>推广范围与标记规则</h2>
+  <ul>
+    <li><strong>推广组（JC-001 至 JC-034）</strong>：经项目方确认授权导入，其中 <a href={SITE_CONFIG.primaryBrandPath}>{SITE_CONFIG.primaryBrandName}（JC-001）</a> 为首页独立白底推广位展示品牌。</li>
+    <li><strong>非推广组（JC-035 至 JC-079）</strong>：强制禁用一切推广链接、优惠码与注册购买引导，仅保留客观事实资料。</li>
+    <li><strong>显式链接属性与文案</strong>：所有有效推广外链均附加 <code>target="_blank"</code> 与 <code>rel="nofollow sponsored noopener"</code>，并在链接临近位置注明：“含推广链接，通过链接注册可能为本站带来佣金。”</li>
+  </ul>
+
+  <h2>推广绝不影响什么</h2>
+  <p>
+    商业合作关系绝不会改变以下任何结果：
+  </p>
+  <ul>
+    <li><a href="/tools/trial-checklist/">VPN试用检查清单</a>的必要项判定与最终结论。</li>
+    <li><a href="/tools/cost/">费用试算器</a>的现金流、月均与未知续费逻辑。</li>
+    <li><a href="/tools/refund-check/">退款条件核对工具</a>的渠道规则提示。</li>
+    <li><a href="/compare/">服务对比器</a>及<a href="/research/transparency-study/">透明度研究</a>的客观指标与分母。</li>
+  </ul>
+</TopicPageLayout>

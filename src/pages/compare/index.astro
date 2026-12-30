@@ -1,0 +1,270 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+import brandsData from '@/data/public/brands.json';
+
+// Neutral comparison dataset — ZERO promo URLs or affiliate flags used for sorting/display
+const compareItems = [
+  {
+    id: 'REF-VPN',
+    name: '独立VPN应用（通用参考）',
+    serviceType: '独立VPN应用',
+    periods: '按产品而定（常月付/年付）',
+    firstFee: '待按具体产品核实',
+    renewal: '常与首购价不同，待核实',
+    quota: '通常不限流量（按公平使用）',
+    deviceLimit: '按官方许可（例：多台并发）',
+    trial: '部分提供退款保证或免费版',
+    refundScope: '区分官网 vs Apple/Google Play',
+    privacyPolicy: '需核查官方隐私政策日期',
+    auditEvidence: '需核查范围、机构与截止日',
+    clientInfo: '专属客户端，支持常见系统',
+    updatedAt: '参考模板',
+    gaps: '本站未导入特定国际商业VPN推广资料',
+  },
+  {
+    id: 'REF-PROXY',
+    name: '代理IP服务（通用参考）',
+    serviceType: '代理IP服务',
+    periods: '常按 GB / IP 数 / 时长计费',
+    firstFee: '待按目标类型核实',
+    renewal: '按量或周期续费',
+    quota: '住宅/数据中心计费口径不同',
+    deviceLimit: '不适用（常按并发或IP白名单）',
+    trial: '常需核对测试额度与绑卡要求',
+    refundScope: '已消耗流量通常不退',
+    privacyPolicy: '需核查日志与实名合规要求',
+    auditEvidence: '未知（需逐家核查）',
+    clientInfo: 'HTTP/HTTPS/SOCKS5 配置接入',
+    updatedAt: '参考模板',
+    gaps: '与个人隐私VPN定位不同，不可直接替代',
+  },
+  ...brandsData.map((b) => ({
+    id: b.brandId,
+    name: `${b.name} (${b.brandId})`,
+    serviceType: '机场订阅服务',
+    periods: b.periodsAvailable.length ? b.periodsAvailable.map((p: string) => ({
+      month: '月付', quarter: '季付', half_year: '半年付', year: '年付',
+      two_year: '两年付', three_year: '三年付', one_time: '一次性',
+    }[p] || p)).join(' / ') : '未知',
+    firstFee: b.minListedMonthlyCny !== null
+      ? `最低月付 ¥${b.minListedMonthlyCny}`
+      : (b.minListedAnnualCny !== null ? `最低年付 ¥${b.minListedAnnualCny}` : (b.minOneTimeCny !== null ? `一次性 ¥${b.minOneTimeCny}` : '未知 / 美元或异常')),
+    renewal: '未知（需以结算页核实）',
+    quota: `${b.planCount} 条套餐行 / ${b.offerCount} 个报价分支`,
+    deviceLimit: b.deviceExcerpt ? b.deviceExcerpt.slice(0, 60) : '未知',
+    trial: '待核验（资料未证实通用免费试用）',
+    refundScope: '未知（资料未证实）',
+    privacyPolicy: '未知（资料未证实）',
+    auditEvidence: '未提供独立审计报告',
+    clientInfo: b.hasClientChapter ? '原资料含独立客户端章节线索' : '原资料无独立客户端章节',
+    updatedAt: b.confirmedOn,
+    gaps: [
+      b.hasDualValueConflict ? '含双值冲突行' : '',
+      b.hasCurrencyUsd ? '含美元计价' : '',
+      b.hasBinaryUnit ? '含 GiB 单位' : '',
+      '未经本站独立实测',
+    ].filter(Boolean).join('；'),
+  })),
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'VPN与机场服务横向对比器',
+    url: `${SITE_CONFIG.siteUrl}/compare/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+  },
+];
+---
+<BaseLayout
+  title="服务对比 - 独立VPN、机场订阅与代理IP横向比较 | VPN选购清单"
+  description="横向比较独立VPN应用、机场订阅与代理IP的费用、付款周期、设备限制、试用、退款、隐私与证据缺口。支持只看差异与清空。"
+  canonicalPath="/compare/"
+  ogImage="/og/tool-compare.jpg"
+  breadcrumbs={[{ name: '首页', href: '/' }, { name: '服务对比', href: '/compare/' }]}
+  jsonLd={jsonLd}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑">
+        <a href="/">首页</a><span>/</span><span aria-current="page">服务对比</span>
+      </nav>
+      <h1>服务对比</h1>
+      <p class="page-lead">
+        严格区分独立 VPN 应用、机场订阅与代理 IP 服务。无可靠资料的字段明确显示“未知”，不可比项标“不适用”。<strong>关闭推广后对比结果完全一致。</strong>
+      </p>
+    </div>
+  </section>
+
+  <section class="prose-shell">
+    <div class="container">
+      <div class="tool-card-light" style="margin-bottom: 1.25rem;">
+        <div class="field-row-2" style="align-items:end;">
+          <div class="field-group" style="margin-bottom:0;">
+            <label for="cmp-picker">添加对比项（共 {compareItems.length} 项）</label>
+            <select id="cmp-picker">
+              <option value="">请选择要添加的服务或品牌…</option>
+              {compareItems.map((it) => (
+                <option value={it.id}>{it.name} · {it.serviceType}</option>
+              ))}
+            </select>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button type="button" class="btn-dark-action" id="cmp-add-btn">添加到对比</button>
+            <label style="display:inline-flex; align-items:center; gap:0.35rem; background:#fff; padding:0.45rem 0.75rem; border-radius:10px; border:1px solid #88B3D1; cursor:pointer;">
+              <input type="checkbox" id="cmp-diff-only" style="width:auto;" />
+              <span>只看差异</span>
+            </label>
+            <button type="button" class="btn-light-outline" id="cmp-clear-btn">清空全部</button>
+          </div>
+        </div>
+
+        <div id="cmp-selected-tags" style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.85rem;"></div>
+      </div>
+
+      <div id="cmp-empty" class="callout-info" hidden>
+        当前未选择任何对比项，请在上方下拉列表中选择 2–4 个服务进行对比。
+      </div>
+
+      <div class="table-wrapper" id="cmp-table-wrap" tabindex="0" role="region" aria-label="服务横向对比表">
+        <table class="data-table">
+          <caption>横向对比结果（数据来源：2026-12-27 项目方核实导入快照 + 通用参考口径）</caption>
+          <thead id="cmp-thead"></thead>
+          <tbody id="cmp-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="light-article-card" style="margin-top:1.5rem;">
+        <h2>为什么不同服务不能只按月均价格排名？</h2>
+        <p>
+          独立 VPN 应用、机场订阅与代理 IP 属于三种完全不同的网络服务形态。机场订阅常见“按流量计费、年付折算月均、节点倍率差异”等特征；独立 VPN 应用则常提供官方审计报告、应用商店订阅管理与 30 天首购退款保证；代理 IP 通常面向特定合规数据采集或业务出口场景。相关背景可进一步阅读<a href="/articles/vpn-vs-airport-vs-proxy/">VPN、机场和代理IP的区别指南</a>，并在决定前通过<a href="/tools/cost/">费用试算器</a>核对真实累计现金流。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script id="cmp-data" type="application/json" set:html={JSON.stringify(compareItems)} />
+  <script>
+    const raw = document.getElementById('cmp-data')?.textContent || '[]';
+    const items = JSON.parse(raw) as Array<Record<string, string>>;
+    const byId = new Map(items.map((i) => [i.id, i]));
+
+    const rows: Array<{ key: string; label: string }> = [
+      { key: 'serviceType', label: '服务类型' },
+      { key: 'periods', label: '付款周期' },
+      { key: 'firstFee', label: '首次费用（资料口径）' },
+      { key: 'renewal', label: '续费规则' },
+      { key: 'quota', label: '额度与规模' },
+      { key: 'deviceLimit', label: '设备限制' },
+      { key: 'trial', label: '试用条件' },
+      { key: 'refundScope', label: '退款范围' },
+      { key: 'privacyPolicy', label: '隐私政策' },
+      { key: 'auditEvidence', label: '审计证据' },
+      { key: 'clientInfo', label: '客户端线索' },
+      { key: 'updatedAt', label: '资料更新时间' },
+      { key: 'gaps', label: '证据缺口' },
+    ];
+
+    let selectedIds: string[] = ['REF-VPN', 'JC-001', 'REF-PROXY'];
+
+    const tagsEl = document.getElementById('cmp-selected-tags')!;
+    const thead = document.getElementById('cmp-thead')!;
+    const tbody = document.getElementById('cmp-tbody')!;
+    const emptyEl = document.getElementById('cmp-empty')!;
+    const wrapEl = document.getElementById('cmp-table-wrap')!;
+    const diffBox = document.getElementById('cmp-diff-only') as HTMLInputElement;
+    const picker = document.getElementById('cmp-picker') as HTMLSelectElement;
+
+    function render() {
+      tagsEl.replaceChildren();
+      for (const id of selectedIds) {
+        const it = byId.get(id);
+        if (!it) continue;
+        const span = document.createElement('span');
+        span.style.cssText = 'display:inline-flex; align-items:center; gap:0.35rem; background:#fff; border:1px solid #086B9A; border-radius:999px; padding:0.25rem 0.65rem; font-size:0.84rem; font-weight:700; color:#053A63;';
+        span.textContent = it.name;
+        const rm = document.createElement('button');
+        rm.type = 'button';
+        rm.textContent = '×';
+        rm.setAttribute('aria-label', `移除 ${it.name}`);
+        rm.style.cssText = 'border:0; background:transparent; cursor:pointer; font-weight:800; color:#9C2232; font-size:1rem; padding:0 0.2rem;';
+        rm.addEventListener('click', () => {
+          selectedIds = selectedIds.filter((x) => x !== id);
+          render();
+        });
+        span.appendChild(rm);
+        tagsEl.appendChild(span);
+      }
+
+      if (selectedIds.length === 0) {
+        emptyEl.hidden = false;
+        wrapEl.hidden = true;
+        return;
+      }
+      emptyEl.hidden = true;
+      wrapEl.hidden = false;
+
+      thead.replaceChildren();
+      const htr = document.createElement('tr');
+      const dimTh = document.createElement('th');
+      dimTh.scope = 'col';
+      dimTh.textContent = '比较维度';
+      htr.appendChild(dimTh);
+      for (const id of selectedIds) {
+        const it = byId.get(id);
+        if (!it) continue;
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = it.name;
+        htr.appendChild(th);
+      }
+      thead.appendChild(htr);
+
+      tbody.replaceChildren();
+      let renderedRows = 0;
+      for (const r of rows) {
+        const vals = selectedIds.map((id) => byId.get(id)?.[r.key] ?? '未知');
+        if (diffBox.checked && new Set(vals).size <= 1) continue;
+        renderedRows += 1;
+        const tr = document.createElement('tr');
+        const labelTh = document.createElement('th');
+        labelTh.scope = 'row';
+        labelTh.textContent = r.label;
+        tr.appendChild(labelTh);
+        for (const v of vals) {
+          const td = document.createElement('td');
+          td.textContent = v;
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      if (renderedRows === 0) {
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = selectedIds.length + 1;
+        td.textContent = '所选项目在所有维度上取值一致（无差异项）。';
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+    }
+
+    document.getElementById('cmp-add-btn')?.addEventListener('click', () => {
+      const id = picker.value;
+      if (id && !selectedIds.includes(id)) {
+        selectedIds.push(id);
+        render();
+      }
+      picker.value = '';
+    });
+    document.getElementById('cmp-clear-btn')?.addEventListener('click', () => {
+      selectedIds = [];
+      render();
+    });
+    diffBox.addEventListener('change', render);
+    render();
+  </script>
+</BaseLayout>

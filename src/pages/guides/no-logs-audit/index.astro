@@ -1,0 +1,70 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const faqs = [
+  { q: '某 VPN 宣称做过一次独立审计，就代表以后永远无日志吗？', a: '不是。独立审计仅代表审计机构在指定日期、指定环境与受测范围（如特定服务器配置或客户端版本）内未发现与声明不符的记录，不能无限外推为永久无日志保证。' },
+];
+---
+<TopicPageLayout
+  title="日志审计 - 区分营销口号、隐私政策与独立审计报告 | VPN选购清单"
+  description="教你核对 VPN 无日志独立审计的五大要素：审计机构、委托方、测试范围、审计日期及限制条件。"
+  h1="日志审计：看懂“无日志”背后的真实证据"
+  canonicalPath="/guides/no-logs-audit/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C02 · S P0 知识专题"
+  directAnswer="“无日志”可按证据强度分为三层：第一层只是营销口号；第二层是带日期的书面隐私政策；第三层才是限定范围、由第三方机构出具的独立审计报告。只有核对审计范围、日期和局限，审计才具有参考价值。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '隐私政策六步解读', href: '/guides/privacy/', desc: '对照连接日志与使用日志' },
+    { label: '如何阅读审计报告详解', href: '/articles/how-to-read-audit-reports/', desc: '五大要素与常见误导反例' },
+    { label: 'VPN试用检查清单', href: '/tools/trial-checklist/', desc: '在第四与第六阶段登记核对状态' },
+  ]}
+>
+  <h2>三层“无日志”声明强度对比</h2>
+  <div class="table-wrapper" tabindex="0" role="region" aria-label="无日志声明证据层级">
+    <table class="data-table">
+      <caption>不要把口号与限定范围审计混为一谈</caption>
+      <thead>
+        <tr>
+          <th scope="col">层级</th>
+          <th scope="col">表现形式</th>
+          <th scope="col">可证实什么</th>
+          <th scope="col">不能证明什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">营销宣传语</th>
+          <td>首页徽章写着“100% Zero-Log”</td>
+          <td>商家做出过该表述</td>
+          <td>无法证明服务端真实配置与数据留存情况</td>
+        </tr>
+        <tr>
+          <th scope="row">正式隐私政策</th>
+          <td>带生效日期的法律约束条款</td>
+          <td>商家公开承诺的数据边界</td>
+          <td>不代表技术执行绝对零漏洞</td>
+        </tr>
+        <tr>
+          <th scope="row">独立第三方审计</th>
+          <td>第三方安全公司出具公开摘要或报告</td>
+          <td>特定时点、特定范围内的审查结论</td>
+          <td>不能扩大为永久无日志或覆盖所有新版本客户端</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>核对审计报告时必须记下哪五点</h2>
+  <ul>
+    <li><strong>委托范围</strong>：只审了服务器部署配置，还是同步审计了客户端源码和运维流程？</li>
+    <li><strong>截止日期</strong>：距今已经过去多久？期间是否更换过托管机房或核心协议？</li>
+    <li><strong>公开完整度</strong>：是否只贴出一张新闻通稿，还是提供了带签名的官方总结报告？</li>
+    <li><strong>利益关系</strong>：大多数安全审计由服务商自费委托，须留意是否存在“按商定条款范围（AUP）”的限定说明。</li>
+    <li><strong>是否适用于机场订阅</strong>：当前收录的 79 家机场档案中，均未见可独立核验的第三方无日志审计报告，统一标注为“未知 / 未提供”。</li>
+  </ul>
+  <DeepTopicSection fileKey="guides-no-logs-audit" />
+</TopicPageLayout>

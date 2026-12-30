@@ -1,0 +1,9 @@
+{
+  "updatedAt": "2026-12-30",
+  "unitTests": "tests/unit/trial-checklist.test.ts (PASS, 4/4)",
+  "e2eChecks": {
+    "allNaUnknown": true,
+    "requiredFailBlocks": true
+  },
+  "status": "PASS"
+}

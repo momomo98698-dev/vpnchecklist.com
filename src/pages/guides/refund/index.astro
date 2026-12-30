@@ -1,0 +1,41 @@
+---
+import TopicPageLayout from '@/layouts/TopicPageLayout.astro';
+import DeepTopicSection from '@/components/topics/DeepTopicSection.astro';
+import { SITE_CONFIG } from '@/lib/site-config';
+
+const faqs = [
+  { q: '为什么不能把官网的“30天退款保证”用到 Apple 订阅订单上？', a: '因为 Apple App Store 交易的收款方、账单结算与退款裁定均由 Apple 平台统一负责，服务商客服通常无权直接给 App Store 内购订单发起退款。' },
+  { q: '本站能保证我的退款申请一定通过吗？', a: '不能。退款审批取决于商家或应用商店当时的有效条款、购买时间、首次/续订属性及例外限制。本站仅提供核对清单与官方入口。' },
+];
+---
+<TopicPageLayout
+  title="退款条件 - 申请时限、适用渠道、例外条款与证明材料 | VPN选购清单"
+  description="购买 VPN 或机场后申请退款前必查清单：核对时限起算日、首次与续订区别、支付方式例外及官方核对入口。"
+  h1="退款条件：申请前必须核对的六项限制"
+  canonicalPath="/guides/refund/"
+  breadcrumbGroup={{ label: '试用与评测知识', href: '/#workflow-heading' }}
+  badgeLabel="C07 · S+ P0 核心知识"
+  directAnswer="退款并不是无条件权益。提交申请前必须逐一核对：支付渠道（官网 / Apple / Google Play）、距扣款日已过天数、是否属于首次购买、套餐是否在例外名单中、流量或时长是否超出限制，以及保留订单收据。若尚未取消自动续费，请先取消再申请退款。"
+  lastModified={SITE_CONFIG.buildDate}
+  faqs={faqs}
+  relatedLinks={[
+    { label: '退款条件核对工具', href: '/tools/refund-check/', desc: '交互式核对窗口与官方入口' },
+    { label: '取消续费官方步骤', href: '/guides/cancel-subscription/', desc: '退款与停续费分开办理' },
+    { label: 'Google Play 退款详解', href: '/articles/google-play-refund-guide/', desc: '48小时自助审核与超期路径' },
+  ]}
+>
+  <h2>六项常见退款例外与坑点</h2>
+  <ol>
+    <li><strong>续订通常不适用首购退款保证</strong>：多数独立 VPN 的 30 天退款保证明确写着仅限首次新购用户，自动续费扣款未必可全额退回。</li>
+    <li><strong>应用商店渠道由平台裁决</strong>：Apple 订单通过 <a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener noreferrer">reportaproblem.apple.com</a> 提交，审核通常需 24–48 小时，批准后原路到账最长达 30 天（运营商账单可能 30–60 天）；Google Play 订单参考 <a href="https://support.google.com/googleplay/answer/15574908?hl=zh-Hans" target="_blank" rel="noopener noreferrer">Google Play 官方退款说明</a>，一般 48 小时内可自助提交，超期多需联系开发者。</li>
+    <li><strong>特价包、定制包或一次性流量包排除</strong>：部分商家条款排除促销年包、定制独享节点或已产生大量流量消耗的订阅。</li>
+    <li><strong>支付方式不可逆限制</strong>：加密货币、礼品卡或部分预付卡支付可能仅退账户余额或明确不可退款。</li>
+    <li><strong>账户违规封禁不退费</strong>：共享账号、触发并发风控或违反服务条款时，商家常有权拒绝退款。</li>
+    <li><strong>机场档案普遍缺公开退款条款</strong>：在本站 79 家机场数据库中，大多数未附可独立核验的书面退款保证，故统一标为“未知”。购买前请自行截图商家服务条款并留存日期。</li>
+  </ol>
+
+  <p>
+    需要快速排查自己某笔订单的风险点？请直接打开<a href="/tools/refund-check/">退款条件核对工具</a>填写渠道、日期与限制条件。
+  </p>
+  <DeepTopicSection fileKey="guides-refund" />
+</TopicPageLayout>
